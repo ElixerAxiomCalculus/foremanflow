@@ -88,5 +88,8 @@ jobs:
           $key = "HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
           New-Item -Force $key | Out-Null
           Set-ItemProperty $key foremanflow.exe "--remote-debugging-port=9341"
+      # As administrator the installer restarts the app with the stored environment of the account, not with the one of this test.
+      - name: Keep the data folder of the test over the restart
+        run: '[Environment]::SetEnvironmentVariable("FOREMANFLOW_DATA_DIR", "$env:RUNNER_TEMP\data", "User")'
       - run: node scripts/app/update.mjs "$env:RUNNER_TEMP\work" "$env:RUNNER_TEMP\data"
         working-directory: frontend-software

@@ -64,7 +64,11 @@ const join_ = async (ms) => {
   if (!page) throw new Error("the window did not come back");
   return { page, call: (c, a) => page.evaluate(([c, a]) => window.__TAURI_INTERNALS__.invoke(c, a).then((v) => ({ v }), (e) => ({ e: String(e) })), [c, a]) };
 };
-const serving = (w, ms) => until(async () => { const { v } = await w.call("service"); return v.state === "ready" ? v : null; }, ms);
+const serving = async (w, ms) => {
+  const ready = await until(async () => { const { v } = await w.call("service"); return v.state === "ready" ? v : null; }, ms);
+  if (!ready) throw new Error(`the service did not start: ${JSON.stringify({ ...(await w.call("service")).v, token: undefined })}`);
+  return ready;
+};
 const asker = (service) => async (path, body) => (await fetch(service.address + path, { method: body ? "POST" : "GET", headers: { Authorization: `Bearer ${service.token}`, "Content-Type": "application/json" }, body: body && JSON.stringify(body) })).json();
 const closeAll = () => powershell(`Get-Process foremanflow -ErrorAction SilentlyContinue | ? { $_.Path -eq '${exe}' } | % { $null = $_.CloseMainWindow() }; exit 0`);
 const running = () => powershell(`@(Get-Process foremanflow -ErrorAction SilentlyContinue | ? { $_.Path -eq '${exe}' }).Count`) !== "0";
