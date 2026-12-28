@@ -1,0 +1,19 @@
+# needs: result topic. least: fewest data rows for the chart; below that a table is shown.
+charts:
+  - {id: score_card, kind: card, section: position, needs: envelopment, question: Where do we stand?, title: Cost score, least: 1}
+  - {id: frontier_plot, kind: chart, section: position, needs: envelopment, question: Where do we stand?, title: Sales against total inputs, least: 5}
+  - {id: peer_table, kind: table, section: peers, needs: leading_group, question: Who are we compared with?, title: Peers in the panel, least: 1}
+  - {id: cost_bridge, kind: chart, section: gaps, needs: cost_bridge, question: Where does the gap sit?, title: Cost for each rupee of sales against the peer mix, least: 2}
+  - {id: gap_values, kind: chart, section: gaps, needs: gap_values, question: What is each gap worth?, title: Value of each gap at the peers' practice, least: 1}
+  - {id: target_table, kind: table, section: gaps, needs: envelopment, question: What do peers use?, title: Company figures and peer targets, least: 1}
+  - {id: ratio_table, kind: comparison, section: gaps, needs: percentiles, question: How do the ratios compare?, title: Ratios against peers, least: 1}
+  - {id: capability_heatmap, kind: chart, section: technology, needs: maturity, question: Which capabilities are missing?, title: Documented level of each capability, least: 2}
+  - {id: technology_map, kind: chart, section: technology, needs: technology_efficiency, question: Is the gap in cost or technology?, title: Raw cost score beside technology maturity, least: 3}
+  - {id: plan_sweep, kind: chart, section: potential, needs: scenarios, question: How much could these inputs sell?, title: Raw cost score at different sales levels, least: 3}
+  - {id: ceiling_card, kind: card, section: potential, needs: scenarios, question: How much could these inputs sell?, title: Sales ceiling, least: 1}
+  - {id: lever_table, kind: table, section: potential, needs: levers, question: What should we look at first?, title: Places to look first, least: 1}
+  - {id: model_table, kind: table, section: confidence, needs: leading_group, question: How sure is this?, title: Votes and agreement of the models, least: 1}
+colours: {peer: "#257de0", company: "#e0601f", leading: "#009c7e", worse: "#ec4647", better: "#257de0", muted: "#8a8a8a", ink: "#191919", soft: "#666666", grid: "#e6e6e6", surface: "#ffffff"}
+ramp: ["#cce3fd", "#9dc8f7", "#6aabf1", "#2370cd", "#0e3d7e"]
+width: 560
+checks: {min_contrast: 3.0, text_contrast: 4.5, label_gap_px: 2}

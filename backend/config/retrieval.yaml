@@ -1,0 +1,24 @@
+# What a run needs. scope firm: one job for each peer; industry: one job.
+needs:
+  finance: {scope: firm, max_age_days: 200, question: "{firm} annual figures"}
+  ownership: {scope: firm, max_age_days: 365, question: "{firm} parent company"}
+  patents: {scope: firm, max_age_days: 180, question: "{firm} patents"}
+  papers: {scope: industry, max_age_days: 180, question: "{product}"}
+  news: {scope: firm, max_age_days: 14, question: "{firm}"}
+  exchange_rates: {scope: industry, max_age_days: 200, question: PA.NUS.FCRF}
+  prices: {scope: industry, max_age_days: 200, question: FP.WPI.TOTL}
+  trade: {scope: industry, max_age_days: 300, question: "{hs}"}
+have_types:
+  finance: [xbrl_facts, annual_report, panel_template, prowess, capitaline]
+  ownership: [lei_records]
+  patents: [patents]
+  papers: [papers]
+  news: [news, news_index]
+  exchange_rates: [price_series]
+  prices: [price_series]
+  trade: [trade_data]
+variants:
+  ball bearings: [rolling bearings, anti-friction bearings]
+prior: {alpha: 2, beta: 1}
+conditional_age_days: 30
+simhash_distance: 3

@@ -1,0 +1,1619 @@
+# ForemanFlow v2.1: the exact list of modules, agents, sub-agents and methods to build.
+name: ForemanFlow
+version: '2.1'
+counts:
+  subsystems: 9
+  modules: 26
+  agents: 125
+  sub_agents: 375
+  by_kind:
+    llm: 6
+    worker: 69
+    human: 1
+    small_model: 20
+    engine: 29
+  by_phase:
+    prototype: 88
+    full: 34
+    later: 3
+llm:
+  provider: ollama
+  model: qwen3:8b
+  num_ctx: 8192
+  temperature: 0
+  seed: 7
+  think: false
+subsystems:
+- id: S0
+  name: Control Plane
+  package: app/control
+  modules:
+  - id: M01
+    name: Orchestrator
+    purpose: Turns an approved request into a graph of jobs and runs it to completion.
+    reads: RunState
+    writes: Job plan, status, approvals
+    on_failure: Caps every loop, then sends the item to the human queue
+    agents:
+    - id: M01.1
+      name: Run Planner
+      kind: llm
+      phase: prototype
+      build_step: B0
+      method: Fixed allowed graph; Qwen picks which optional analyses to run from a closed list; invalid choice uses the default plan
+      libraries: LangGraph, NetworkX
+      sub_agents:
+      - Job graph builder
+      - Dependency resolver
+      - Cost estimator
+    - id: M01.2
+      name: State Manager
+      kind: worker
+      phase: prototype
+      build_step: B0
+      method: Typed state saved after every node; resume from the last checkpoint
+      libraries: LangGraph SQLite saver
+      sub_agents:
+      - RunState store
+      - Checkpointer
+      - Resume handler
+    - id: M01.3
+      name: Dispatcher
+      kind: worker
+      phase: prototype
+      build_step: B0
+      method: Topological order; bounded parallel fan-out; ordered merge
+      libraries: LangGraph Send, asyncio
+      sub_agents:
+      - Parallel fan-out
+      - Concurrency limiter
+      - Result reducer
+    - id: M01.4
+      name: Approval Gatekeeper
+      kind: human
+      phase: prototype
+      build_step: B0
+      method: Run pauses until a person accepts or edits the record
+      libraries: LangGraph interrupt
+      sub_agents:
+      - C1 scope and variables
+      - C2 peer list
+      - C3 final report
+    - id: M01.5
+      name: Budget Guard
+      kind: worker
+      phase: prototype
+      build_step: B0
+      method: Counters for calls, seconds and retries checked before each node
+      libraries: standard library
+      sub_agents:
+      - Token cap
+      - Time cap
+      - Retry cap
+    - id: M01.6
+      name: Failure Router
+      kind: llm
+      phase: prototype
+      build_step: B0
+      method: Error class to allowed actions table; Qwen picks one only when several apply; default is the first safe action
+      libraries: tenacity
+      sub_agents:
+      - Retry policy
+      - Fallback picker
+      - Human queue
+  - id: M02
+    name: Policy and Model Gateway
+    purpose: Every outside request and every model call passes through here.
+    reads: Source registry, prompt files
+    writes: Allow or deny decisions, model responses
+    on_failure: Denies by default when a source or tool is not listed
+    agents:
+    - id: M02.1
+      name: Source Policy Checker
+      kind: worker
+      phase: prototype
+      build_step: B2
+      method: Allow-list lookup, then robots.txt rule match
+      libraries: Protego
+      sub_agents:
+      - Allow-list registry
+      - robots.txt check
+      - Licence tagger
+    - id: M02.2
+      name: Confidentiality Guard
+      kind: worker
+      phase: prototype
+      build_step: B2
+      method: Company tokens and figures blocked by exact and fuzzy match in every outbound URL and query
+      libraries: RapidFuzz, regex
+      sub_agents:
+      - Company data isolation
+      - Outbound redactor
+      - Personal-data filter
+    - id: M02.3
+      name: Model Router
+      kind: worker
+      phase: prototype
+      build_step: B0
+      method: Fixed map from task to Qwen, small model or template
+      libraries: ollama, transformers
+      sub_agents:
+      - Qwen3 8B route
+      - Small-model route
+      - Template fallback
+    - id: M02.4
+      name: Prompt Registry
+      kind: worker
+      phase: prototype
+      build_step: B0
+      method: Numbered prompt files bound to a schema; cache keyed by input hash
+      libraries: Jinja2, diskcache
+      sub_agents:
+      - Version store
+      - Schema binder
+      - Response cache
+    - id: M02.5
+      name: Injection Shield
+      kind: worker
+      phase: prototype
+      build_step: B2
+      method: 'Type check: prompts accept typed records or the founder''s words, never fetched text'
+      libraries: Pydantic
+      sub_agents:
+      - Page-text quarantine
+      - Typed-records-only rule
+      - Tool allow-list
+- id: S1
+  name: Intake and Scoping
+  package: app/intake
+  modules:
+  - id: M03
+    name: Company Intake
+    purpose: Collects the company's details by form or chat into one typed profile.
+    reads: Founder's answers and files
+    writes: CompanyProfile
+    on_failure: Asks again; never fills a blank with a guess
+    agents:
+    - id: M03.1
+      name: Intake Interviewer
+      kind: llm
+      phase: prototype
+      build_step: B1
+      method: Form first; in chat, Qwen maps one reply to named fields; code asks the next missing field
+      libraries: ollama
+      sub_agents:
+      - Form step picker
+      - Chat-to-field mapper
+      - Follow-up question picker
+    - id: M03.2
+      name: Statement Importer
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Header matching by string similarity and optimal assignment
+      libraries: pandas, RapidFuzz, SciPy
+      sub_agents:
+      - Sheet reader
+      - Column mapper
+      - Field confirmer
+    - id: M03.3
+      name: Field Validator
+      kind: worker
+      phase: prototype
+      build_step: B1
+      method: Unit algebra, accounting identities, robust range test
+      libraries: Pint, NumPy
+      sub_agents:
+      - Unit and currency lock
+      - Accounting identity check
+      - Range check
+    - id: M03.4
+      name: Stage Brancher
+      kind: worker
+      phase: prototype
+      build_step: B1
+      method: Decision table
+      libraries: standard library
+      sub_agents:
+      - Operating firm
+      - New product line
+      - Plan-only start-up
+    - id: M03.5
+      name: Completeness Scorer
+      kind: worker
+      phase: prototype
+      build_step: B1
+      method: Weighted coverage; dependency graph of fields to analyses
+      libraries: NetworkX
+      sub_agents:
+      - Required fields
+      - Which analyses unlock
+      - Missing-data note
+  - id: M04
+    name: SBU and DMU Scoping
+    purpose: Decides the business unit, the industry codes and the variables.
+    reads: CompanyProfile
+    writes: IndustryScope, VariableSet
+    on_failure: Stops at approval C1 if the product is unclear
+    agents:
+    - id: M04.1
+      name: Product Classifier
+      kind: small_model
+      phase: prototype
+      build_step: B4
+      method: Embedding similarity to NIC and HS descriptions, re-ranked by a cross-encoder; abstains on a small margin
+      libraries: sentence-transformers
+      sub_agents:
+      - Product parser
+      - Process parser
+      - Market parser
+    - id: M04.2
+      name: Industry Code Mapper
+      kind: worker
+      phase: prototype
+      build_step: B4
+      method: Concordance tables plus BM25 lookup
+      libraries: pandas, bm25s
+      sub_agents:
+      - NIC lookup
+      - HS lookup
+      - NAICS lookup
+    - id: M04.3
+      name: SBU Splitter
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Segment-note table rules; shared cost split by revenue share and flagged
+      libraries: pandas
+      sub_agents:
+      - Segment detector
+      - Shared-cost flagger
+      - DMU definer
+    - id: M04.4
+      name: Variable Set Selector
+      kind: worker
+      phase: prototype
+      build_step: B4
+      method: Peer-availability filter, correlation and VIF screen, sample-size rule R7
+      libraries: statsmodels
+      sub_agents:
+      - Variable menu filter
+      - Peers-publish-it test
+      - Sample-size rule R7
+    - id: M04.5
+      name: Research Brief Writer
+      kind: worker
+      phase: prototype
+      build_step: B4
+      method: Question templates filled from scope
+      libraries: Jinja2
+      sub_agents:
+      - Finance questions
+      - Technology questions
+      - Market questions
+  - id: M05
+    name: Peer Discovery
+    purpose: Finds leaders, mid-tier and small firms, with evidence for each.
+    reads: IndustryScope, Fact Store
+    writes: PeerSet with evidence
+    on_failure: No tier-1 or tier-2 evidence means the firm is left out
+    agents:
+    - id: M05.1
+      name: Candidate Finder
+      kind: worker
+      phase: prototype
+      build_step: B4
+      method: Code lookup, association lists, company-name counts in the index
+      libraries: pandas, SQLite FTS5
+      sub_agents:
+      - Industry-code search
+      - Association lists
+      - News and web mentions
+    - id: M05.2
+      name: Similarity Ranker
+      kind: small_model
+      phase: prototype
+      build_step: B4
+      method: BGE-M3 cosine with size-band and segment-share filters
+      libraries: sentence-transformers
+      sub_agents:
+      - Product embedding match
+      - Segment-share filter
+      - Size band
+    - id: M05.3
+      name: Evidence Verifier
+      kind: small_model
+      phase: prototype
+      build_step: B4
+      method: Entailment test of 'the firm makes the product' with a calibrated threshold
+      libraries: DeBERTa zero-shot, scikit-learn
+      sub_agents:
+      - Makes-the-product check
+      - Exclusion reason
+      - Source binder
+    - id: M05.4
+      name: Role Labeller
+      kind: worker
+      phase: prototype
+      build_step: B4
+      method: Sales quantiles and input-output position
+      libraries: pandas
+      sub_agents:
+      - Leader
+      - Mid-tier or small
+      - Upstream or downstream
+    - id: M05.5
+      name: Peer Set Auditor
+      kind: engine
+      phase: full
+      build_step: B9
+      method: Isolation forest on cost shares; leave-one-out change in scores
+      libraries: scikit-learn
+      sub_agents:
+      - Odd-peer test
+      - Leave-one-out effect
+      - Coverage estimate
+- id: S2
+  name: Data Acquisition
+  package: app/acquisition
+  modules:
+  - id: M06
+    name: Retrieval Planning
+    purpose: Turns questions into the smallest set of fetch jobs.
+    reads: Research brief, repository gaps
+    writes: Fetch jobs
+    on_failure: Falls back down the tier list, then reports a gap
+    agents:
+    - id: M06.1
+      name: Repository Lookup
+      kind: worker
+      phase: prototype
+      build_step: B2
+      method: Set difference of needed and stored records, with age limits
+      libraries: SQLAlchemy
+      sub_agents:
+      - Already-have test
+      - Freshness rule
+      - Gap list
+    - id: M06.2
+      name: Sub-query Writer
+      kind: worker
+      phase: prototype
+      build_step: B2
+      method: Templates with a synonym list grown from corpus co-occurrence
+      libraries: Jinja2, scikit-learn
+      sub_agents:
+      - Question splitter
+      - Synonym expander
+      - Language variants
+    - id: M06.3
+      name: Source Router
+      kind: worker
+      phase: prototype
+      build_step: B2
+      method: Tier order, then past success rate with a Beta prior
+      libraries: SciPy
+      sub_agents:
+      - Tier ranking
+      - API-first rule
+      - Fallback chain
+    - id: M06.4
+      name: Request Deduplicator
+      kind: worker
+      phase: prototype
+      build_step: B2
+      method: Canonical URL and SHA-256
+      libraries: url-normalize, hashlib
+      sub_agents:
+      - URL canonicaliser
+      - Content-hash test
+      - Job merger
+  - id: M07
+    name: Fetch and Crawl
+    purpose: The scraping subsystem. Runs jobs on request from any module.
+    reads: Fetch jobs
+    writes: Raw files with fetch metadata
+    on_failure: Backs off on 429 and 503; a blocked site stays blocked
+    agents:
+    - id: M07.1
+      name: API Connector Pool
+      kind: worker
+      phase: prototype
+      build_step: B2
+      method: One typed client per source with retry and rate limit
+      libraries: httpx, tenacity, aiolimiter
+      sub_agents:
+      - SEC EDGAR
+      - OpenAlex and EPO patents
+      - GDELT news index
+    - id: M07.2
+      name: Web Crawler
+      kind: worker
+      phase: prototype
+      build_step: B2
+      method: Static fetch first, browser only if the text is empty; main-text extraction
+      libraries: httpx, Trafilatura, Crawl4AI
+      sub_agents:
+      - Static fetch
+      - Browser render
+      - Per-domain rate limiter
+    - id: M07.3
+      name: Document Downloader
+      kind: worker
+      phase: prototype
+      build_step: B2
+      method: Streamed download, type check, hash
+      libraries: httpx, filetype
+      sub_agents:
+      - Annual reports
+      - Investor presentations
+      - Product datasheets
+    - id: M07.4
+      name: Licensed Import Desk
+      kind: worker
+      phase: prototype
+      build_step: B1
+      method: Column map per export format; schema check
+      libraries: pandas, openpyxl
+      sub_agents:
+      - Prowess export
+      - Capitaline export
+      - Manual file drop
+    - id: M07.5
+      name: Change Watcher
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Conditional requests and SimHash distance
+      libraries: httpx, simhash
+      sub_agents:
+      - New-filing watcher
+      - Page difference check
+      - Refresh trigger
+  - id: M08
+    name: Document Understanding
+    purpose: Turns PDFs and pages into text, tables and page locations.
+    reads: Raw files
+    writes: Parsed pages, tables, chunks
+    on_failure: Low-quality scans go to OCR, then to a person
+    agents:
+    - id: M08.1
+      name: Document Classifier
+      kind: small_model
+      phase: prototype
+      build_step: B2
+      method: TF-IDF with logistic regression plus keyword rules; abstains below threshold
+      libraries: scikit-learn
+      sub_agents:
+      - Document type
+      - Fiscal period
+      - Standalone or consolidated
+    - id: M08.2
+      name: Layout Parser
+      kind: small_model
+      phase: prototype
+      build_step: B2
+      method: Layout and table structure with page and box
+      libraries: Docling, pdfplumber as check
+      sub_agents:
+      - Text and headings
+      - Tables with cells
+      - Page and box location
+    - id: M08.3
+      name: OCR Fallback
+      kind: small_model
+      phase: full
+      build_step: B9
+      method: Text-density test, then OCR with confidence
+      libraries: RapidOCR
+      sub_agents:
+      - Scan detector
+      - OCR engine
+      - Quality score
+    - id: M08.4
+      name: Section Finder
+      kind: worker
+      phase: prototype
+      build_step: B3
+      method: BM25 on headings and page text, then sequence rules
+      libraries: bm25s, regex
+      sub_agents:
+      - Statement locator
+      - Notes locator
+      - Segment-note locator
+    - id: M08.5
+      name: Chunker and Embedder
+      kind: small_model
+      phase: prototype
+      build_step: B2
+      method: Structure-aware chunks, dense vectors
+      libraries: BGE-M3, LanceDB
+      sub_agents:
+      - Chunk splitter
+      - Embedding model
+      - Index writer
+- id: S3
+  name: Data Repository
+  package: app/repository
+  modules:
+  - id: M09
+    name: Evidence Store
+    purpose: Holds every raw file, value and fact with its origin.
+    reads: All collectors
+    writes: Observations, facts, frozen snapshots
+    on_failure: 'Append-only: a correction adds a row, never overwrites'
+    agents:
+    - id: M09.1
+      name: Raw Vault
+      kind: worker
+      phase: prototype
+      build_step: B2
+      method: Content-addressed files
+      libraries: hashlib, pathlib
+      sub_agents:
+      - Original file
+      - Fetch metadata
+      - Content hash
+    - id: M09.2
+      name: Observation Ledger
+      kind: worker
+      phase: prototype
+      build_step: B1
+      method: Append-only rows with a version chain
+      libraries: SQLAlchemy
+      sub_agents:
+      - Typed numeric values
+      - Provenance record
+      - Append-only history
+    - id: M09.3
+      name: Fact Store
+      kind: worker
+      phase: prototype
+      build_step: B2
+      method: Append-only facts with quote and offsets
+      libraries: SQLAlchemy
+      sub_agents:
+      - Text facts
+      - Evidence quote
+      - Source tier
+    - id: M09.4
+      name: Search Index
+      kind: small_model
+      phase: prototype
+      build_step: B2
+      method: Dense and BM25 lists joined by reciprocal rank fusion, then re-ranked
+      libraries: LanceDB, BGE re-ranker
+      sub_agents:
+      - Vector search
+      - Keyword search
+      - Metadata filter
+    - id: M09.5
+      name: Snapshot Manager
+      kind: worker
+      phase: prototype
+      build_step: B1
+      method: Frozen Parquet panel named by hash
+      libraries: pandas, PyArrow
+      sub_agents:
+      - Panel freeze
+      - Snapshot ID
+      - Lineage view
+  - id: M10
+    name: Entity and Knowledge Graph
+    purpose: Knows which names are the same firm and how firms and technologies connect.
+    reads: Facts, observations
+    writes: Entity IDs, graph edges
+    on_failure: Ambiguous matches wait for a person
+    agents:
+    - id: M10.1
+      name: Entity Resolver
+      kind: engine
+      phase: prototype
+      build_step: B2
+      method: Identifier match, then Fellegi-Sunter linkage
+      libraries: Splink, RapidFuzz
+      sub_agents:
+      - Name normaliser
+      - CIN, LEI and CIK match
+      - Ambiguity queue
+    - id: M10.2
+      name: Ownership Linker
+      kind: worker
+      phase: full
+      build_step: B9
+      method: LEI parent data and annual-report lists; transitive closure
+      libraries: GLEIF API, NetworkX
+      sub_agents:
+      - Parent links
+      - Subsidiary flags
+      - Related-party edges
+    - id: M10.3
+      name: Supply-chain Graph Builder
+      kind: small_model
+      phase: full
+      build_step: B9
+      method: Entity recognition plus entailment for supplier and buyer relations
+      libraries: GLiNER, DeBERTa
+      sub_agents:
+      - Supplier edges
+      - Buyer edges
+      - Input-output skeleton
+    - id: M10.4
+      name: Technology Graph Builder
+      kind: small_model
+      phase: full
+      build_step: B9
+      method: Entity recognition, patent-class links, edge confidence
+      libraries: GLiNER, NetworkX
+      sub_agents:
+      - Firm-technology edges
+      - Technology-process edges
+      - Patent and paper links
+  - id: M11
+    name: Data Quality
+    purpose: Makes figures comparable and rejects those that do not add up.
+    reads: Raw observations
+    writes: Clean panel, flags, coverage
+    on_failure: At most two re-extractions, then the human queue
+    agents:
+    - id: M11.1
+      name: Normaliser
+      kind: worker
+      phase: prototype
+      build_step: B3
+      method: Average-year exchange rates, price deflators, fiscal alignment
+      libraries: World Bank API, pandas
+      sub_agents:
+      - Currency
+      - Inflation
+      - Fiscal-year alignment
+    - id: M11.2
+      name: Identity Checker
+      kind: worker
+      phase: prototype
+      build_step: B3
+      method: Least-squares reconciliation, chi-square test, largest normalised adjustment
+      libraries: NumPy, SciPy
+      sub_agents:
+      - Profit identity
+      - Segment sums
+      - Year-on-year jump
+    - id: M11.3
+      name: Conflict Resolver
+      kind: worker
+      phase: prototype
+      build_step: B3
+      method: Tier order, restatement rule, then human queue
+      libraries: pandas
+      sub_agents:
+      - Tier precedence
+      - Restatement rule
+      - Human queue
+    - id: M11.4
+      name: Outlier Detector
+      kind: engine
+      phase: prototype
+      build_step: B3
+      method: Robust Mahalanobis distance, isolation forest, frontier influence
+      libraries: scikit-learn
+      sub_agents:
+      - Ratio outliers
+      - Influence on frontier
+      - Re-extract trigger
+    - id: M11.5
+      name: Coverage Reporter
+      kind: worker
+      phase: prototype
+      build_step: B3
+      method: Counts, reasons and revenue share covered
+      libraries: pandas
+      sub_agents:
+      - Dropped-firm log
+      - Missing-variable log
+      - Industry share estimate
+- id: S4
+  name: Domain Intelligence
+  package: app/domain
+  modules:
+  - id: M12
+    name: Financial Information
+    purpose: Collects the figures the frontier and benchmarks need.
+    reads: XBRL, database exports, statement pages
+    writes: Observations
+    on_failure: A number not found in the quoted text is rejected
+    agents:
+    - id: M12.1
+      name: Structured Reader
+      kind: worker
+      phase: prototype
+      build_step: B3
+      method: XBRL tag map with period and unit filters
+      libraries: httpx, pandas
+      sub_agents:
+      - XBRL tag map
+      - Database field map
+      - Period selector
+    - id: M12.2
+      name: Statement Extractor
+      kind: small_model
+      phase: prototype
+      build_step: B3
+      method: Line-item matching by text and position scores, solved as optimal assignment
+      libraries: RapidFuzz, sentence-transformers, SciPy
+      sub_agents:
+      - Profit and loss
+      - Balance sheet
+      - Cash flow
+    - id: M12.3
+      name: Notes Extractor
+      kind: small_model
+      phase: prototype
+      build_step: B3
+      method: Same matcher on note tables; quantity parser
+      libraries: Docling, Pint
+      sub_agents:
+      - Materials and power notes
+      - Employee cost
+      - Segment results
+    - id: M12.4
+      name: Related-party Extractor
+      kind: small_model
+      phase: full
+      build_step: B9
+      method: Table matcher with a relation dictionary
+      libraries: RapidFuzz
+      sub_agents:
+      - Purchases from parent
+      - Royalties
+      - Sales to group
+    - id: M12.5
+      name: Span Verifier
+      kind: worker
+      phase: prototype
+      build_step: B3
+      method: Number parsed from the source box must equal the stored value
+      libraries: regex, Decimal
+      sub_agents:
+      - Quote is on the page
+      - Number is in the quote
+      - Unit is in the header
+  - id: M13
+    name: Company Information
+    purpose: Builds the same profile for the input company and every peer.
+    reads: Annual reports, company sites
+    writes: Company facts
+    on_failure: Unsupported fields stay marked unknown
+    agents:
+    - id: M13.1
+      name: Profile Builder
+      kind: small_model
+      phase: prototype
+      build_step: B4
+      method: Entity recognition with rules; agreement across sources
+      libraries: GLiNER, spaCy
+      sub_agents:
+      - Products and segments
+      - Locations
+      - Age and ownership
+    - id: M13.2
+      name: Capacity Extractor
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Quantity and unit patterns near capacity terms
+      libraries: quantulum3, Pint
+      sub_agents:
+      - Plants
+      - Installed capacity
+      - Utilisation
+    - id: M13.3
+      name: Strategy and Event Reader
+      kind: small_model
+      phase: full
+      build_step: B9
+      method: Zero-shot event classes with calibrated threshold
+      libraries: DeBERTa zero-shot
+      sub_agents:
+      - Expansion and capex
+      - Mergers and alliances
+      - Product launches
+    - id: M13.4
+      name: Quality and Certification Reader
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Certificate patterns and dictionary
+      libraries: regex
+      sub_agents:
+      - Certifications
+      - Customer approvals
+      - Recalls and disputes
+  - id: M14
+    name: Technology Information
+    purpose: Finds what technology each firm uses, owns or is developing.
+    reads: Patents, papers, datasheets, reports
+    writes: Technology observations
+    on_failure: No evidence is recorded as unknown, not as zero
+    agents:
+    - id: M14.1
+      name: Technology Taxonomy Builder
+      kind: engine
+      phase: prototype
+      build_step: B5
+      method: Patent-class groups and c-TF-IDF phrase clusters; a person names and weights them
+      libraries: scikit-learn (HDBSCAN)
+      sub_agents:
+      - Capability list
+      - Level definitions
+      - Weights for approval
+    - id: M14.2
+      name: Patent Agent
+      kind: worker
+      phase: prototype
+      build_step: B5
+      method: Portfolio fetch, class shares, family deduplication, TextRank key claims
+      libraries: EPO OPS, NetworkX
+      sub_agents:
+      - Portfolio fetch
+      - Patent-class profile
+      - Claim summary
+    - id: M14.3
+      name: Research Paper Agent
+      kind: engine
+      phase: full
+      build_step: B9
+      method: Topic counts and Mann-Kendall trend test
+      libraries: OpenAlex, pymannkendall
+      sub_agents:
+      - Paper search
+      - Topic trend
+      - Method summary
+    - id: M14.4
+      name: Product Specification Agent
+      kind: worker
+      phase: prototype
+      build_step: B5
+      method: Parsed table rows with unit conversion
+      libraries: pandas, Pint
+      sub_agents:
+      - Datasheet reader
+      - Parameter table
+      - Unit normaliser
+    - id: M14.5
+      name: Process Technology Agent
+      kind: small_model
+      phase: prototype
+      build_step: B5
+      method: Term and entity match, then entailment for each capability level
+      libraries: GLiNER, DeBERTa
+      sub_agents:
+      - Machines and automation
+      - Materials and coatings
+      - Digital and quality systems
+    - id: M14.6
+      name: Standards Agent
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Standard-number patterns
+      libraries: regex
+      sub_agents:
+      - Standards list
+      - Compliance evidence
+      - Upcoming changes
+  - id: M15
+    name: Market and News
+    purpose: Collects market size, events, prices and policy with dates.
+    reads: News index, statistics, trade data
+    writes: Market facts, events, indices
+    on_failure: Single-source claims are labelled as such
+    agents:
+    - id: M15.1
+      name: News Event Agent
+      kind: small_model
+      phase: prototype
+      build_step: B5
+      method: MinHash duplicates, event classes, entity link
+      libraries: datasketch, DeBERTa
+      sub_agents:
+      - Event detector
+      - Duplicate merger
+      - Event type label
+    - id: M15.2
+      name: Source Credibility Rater
+      kind: worker
+      phase: prototype
+      build_step: B5
+      method: Publisher table, two-source rule, date checks
+      libraries: pandas
+      sub_agents:
+      - Publisher tier
+      - Two-source rule
+      - Date and author check
+    - id: M15.3
+      name: Market Size Agent
+      kind: small_model
+      phase: full
+      build_step: B9
+      method: Number and definition extraction; range from grouped estimates
+      libraries: GLiNER, Pint
+      sub_agents:
+      - Estimate collector
+      - Definition checker
+      - Range builder
+    - id: M15.4
+      name: Price and Cost Index Agent
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Index series joined by month and year
+      libraries: World Bank data, pandas
+      sub_agents:
+      - Commodity prices
+      - Wage and power indices
+      - Exchange rates
+    - id: M15.5
+      name: Trade and Policy Agent
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Trade by HS code; dated policy records
+      libraries: UN Comtrade API
+      sub_agents:
+      - Imports and exports
+      - Duties and incentives
+      - Regulation changes
+- id: S5
+  name: Analysis
+  package: app/analysis
+  modules:
+  - id: M16
+    name: Frontier Analysis
+    purpose: Estimates best practice and places the company against it.
+    reads: Panel snapshot, company figures
+    writes: EngineResult
+    on_failure: Infeasible or inaccurate solves are reported, never hidden
+    agents:
+    - id: M16.1
+      name: Model Builder
+      kind: engine
+      phase: prototype
+      build_step: B1
+      method: Matrix build, rank test, returns-to-scale test by bootstrap
+      libraries: NumPy, SciPy
+      sub_agents:
+      - Variable matrix
+      - Returns-to-scale choice
+      - Negative-value switch
+    - id: M16.2
+      name: Envelopment Engine
+      kind: engine
+      phase: prototype
+      build_step: B1
+      method: Two-phase DEA and range directional programmes
+      libraries: SciPy HiGHS
+      sub_agents:
+      - DEA score
+      - Range directional model
+      - Slacks, targets, peers
+    - id: M16.3
+      name: Noise-aware Engine
+      kind: engine
+      phase: prototype
+      build_step: B1
+      method: SFA by maximum likelihood; StoNED by convex programming
+      libraries: SciPy, CVXPY
+      sub_agents:
+      - SFA
+      - StoNED
+      - Dynamic StoNED (later)
+    - id: M16.4
+      name: Uncertainty Engine
+      kind: engine
+      phase: prototype
+      build_step: B1
+      method: Simar-Wilson bootstrap, leave-one-out, measurement-error simulation
+      libraries: NumPy, joblib
+      sub_agents:
+      - Bootstrap intervals
+      - Leave-one-out
+      - Order-m (later)
+    - id: M16.5
+      name: Scenario Engine
+      kind: engine
+      phase: prototype
+      build_step: B6
+      method: Super-efficiency, output-side DEA, plan sweep with root finding
+      libraries: SciPy
+      sub_agents:
+      - Input-side score
+      - Sales ceiling
+      - Plan ranges
+    - id: M16.6
+      name: Adjudicator
+      kind: engine
+      phase: prototype
+      build_step: B6
+      method: Top quartile in 3 of 4 models; Kendall agreement
+      libraries: SciPy
+      sub_agents:
+      - 3-of-4 model vote
+      - Disagreement flag
+      - Sample-size warning
+    - id: M16.7
+      name: Productivity Engine
+      kind: engine
+      phase: later
+      build_step: B9
+      method: Malmquist index and dynamic StoNED
+      libraries: CVXPY
+      sub_agents:
+      - Malmquist index
+      - Frontier shift
+      - Catch-up
+  - id: M17
+    name: Financial Benchmark
+    purpose: Explains the gap line by line in ordinary ratios.
+    reads: Panel snapshot, company figures
+    writes: Ratios, percentiles, cost bridge
+    on_failure: Skips a ratio if any input is missing
+    agents:
+    - id: M17.1
+      name: Ratio Engine
+      kind: engine
+      phase: prototype
+      build_step: B6
+      method: Formula table with missing-value rules
+      libraries: pandas
+      sub_agents:
+      - Cost ratios
+      - Margins and returns
+      - Working-capital days
+    - id: M17.2
+      name: Percentile Ranker
+      kind: engine
+      phase: prototype
+      build_step: B6
+      method: Weighted percentiles within size band; Theil-Sen trend
+      libraries: SciPy
+      sub_agents:
+      - Peer percentile
+      - Size-band percentile
+      - Trend
+    - id: M17.3
+      name: Cost Bridge Builder
+      kind: engine
+      phase: prototype
+      build_step: B6
+      method: Exact additive decomposition; Shapley split for interactions
+      libraries: NumPy
+      sub_agents:
+      - Company-to-peer gap
+      - Line-by-line bridge
+      - Scale effect
+    - id: M17.4
+      name: Financial Health Engine
+      kind: engine
+      phase: full
+      build_step: B9
+      method: Volatility, cover and cash-conversion measures
+      libraries: pandas
+      sub_agents:
+      - Margin volatility
+      - Leverage and cover
+      - Cash conversion
+    - id: M17.5
+      name: Unit Economics Engine
+      kind: engine
+      phase: full
+      build_step: B9
+      method: Break-even and elasticity by automatic sensitivity sweep
+      libraries: SALib
+      sub_agents:
+      - Contribution margin
+      - Break-even volume
+      - Sensitivity
+  - id: M18
+    name: Technology Analysis
+    purpose: Compares the company's technology with market leaders.
+    reads: Technology observations
+    writes: Maturity ranges, gaps, proximity
+    on_failure: Shows a range when evidence is thin
+    agents:
+    - id: M18.1
+      name: Maturity Scorer
+      kind: engine
+      phase: prototype
+      build_step: B5
+      method: Weighted index with bounds for unknowns
+      libraries: NumPy
+      sub_agents:
+      - Level per capability
+      - Weighted index
+      - Unknown-aware range
+    - id: M18.2
+      name: Capability Gap Engine
+      kind: engine
+      phase: prototype
+      build_step: B5
+      method: Interval comparison with leaders
+      libraries: pandas
+      sub_agents:
+      - Missing capabilities
+      - Leader comparison
+      - Evidence list
+    - id: M18.3
+      name: Portfolio Proximity Engine
+      kind: engine
+      phase: full
+      build_step: B9
+      method: Cosine on class shares; earth mover's distance on text vectors
+      libraries: POT, scikit-learn
+      sub_agents:
+      - Patent-class cosine
+      - Text-embedding distance
+      - Nearest rivals
+    - id: M18.4
+      name: Emergence Tracker
+      kind: engine
+      phase: full
+      build_step: B9
+      method: Logistic growth fit with intervals and change points
+      libraries: SciPy, ruptures
+      sub_agents:
+      - S-curve fit
+      - Patent and paper growth
+      - Stage label
+    - id: M18.5
+      name: Technology-Efficiency Linker
+      kind: engine
+      phase: full
+      build_step: B9
+      method: Spearman correlation with permutation test
+      libraries: SciPy
+      sub_agents:
+      - Two-axis map
+      - Rank correlation
+      - Not-causal caveat
+  - id: M19
+    name: Market Position
+    purpose: Shows where the company stands in its market.
+    reads: Market facts, panel
+    writes: Share range, groups, growth split
+    on_failure: No defensible market total means no share figure
+    agents:
+    - id: M19.1
+      name: Share and Concentration Engine
+      kind: engine
+      phase: full
+      build_step: B9
+      method: Interval arithmetic on shares and HHI
+      libraries: NumPy
+      sub_agents:
+      - Market-share range
+      - HHI
+      - Share trend
+    - id: M19.2
+      name: Strategic Group Engine
+      kind: engine
+      phase: full
+      build_step: B9
+      method: Gaussian mixture with BIC; stability by resampling
+      libraries: scikit-learn
+      sub_agents:
+      - Clustering
+      - Group labels
+      - Distance to next group
+    - id: M19.3
+      name: Growth Decomposer
+      kind: engine
+      phase: full
+      build_step: B9
+      method: Log-change split
+      libraries: NumPy
+      sub_agents:
+      - Market growth
+      - Share gain
+      - Price effect
+    - id: M19.4
+      name: Exposure Engine
+      kind: engine
+      phase: later
+      build_step: B9
+      method: Shock pass-through by Monte Carlo
+      libraries: NumPy
+      sub_agents:
+      - Supplier dependence
+      - Input-price shock
+      - Customer concentration
+  - id: M20
+    name: Potential and Strategy
+    purpose: Puts a rupee value on each gap and ranks what to look at first.
+    reads: Results of M16 to M19
+    writes: Ranked levers, headroom, risks
+    on_failure: A lever without a computed gap is not listed
+    agents:
+    - id: M20.1
+      name: Gap Valuer
+      kind: engine
+      phase: prototype
+      build_step: B6
+      method: Target gap in rupees with bootstrap interval
+      libraries: NumPy
+      sub_agents:
+      - Rupee value per gap
+      - Interval on value
+      - Ranking
+    - id: M20.2
+      name: Lever Mapper
+      kind: worker
+      phase: prototype
+      build_step: B6
+      method: Rule table from gap type to lever, ranked by value and certainty
+      libraries: PyYAML, pandas
+      sub_agents:
+      - Cost levers
+      - Technology levers
+      - Scale levers
+    - id: M20.3
+      name: Headroom Estimator
+      kind: engine
+      phase: full
+      build_step: B9
+      method: Minimum of sales ceiling, capacity and market limits
+      libraries: NumPy
+      sub_agents:
+      - Sales ceiling
+      - Capacity limit
+      - Market limit
+    - id: M20.4
+      name: Risk Register Builder
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Rule table with likelihood and impact scores
+      libraries: PyYAML
+      sub_agents:
+      - Data risks
+      - Market risks
+      - Execution risks
+    - id: M20.5
+      name: Product-mix Optimiser
+      kind: engine
+      phase: later
+      build_step: B9
+      method: Mean-variance and CVaR programmes with shrinkage covariance
+      libraries: CVXPY, scikit-learn
+      sub_agents:
+      - Product returns
+      - Mean-variance
+      - CVaR
+- id: S6
+  name: Assurance
+  package: app/assurance
+  modules:
+  - id: M21
+    name: Interpretation
+    purpose: Writes claims in five fixed types, each tied to data.
+    reads: Analysis results, facts
+    writes: Draft claims with references
+    on_failure: A claim without a reference is not accepted
+    agents:
+    - id: M21.1
+      name: Finance Interpreter
+      kind: worker
+      phase: prototype
+      build_step: B7
+      method: Sentence templates chosen by sign, size and certainty
+      libraries: Jinja2
+      sub_agents:
+      - Position claims
+      - Peer claims
+      - Gap claims
+    - id: M21.2
+      name: Technology Interpreter
+      kind: worker
+      phase: prototype
+      build_step: B7
+      method: Sentence templates with evidence links
+      libraries: Jinja2
+      sub_agents:
+      - Capability claims
+      - Evidence citations
+      - Unknowns
+    - id: M21.3
+      name: Market Interpreter
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Sentence templates with source and date
+      libraries: Jinja2
+      sub_agents:
+      - Context claims
+      - Event claims
+      - Size claims
+    - id: M21.4
+      name: Synthesiser
+      kind: llm
+      phase: prototype
+      build_step: B7
+      method: Qwen joins verified claims into short paragraphs using number slots; template order as fallback
+      libraries: ollama
+      sub_agents:
+      - Cross-domain story
+      - Priority order
+      - Open questions
+  - id: M22
+    name: Critic and Verification
+    purpose: Tests every claim against its number or source.
+    reads: Draft claims, results, sources
+    writes: Pass, rewrite or drop
+    on_failure: Three rounds, then the claim is dropped
+    agents:
+    - id: M22.1
+      name: Number Checker
+      kind: worker
+      phase: prototype
+      build_step: B1
+      method: Slot values re-read from results and compared
+      libraries: Decimal
+      sub_agents:
+      - Reference resolver
+      - Value match
+      - Rounding rule
+    - id: M22.2
+      name: Source Checker
+      kind: small_model
+      phase: prototype
+      build_step: B7
+      method: Entailment of claim by quoted source, calibrated for precision
+      libraries: DeBERTa, scikit-learn
+      sub_agents:
+      - Does the source say it?
+      - Quote match
+      - Date check
+    - id: M22.3
+      name: Language Checker
+      kind: worker
+      phase: prototype
+      build_step: B7
+      method: Word lists and patterns for cause, promise and certainty
+      libraries: regex
+      sub_agents:
+      - Causal words
+      - Certainty versus interval
+      - Promise words
+    - id: M22.4
+      name: Consistency Checker
+      kind: small_model
+      phase: prototype
+      build_step: B7
+      method: Pairwise rule and contradiction test
+      libraries: DeBERTa
+      sub_agents:
+      - Section conflicts
+      - Unit conflicts
+      - Duplicate claims
+    - id: M22.5
+      name: Rewrite Loop Controller
+      kind: worker
+      phase: prototype
+      build_step: B7
+      method: Counter with drop rule
+      libraries: LangGraph
+      sub_agents:
+      - Reason returned
+      - Three-round cap
+      - Drop rule
+- id: S7
+  name: Delivery
+  package: app/delivery
+  modules:
+  - id: M23
+    name: Visualisation
+    purpose: Turns results into chart and table specifications.
+    reads: Analysis results
+    writes: Chart specs, tables, cards
+    on_failure: Falls back to a table if a chart fails its checks
+    agents:
+    - id: M23.1
+      name: Chart Selector
+      kind: worker
+      phase: prototype
+      build_step: B7
+      method: Decision table on question and data shape
+      libraries: standard library
+      sub_agents:
+      - Question type
+      - Data shape
+      - Chart rule table
+    - id: M23.2
+      name: Chart Spec Builder
+      kind: worker
+      phase: prototype
+      build_step: B7
+      method: Declarative chart specification
+      libraries: Altair
+      sub_agents:
+      - Frontier plot
+      - Cost bridge
+      - Technology heatmap
+    - id: M23.3
+      name: Table and Card Builder
+      kind: worker
+      phase: prototype
+      build_step: B7
+      method: Typed tables and cards
+      libraries: Pydantic
+      sub_agents:
+      - Peer table
+      - Metric card
+      - Evidence drawer
+    - id: M23.4
+      name: Visual Checker
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Label overlap, contrast and axis tests
+      libraries: vl-convert, Pillow
+      sub_agents:
+      - Label overlap
+      - Colour contrast
+      - Axis honesty
+  - id: M24
+    name: Report and Conversation
+    purpose: Assembles the answer as blocks a chat interface can stream.
+    reads: Verified claims, specs
+    writes: Report blocks, brief, exports
+    on_failure: Missing sections say what data was missing
+    agents:
+    - id: M24.1
+      name: Storyline Planner
+      kind: worker
+      phase: prototype
+      build_step: B7
+      method: Section order by value at stake and certainty
+      libraries: pandas
+      sub_agents:
+      - Headline
+      - Section order
+      - Length limit
+    - id: M24.2
+      name: Block Assembler
+      kind: worker
+      phase: prototype
+      build_step: B1
+      method: Ordered typed blocks with claim links
+      libraries: Pydantic, FastAPI
+      sub_agents:
+      - Typed blocks
+      - Claim links
+      - Stream to chat
+    - id: M24.3
+      name: Brief Writer
+      kind: llm
+      phase: prototype
+      build_step: B7
+      method: Qwen words a one-page brief from the top verified claims; template as fallback
+      libraries: ollama
+      sub_agents:
+      - One-page brief
+      - First three actions
+      - Main caveat
+    - id: M24.4
+      name: Exporter
+      kind: worker
+      phase: prototype
+      build_step: B7
+      method: HTML template to PDF through the installed browser
+      libraries: Jinja2, Playwright
+      sub_agents:
+      - HTML
+      - PDF
+      - JSON and CSV
+    - id: M24.5
+      name: Follow-up Answerer
+      kind: llm
+      phase: full
+      build_step: B9
+      method: Retrieval over verified claims; Qwen words the answer
+      libraries: LanceDB, ollama
+      sub_agents:
+      - Question router
+      - Stored-result lookup
+      - New-run proposer
+- id: S8
+  name: Operations and Learning
+  package: app/operations
+  modules:
+  - id: M25
+    name: Observability and Evaluation
+    purpose: Records every step and blocks releases that get worse.
+    reads: All node events
+    writes: Traces, scores, alerts
+    on_failure: A failed regression test blocks the release
+    agents:
+    - id: M25.1
+      name: Tracer
+      kind: worker
+      phase: prototype
+      build_step: B0
+      method: Structured events per node
+      libraries: structlog
+      sub_agents:
+      - Node trace
+      - Token and cost log
+      - Latency
+    - id: M25.2
+      name: Golden-set Evaluator
+      kind: worker
+      phase: prototype
+      build_step: B3
+      method: Precision, recall and exact match with bootstrap intervals
+      libraries: scikit-learn
+      sub_agents:
+      - Extraction accuracy
+      - Peer recall
+      - Claim traceability
+    - id: M25.3
+      name: Regression Gate
+      kind: worker
+      phase: prototype
+      build_step: B8
+      method: Stored baseline compared by paired test
+      libraries: pytest, SciPy
+      sub_agents:
+      - Synthetic-truth tests
+      - Prompt version compare
+      - Release block
+    - id: M25.4
+      name: Drift Monitor
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Failure-rate control chart; population stability index
+      libraries: NumPy
+      sub_agents:
+      - Source failures
+      - Page-layout changes
+      - Accuracy trend
+  - id: M26
+    name: Industry Packs
+    purpose: Saves approved peers, variables and taxonomy so the next run is cheaper.
+    reads: Approved artefacts, corrections
+    writes: Versioned industry packs
+    on_failure: An expired pack asks for a fresh approval
+    agents:
+    - id: M26.1
+      name: Pack Builder
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Signed YAML bundle of approved records
+      libraries: PyYAML
+      sub_agents:
+      - Approved peers
+      - Variable set
+      - Technology taxonomy
+    - id: M26.2
+      name: Correction Learner
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Human fixes added to training and threshold calibration
+      libraries: scikit-learn
+      sub_agents:
+      - Human-fix log
+      - Rule updates
+      - Extraction examples
+    - id: M26.3
+      name: Pack Versioner
+      kind: worker
+      phase: full
+      build_step: B9
+      method: Semantic version with validity dates
+      libraries: packaging
+      sub_agents:
+      - Version ID
+      - Valid-from date
+      - Change note

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-data-delete"
+description = "Enables the data_delete command without any pre-configured scope."
+commands.allow = ["data_delete"]
+
+[[permission]]
+identifier = "deny-data-delete"
+description = "Denies the data_delete command without any pre-configured scope."
+commands.deny = ["data_delete"]

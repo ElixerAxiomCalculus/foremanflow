@@ -1,0 +1,199 @@
+steps:
+  1:
+    name: Company profile
+    agents:
+      M01.2: []
+      M01.5: []
+      M02.3: []
+      M02.4: []
+      M02.5: []
+      M03.1: []
+      M03.2: []
+      M03.3: [M03.1, M03.2]
+      M03.4: [M03.3]
+      M03.5: [M03.4]
+      M01.1: [M03.5]
+      M01.3: [M01.1]
+  2:
+    name: Scope and variables
+    gate: C1
+    agents:
+      M04.1: []
+      M04.2: [M04.1]
+      M04.3: [M04.2]
+      M04.4: [M04.3]
+      M04.5: [M04.4]
+  3:
+    name: Peers
+    gate: C2
+    agents:
+      M08.2#0: []
+      M08.3#0: [M08.2#0]
+      M08.1#0: [M08.3#0]
+      M08.4#0: [M08.1#0]
+      M08.5#0: [M08.4#0]
+      M05.1: [M08.5#0]
+      M10.1: [M05.1]
+      M05.2: [M10.1]
+      M05.3: [M05.2]
+      M05.4: [M05.3]
+      M05.5: [M05.4]
+  4:
+    name: Plan and fetch
+    agents:
+      M06.1: []
+      M06.2: [M06.1]
+      M06.3: [M06.2]
+      M02.1: [M06.3]
+      M02.2: [M02.1]
+      M06.4: [M02.2]
+      M07.1: [M06.4]
+      M07.2: [M06.4]
+      M07.3: [M06.4]
+      M07.4: []
+      M07.5: [M07.1, M07.2, M07.3]
+  5:
+    name: Store and read documents
+    agents:
+      M09.1: []
+      M08.2: [M09.1]
+      M08.3: [M08.2]
+      M08.1: [M08.3]
+      M08.4: [M08.1]
+      M08.5: [M08.4]
+      M09.4: [M08.5]
+  6:
+    name: Extract information
+    agents:
+      M12.1: []
+      M12.2: []
+      M12.3: []
+      M12.4: []
+      M12.5: [M12.1, M12.2, M12.3, M12.4]
+      M09.2: [M12.5]
+      M13.1: []
+      M13.2: []
+      M13.3: []
+      M13.4: []
+      M14.1: [M14.2]
+      M14.2: []
+      M14.3: []
+      M14.4: []
+      M14.5: [M14.1]
+      M14.6: []
+      M15.1: []
+      M15.2: [M15.1]
+      M15.3: []
+      M15.4: []
+      M15.5: []
+      M09.3: [M13.1, M13.2, M13.3, M13.4, M14.2, M14.3, M14.4, M14.5, M14.6, M15.2, M15.3, M15.4, M15.5]
+      M10.2: [M09.3]
+      M10.3: [M09.3]
+      M10.4: [M09.3]
+  7:
+    name: Normalise and check
+    agents:
+      M11.1: []
+      M11.2: [M11.1]
+      M11.3: [M11.2]
+      M11.4: [M11.3]
+      M11.5: [M11.4]
+      M01.6: [M11.5]
+  8:
+    name: Freeze the panel
+    agents:
+      M09.5: []
+  9:
+    name: Analyse
+    agents:
+      M16.1: []
+      M16.2: [M16.1]
+      M16.3: [M16.1]
+      M16.4: [M16.2]
+      M16.5: [M16.2]
+      M16.6: [M16.2, M16.3]
+      M16.7: [M16.1]
+      M17.1: []
+      M17.2: [M17.1]
+      M17.3: [M16.2]
+      M17.4: [M17.1]
+      M17.5: [M17.1]
+      M18.1: []
+      M18.2: [M18.1]
+      M18.3: []
+      M18.4: []
+      M18.5: [M18.1, M16.2]
+      M19.1: []
+      M19.2: [M17.1]
+      M19.3: [M19.1]
+      M19.4: []
+      M20.1: [M16.4, M17.3]
+      M20.2: [M20.1, M18.2]
+      M20.3: [M16.5, M19.1]
+      M20.4: [M16.6, M17.4, M17.5, M18.2, M19.1, M19.4, M20.1, M20.3]
+      M20.5: []
+  10:
+    name: Draft claims
+    agents:
+      M21.1: []
+      M21.2: []
+      M21.3: []
+  11:
+    name: Check claims
+    agents:
+      M22.1: []
+      M22.2: []
+      M22.3: []
+      M22.4: []
+      M22.5: [M22.1, M22.2, M22.3, M22.4]
+  12:
+    name: Word and assemble
+    gate: C3
+    agents:
+      M24.1: []
+      M21.4: [M24.1]
+      M24.3: [M24.1]
+      M22.1#2: [M21.4, M24.3]
+      M22.2#2: [M21.4, M24.3]
+      M22.3#2: [M21.4, M24.3]
+      M22.4#2: [M21.4, M24.3]
+      M22.5#2: [M22.1#2, M22.2#2, M22.3#2, M22.4#2]
+      M23.1: []
+      M23.2: [M23.1]
+      M23.3: [M23.1]
+      M23.4: [M23.2, M23.3]
+      M24.2: [M22.5#2, M23.4]
+  13:
+    name: Deliver and learn
+    agents:
+      M24.4: []
+      M24.5: []
+      M25.2: []
+      M25.3: []
+      M25.4: []
+      M26.1: []
+      M26.2: []
+      M26.3: [M26.1]
+      M25.1: [M24.4, M24.5, M25.2, M25.3, M25.4, M26.2, M26.3]
+optional:
+  M05.5: {purpose: Test each peer for undue influence, default_for: [operating, new_line, plan_only]}
+  M16.7: {purpose: Measure productivity change over years, default_for: [operating, new_line]}
+  M17.4: {purpose: Financial health ratios, default_for: [operating, new_line]}
+  M17.5: {purpose: Break-even and sensitivity, default_for: [operating, new_line, plan_only]}
+  M18.3: {purpose: Compare patent portfolios, default_for: [operating, new_line, plan_only]}
+  M18.4: {purpose: Technology trend stage, default_for: [operating, new_line, plan_only]}
+  M18.5: {purpose: Compare technology with efficiency across firms, default_for: [operating, new_line, plan_only]}
+  M19.1: {purpose: Market share range and concentration, default_for: [operating, new_line, plan_only]}
+  M19.2: {purpose: Strategic groups, default_for: [operating, new_line, plan_only]}
+  M19.3: {purpose: Split growth into market and share, default_for: [operating, new_line]}
+  M19.4: {purpose: Exposure to input price shocks, default_for: [operating, new_line, plan_only]}
+  M20.3: {purpose: Growth headroom, default_for: [operating, new_line, plan_only]}
+  M20.5: {purpose: Product mix, default_for: [operating, new_line]}
+seconds:
+  default: 1
+  M08.2: 60
+  M08.5: 40
+  M16.3: 10
+  M16.4: 30
+  M21.4: 20
+  M24.3: 10

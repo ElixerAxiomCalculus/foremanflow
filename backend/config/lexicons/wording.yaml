@@ -1,0 +1,13 @@
+causal: ["because", "caused?(?: by)?", "causes", "causing", "due to", "leads? to", "led to", "results? in", "resulted in",
+  "drives?", "driven by", "thanks to", "therefore", "hence", "as a result", "owing to", "consequently", "makes? you",
+  "responsible for", "explains why", "stems? from"]
+promise: ["will", "guarantees?d?", "ensures?", "promises?d?", "assured?", "can save", "would save", "you save",
+  "savings? of", "certain to", "risk[- ]free", "must achieve"]
+forecast: ["forecasts?", "predicts?", "predicted", "projections?", "is going to", "is expected to", "next year",
+  "by the end of", "shall grow", "in future"]
+certainty: ["definitely", "certainly", "undoubtedly", "clearly", "proves?", "proven", "always", "never", "no doubt",
+  "without question", "obviously"]
+number_words: [zero, one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen,
+  fifteen, sixteen, seventeen, eighteen, nineteen, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety,
+  hundred, thousand, lakh, lakhs, crore, crores, million, billion, half, third, quarter, double, triple, twice, thrice,
+  dozen, first, second]

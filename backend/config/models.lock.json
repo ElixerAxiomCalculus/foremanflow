@@ -1,0 +1,276 @@
+{
+ "models": [
+  {
+   "name": "urchade/gliner_medium-v2.1",
+   "revision": "40ec419335d09393f298636f471328b722c6da9e",
+   "files": [
+    {
+     "path": "README.md",
+     "size": 4757,
+     "sha256": "c348ab02b410cf00b1b250fede28edbfaf992291c0c06ca26e9e824478ce7e56"
+    },
+    {
+     "path": "gliner_config.json",
+     "size": 476,
+     "sha256": "a8f3c2ecc57deb70077be6940962aa60e82d861a153a5cd2839b91795968ae7d"
+    },
+    {
+     "path": "model.safetensors",
+     "size": 780735696,
+     "sha256": "922214c0c60f7835bb5c00f52ad1769d38518d5183f85de7bc03893a8403c023"
+    }
+   ]
+  },
+  {
+   "name": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0-c",
+   "revision": "bddf8c5411c34ac3565e16e04384fd68b2618dda",
+   "files": [
+    {
+     "path": "README.md",
+     "size": 21118,
+     "sha256": "75a2af474babafe0c57db14352013c8152442122e02aaf4e4c94eee5e5d39534"
+    },
+    {
+     "path": "added_tokens.json",
+     "size": 23,
+     "sha256": "dc046d04c9b0ada7ae6f1dc89c465801799acdf0c9a6aab8c15a1b2d5ca4e91f"
+    },
+    {
+     "path": "config.json",
+     "size": 1016,
+     "sha256": "a1c8011b852ae46d6ac26160d358fa595861d261352885f8f7bfcd2811030d9f"
+    },
+    {
+     "path": "model.safetensors",
+     "size": 368871908,
+     "sha256": "605e40d2020f4c66666db3e98a4bc277b6214565eac95f35c1a5027a93ee0ef0"
+    },
+    {
+     "path": "special_tokens_map.json",
+     "size": 286,
+     "sha256": "9463f61e1b109a8eb4688b829260d7c6b1e6dff04c98ff7269bb89e2b92369b9"
+    },
+    {
+     "path": "spm.model",
+     "size": 2464616,
+     "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd"
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 8656646,
+     "sha256": "05402ffae6dd382a8491b1d29bfc139bec5d332662e86a026f433ce54c25c202"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "size": 1256,
+     "sha256": "f5a1a74a632c0e9225e09a21ddf60c2e70ef5d3bfc1f261a24fd8ddab27254d2"
+    },
+    {
+     "path": "training_args.bin",
+     "size": 4920,
+     "sha256": "9cb2cbdb35332c7b64df374ac0c55a545d52e5ab57f26b4fed4aeb5d84d97847"
+    }
+   ]
+  },
+  {
+   "name": "BAAI/bge-m3",
+   "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+   "files": [
+    {
+     "path": "1_Pooling/config.json",
+     "size": 191,
+     "sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352"
+    },
+    {
+     "path": "README.md",
+     "size": 15822,
+     "sha256": "0b81ccf9134e5874d620a86e6905062ea999e779c34eb1a7e65eaeb7fe00e450"
+    },
+    {
+     "path": "colbert_linear.pt",
+     "size": 2100674,
+     "sha256": "19bfbae397c2b7524158c919d0e9b19393c5639d098f0a66932c91ed8f5f9abb"
+    },
+    {
+     "path": "config.json",
+     "size": 687,
+     "sha256": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa"
+    },
+    {
+     "path": "config_sentence_transformers.json",
+     "size": 123,
+     "sha256": "1eef72430e7194a1e59680e635aed81ffa083f05668dbc5bb1c56c04c0999c38"
+    },
+    {
+     "path": "modules.json",
+     "size": 349,
+     "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+    },
+    {
+     "path": "pytorch_model.bin",
+     "size": 2271145830,
+     "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+    },
+    {
+     "path": "sentence_bert_config.json",
+     "size": 54,
+     "sha256": "eb9b44b13c0f52a3b3685c3b1cbdea1ba8b04bea123b98f61610048940776eb1"
+    },
+    {
+     "path": "sentencepiece.bpe.model",
+     "size": 5069051,
+     "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+    },
+    {
+     "path": "sparse_linear.pt",
+     "size": 3516,
+     "sha256": "45c93804d2142b8f6d7ec6914ae23a1eee9c6a1d27d83d908a20d2afb3595ad9"
+    },
+    {
+     "path": "special_tokens_map.json",
+     "size": 964,
+     "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 17098108,
+     "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "size": 444,
+     "sha256": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+    }
+   ]
+  },
+  {
+   "name": "BAAI/bge-reranker-v2-m3",
+   "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+   "files": [
+    {
+     "path": "README.md",
+     "size": 17229,
+     "sha256": "c887aa6dd2598f908bf0582ca7068cc816585c7a1b6a07df305b631ede0cb174"
+    },
+    {
+     "path": "config.json",
+     "size": 795,
+     "sha256": "13dcd6c31d9fec9d1d8e158702072f62d7fa7d312a64b9fe057bec9a08cfe41a"
+    },
+    {
+     "path": "model.safetensors",
+     "size": 2271071852,
+     "sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286"
+    },
+    {
+     "path": "sentencepiece.bpe.model",
+     "size": 5069051,
+     "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+    },
+    {
+     "path": "special_tokens_map.json",
+     "size": 964,
+     "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 17098273,
+     "sha256": "69564b696052886ed0ac63fa393e928384e0f8caada38c1f4864a9bfbf379c15"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "size": 1173,
+     "sha256": "7e4c1cc848840aeccdd763458c18dd525eb0f795c992e00ebe9c28554e7db2d4"
+    }
+   ]
+  },
+  {
+   "name": "docling-project/docling-layout-heron",
+   "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+   "files": [
+    {
+     "path": "README.md",
+     "size": 3219,
+     "sha256": "175700839bc7808eac6af1d0c23e4f483606ab2276fe01122f4093e61a1a65b6"
+    },
+    {
+     "path": "config.json",
+     "size": 3268,
+     "sha256": "fdea30805ce2f5666b147fca941dcdd27ad468e27d6ed21902207d3da056a97d"
+    },
+    {
+     "path": "model.safetensors",
+     "size": 171658996,
+     "sha256": "00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "size": 444,
+     "sha256": "cd38cd59999e7a95d68e487fbe5132df3d4e5c32a0836add57e6126ba0c4eaf1"
+    }
+   ]
+  },
+  {
+   "name": "docling-project/docling-models",
+   "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+   "files": [
+    {
+     "path": ".gitignore",
+     "size": 5180,
+     "sha256": "b44b404189eaff3631c470946e7350c2e88cead304d332a8ad50325e6f56e95d"
+    },
+    {
+     "path": "README.md",
+     "size": 3413,
+     "sha256": "d17f233378eff1240b623b36da76ee8b40afcca05d505949713bf03f7e00822a"
+    },
+    {
+     "path": "config.json",
+     "size": 41,
+     "sha256": "9c34024dc28ff47b75818f415e769809798c29bf9bde6f2ccc63a4acb62396d9"
+    },
+    {
+     "path": "model_artifacts/tableformer/accurate/tableformer_accurate.safetensors",
+     "size": 212758388,
+     "sha256": "2a7d6c924b3cd12fb99a09280ca9c33a89c5d60b93253617d2e088c1a40374d9"
+    },
+    {
+     "path": "model_artifacts/tableformer/accurate/tm_config.json",
+     "size": 7060,
+     "sha256": "984e122ceb8ccf84d84c9d2882f6f2302a44b4f1e577babd6289892c36f3cffd"
+    },
+    {
+     "path": "model_artifacts/tableformer/fast/tableformer_fast.safetensors",
+     "size": 145453276,
+     "sha256": "3119563aab5a7c96fda4d621119b63fd8806272b86c30936d15507616422f718"
+    },
+    {
+     "path": "model_artifacts/tableformer/fast/tm_config.json",
+     "size": 7060,
+     "sha256": "dca6762508dddfae6d57d6cb4ef822c6000119dff0f3b6489db7413118c2622a"
+    }
+   ]
+  },
+  {
+   "name": "microsoft/deberta-v3-base",
+   "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+   "files": [
+    {
+     "path": "config.json",
+     "size": 579,
+     "sha256": "649f6a1ec33c6bdd9a6486d5c66019d461139e54957073eafe9bbc2d34c75b0b"
+    },
+    {
+     "path": "spm.model",
+     "size": 2464616,
+     "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "size": 52,
+     "sha256": "3f3978e0c036f2c2588cac34a6047cbb0af0b0dc1814254e291028529805496d"
+    }
+   ]
+  }
+ ]
+}

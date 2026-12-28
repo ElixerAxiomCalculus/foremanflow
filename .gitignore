@@ -1,0 +1,16 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Tools and temporary files
+.claude/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+/node_modules/

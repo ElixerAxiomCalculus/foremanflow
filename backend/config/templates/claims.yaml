@@ -1,0 +1,177 @@
+# slots: [format, record or result topic, path pattern]. No figure or number word may stand in a text.
+# support: what the quoted source must say. subject: claims with the same subject may not contradict.
+templates:
+  position_behind:
+    {type: position, section: position, subject: score, text: "The raw cost score is {theta}: a mix of observed peers reaches the same sales with fewer inputs.",
+     slots: {theta: [ratio, envelopment, company/*/theta]}}
+  position_behind_range:
+    {type: position, section: position, subject: score, text: "The bias-corrected cost score is {corrected}, in a range of {low} to {high}, and the raw score is {theta}; a mix of observed peers reaches the same sales with fewer inputs.",
+     slots: {corrected: [ratio, uncertainty, company/corrected], low: [ratio, uncertainty, intervals/company/0], high: [ratio, uncertainty, intervals/company/1], theta: [ratio, envelopment, company/*/theta]}}
+  position_level:
+    {type: position, section: position, subject: score, text: "The raw cost score is {theta}: no observed peer mix reaches the same sales with fewer inputs.",
+     slots: {theta: [ratio, envelopment, company/*/theta]}}
+  position_level_range:
+    {type: position, section: position, subject: score, text: "The bias-corrected cost score is {corrected}, in a range of {low} to {high}, and the raw score is {theta}; no observed peer mix reaches the same sales with fewer inputs.",
+     slots: {corrected: [ratio, uncertainty, company/corrected], low: [ratio, uncertainty, intervals/company/0], high: [ratio, uncertainty, intervals/company/1], theta: [ratio, envelopment, company/*/theta]}}
+  position_above:
+    {type: position, section: position, subject: score, text: "The figures claim more than any observed mix of peers achieves; the raw cost score is {theta}.",
+     slots: {theta: [ratio, envelopment, company/*/theta]}}
+  position_above_range:
+    {type: position, section: position, subject: score, text: "The figures claim more than any observed mix of peers achieves; the bias-corrected cost score is {corrected}, in a range of {low} to {high}, and the raw score is {theta}.",
+     slots: {corrected: [ratio, uncertainty, company/corrected], low: [ratio, uncertainty, intervals/company/0], high: [ratio, uncertainty, intervals/company/1], theta: [ratio, envelopment, company/*/theta]}}
+  position_range_model:
+    {type: position, section: position, subject: score, text: "Some figures are negative, so the range directional model is used; its score is {rdm}.",
+     slots: {rdm: [ratio, envelopment, company/*/rdm]}}
+  position_outside:
+    {type: caveat, section: position, subject: score, text: "Sales of {sales} lie outside the observed range of peers, so there is no cost score.",
+     slots: {sales: [money, scenarios, scenarios/*/sales]}}
+  group_in:
+    {type: position, section: position, subject: group, text: "The company belongs to the leading group: {votes} of {voters} models place it at the top.",
+     slots: {votes: [integer, leading_group, company/votes], voters: [integer, leading_group, company/voter_count]}}
+  group_out:
+    {type: position, section: position, subject: group, text: "The company is not in the leading group: {votes} of {voters} models place it at the top.",
+     slots: {votes: [integer, leading_group, company/votes], voters: [integer, leading_group, company/voter_count]}}
+  scale_small:
+    {type: position, section: position, subject: scale, text: "The scale score is {scale}; the company is smaller than the best-sized peers.",
+     slots: {scale: [ratio, envelopment, company/*/scale]}}
+  scale_large:
+    {type: position, section: position, subject: scale, text: "The scale score is {scale}; the company is larger than the best-sized peers.",
+     slots: {scale: [ratio, envelopment, company/*/scale]}}
+  plan_range:
+    {type: position, section: position, subject: plan, text: "Across the plan scenarios the raw cost score runs from {low} to {high}.",
+     slots: {low: [ratio, scenarios, ranges/theta/0], high: [ratio, scenarios, ranges/theta/1]}}
+  peer_weight:
+    {type: peer, section: peers, subject: weight, text: "{firm} carries a weight of {weight} in the peer mix used for the comparison.",
+     slots: {firm: [text, Peer, name], weight: [share, envelopment, company/*/peers/*]}}
+  peer_leading:
+    {type: peer, section: peers, subject: peer_group, text: "{firm} belongs to the leading group of this panel, with {votes} of {voters} models in favour.",
+     slots: {firm: [text, Peer, name], votes: [integer, leading_group, votes/*], voters: [integer, leading_group, voter_count]}}
+  bridge_more:
+    {type: gap, section: gaps, subject: bridge, text: "Running costs for each rupee of sales are {gap} above the peer mix.",
+     slots: {gap: [number, cost_bridge, running_cost_gap]}}
+  bridge_less:
+    {type: gap, section: gaps, subject: bridge, text: "Running costs for each rupee of sales are not above the peer mix; the difference is {gap}.",
+     slots: {gap: [number, cost_bridge, running_cost_gap]}}
+  value_sure:
+    {type: gap, section: gaps, subject: line, text: "At the peers' practice, {label} is lower by {value} after bias correction, in a range of {low} to {high}; the raw value is {raw}.",
+     slots: {label: [text, gap_values, gaps/*/label], value: [money, gap_values, gaps/*/value], low: [money, gap_values, gaps/*/interval/0], high: [money, gap_values, gaps/*/interval/1], raw: [money, gap_values, gaps/*/raw]}}
+  largest_sure:
+    {type: gap, section: gaps, subject: line, text: "The largest unfavourable cost gap: at the peers' practice, {label} is lower by {value} after bias correction, in a range of {low} to {high}; the raw value is {raw}.",
+     slots: {label: [text, gap_values, gaps/*/label], value: [money, gap_values, gaps/*/value], low: [money, gap_values, gaps/*/interval/0], high: [money, gap_values, gaps/*/interval/1], raw: [money, gap_values, gaps/*/raw]}}
+  value_unsure:
+    {type: gap, section: gaps, subject: line, text: "At the peers' practice, {label} is lower by {value} after bias correction, but the range of {low} to {high} is too wide to confirm a gap; the raw value is {raw}.",
+     slots: {label: [text, gap_values, gaps/*/label], value: [money, gap_values, gaps/*/value], low: [money, gap_values, gaps/*/interval/0], high: [money, gap_values, gaps/*/interval/1], raw: [money, gap_values, gaps/*/raw]}}
+  largest_unsure:
+    {type: gap, section: gaps, subject: line, text: "The largest unfavourable cost gap: at the peers' practice, {label} is lower by {value} after bias correction, but the range of {low} to {high} is too wide to confirm a gap; the raw value is {raw}.",
+     slots: {label: [text, gap_values, gaps/*/label], value: [money, gap_values, gaps/*/value], low: [money, gap_values, gaps/*/interval/0], high: [money, gap_values, gaps/*/interval/1], raw: [money, gap_values, gaps/*/raw]}}
+  value_plain:
+    {type: gap, section: gaps, subject: line, text: "At the peers' practice, {label} is lower by {value}; no range is available.",
+     slots: {label: [text, gap_values, gaps/*/label], value: [money, gap_values, gaps/*/value]}}
+  largest_plain:
+    {type: gap, section: gaps, subject: line, text: "The largest unfavourable cost gap: at the peers' practice, {label} is lower by {value}; no range is available.",
+     slots: {label: [text, gap_values, gaps/*/label], value: [money, gap_values, gaps/*/value]}}
+  gap_none:
+    {type: gap, section: gaps, subject: no_gap, text: "No cost line lies above what an observed mix of peers needs for the same sales.",
+     slots: {}}
+  ratio_worse_percent:
+    {type: gap, section: gaps, subject: ratio, text: "{label} is {value} against a peer median of {median}, on the weaker side.",
+     slots: {label: [text, percentiles, labels/*], value: [percent, percentiles, ratios/*/value], median: [percent, percentiles, ratios/*/median]}}
+  ratio_better_percent:
+    {type: position, section: gaps, subject: ratio, text: "{label} is {value} against a peer median of {median}, on the stronger side.",
+     slots: {label: [text, percentiles, labels/*], value: [percent, percentiles, ratios/*/value], median: [percent, percentiles, ratios/*/median]}}
+  ratio_worse_days:
+    {type: gap, section: gaps, subject: ratio, text: "{label} stand at {value} days against a peer median of {median} days, on the weaker side.",
+     slots: {label: [text, percentiles, labels/*], value: [integer, percentiles, ratios/*/value], median: [integer, percentiles, ratios/*/median]}}
+  ratio_better_days:
+    {type: position, section: gaps, subject: ratio, text: "{label} stand at {value} days against a peer median of {median} days, on the stronger side.",
+     slots: {label: [text, percentiles, labels/*], value: [integer, percentiles, ratios/*/value], median: [integer, percentiles, ratios/*/median]}}
+  ratio_worse_times:
+    {type: gap, section: gaps, subject: ratio, text: "{label} is {value} times against a peer median of {median} times, on the weaker side.",
+     slots: {label: [text, percentiles, labels/*], value: [ratio, percentiles, ratios/*/value], median: [ratio, percentiles, ratios/*/median]}}
+  ratio_better_times:
+    {type: position, section: gaps, subject: ratio, text: "{label} is {value} times against a peer median of {median} times, on the stronger side.",
+     slots: {label: [text, percentiles, labels/*], value: [ratio, percentiles, ratios/*/value], median: [ratio, percentiles, ratios/*/median]}}
+  maturity:
+    {type: position, section: technology, subject: maturity, text: "The documented technology maturity lies between {low} and {high}, with evidence for {coverage} of the capability weight.",
+     slots: {low: [ratio, maturity, firms/company/low], high: [ratio, maturity, firms/company/high], coverage: [share, maturity, firms/company/coverage]}}
+  capability_behind:
+    {type: gap, section: technology, subject: capability, text: "On {capability}, {firm} shows level {leader} and the company level {own} of the maturity scale.",
+     slots: {capability: [text, capability_gaps, names/*], firm: [text, Peer, name], leader: [integer, capability_gaps, gaps/*/leader], own: [integer, capability_gaps, gaps/*/company]}}
+  capability_evidence:
+    {type: context, section: technology, subject: evidence, text: "A source dated {date} documents {capability} at {firm}.",
+     support: ["This text is about {capability}.", "This company uses {capability}."],
+     slots: {date: [text, TechObservation, dated], capability: [text, maturity, names/*], firm: [text, Peer, name]}}
+  capability_evidence_undated:
+    {type: context, section: technology, subject: evidence, text: "A source without a date documents {capability} at {firm}.",
+     support: ["This text is about {capability}.", "This company uses {capability}."],
+     slots: {capability: [text, maturity, names/*], firm: [text, Peer, name]}}
+  capability_unknown:
+    {type: caveat, section: technology, subject: capability, text: "The company's level on {capability} is unknown, while {firm} shows level {leader}.",
+     slots: {capability: [text, capability_gaps, names/*], firm: [text, Peer, name], leader: [integer, capability_gaps, gaps/*/leader]}}
+  ceiling_room:
+    {type: position, section: potential, subject: ceiling, text: "With the same inputs, best observed practice reaches sales of {ceiling}; the figures show {sales}.",
+     slots: {ceiling: [money, scenarios, scenarios/*/ceiling], sales: [money, scenarios, scenarios/*/sales]}}
+  plan_above:
+    {type: caveat, section: potential, subject: plan_claim, text: "The {scenario} plan claims sales of {sales}, above the best observed practice of {ceiling} for these inputs.",
+     slots: {scenario: [text, scenarios, ranges/above_best_practice/*], sales: [money, scenarios, scenarios/*/sales], ceiling: [money, scenarios, scenarios/*/ceiling]}}
+  lever_value:
+    {type: gap, section: potential, subject: lever, text: "A place to look: {lever}. The matching gap is {value}, and {raw} before bias correction.",
+     slots: {lever: [text, levers, levers/*/text], value: [money, levers, levers/*/value], raw: [money, levers, levers/*/raw]}}
+  lever_scale:
+    {type: gap, section: potential, subject: lever, text: "A place to look: {lever}. The scale loss is {loss}.",
+     slots: {lever: [text, levers, levers/*/text], loss: [share, levers, levers/*/loss]}}
+  lever_technology:
+    {type: gap, section: potential, subject: lever, text: "A place to look: {lever}, where the company shows level {own} and the leader level {leader}.",
+     slots: {lever: [text, levers, levers/*/text], own: [integer, levers, levers/*/levels/0], leader: [integer, levers, levers/*/levels/1]}}
+  headroom:
+    {type: position, section: potential, subject: headroom, text: "Sales headroom is limited by {limit}, at {value}.",
+     slots: {limit: [text, headroom, limit_label], value: [money, headroom, value]}}
+  risk:
+    {type: caveat, section: potential, subject: risk, text: "Risk to check: {risk}.",
+     slots: {risk: [text, risks, risks/*/text]}}
+  note:
+    {type: caveat, section: confidence, subject: note, text: "{note}",
+     slots: {note: [text, "*", warnings/*]}}
+  influence:
+    {type: caveat, section: confidence, subject: influence, text: "Without {firm}, the raw cost score is {theta}.",
+     slots: {firm: [text, Peer, name], theta: [ratio, uncertainty, company/without_each_firm/*]}}
+  agreement:
+    {type: caveat, section: confidence, subject: split, text: "The models split evenly on the company, so its group is uncertain.",
+     slots: {}}
+  coverage:
+    {type: caveat, section: confidence, subject: coverage, text: "The panel keeps {complete} of {total} firms; the others lack figures.",
+     slots: {complete: [integer, CoverageReport, firms_complete], total: [integer, CoverageReport, firms_total]}}
+  event_two:
+    {type: context, section: market, subject: event, text: "On {date}, more than a single publisher reported an event at {firm}: {event}.",
+     support: event_class,
+     slots: {date: [text, Fact, dated], firm: [text, Peer, name], event: [text, Fact, values/label]}}
+  event_single:
+    {type: context, section: market, subject: event, text: "On {date}, a single source reported an event at {firm}: {event}.",
+     support: event_class,
+     slots: {date: [text, Fact, dated], firm: [text, Peer, name], event: [text, Fact, values/label]}}
+  market_size:
+    {type: context, section: market, subject: market_size, text: "For {place}, estimates of the market in {year} run from {low} to {high}, from {estimates} estimates.",
+     slots: {place: [text, Fact, values/place], year: [text, Fact, values/year], low: [text, Fact, values/low_text], high: [text, Fact, values/high_text], estimates: [integer, Fact, values/estimates]}}
+  price_change:
+    {type: context, section: market, subject: price, text: "{label} changed by {change} in {year}.",
+     slots: {label: [text, Fact, subject], change: [percent, Fact, values/last_change], year: [text, Fact, values/last_year]}}
+  market_share:
+    {type: context, section: market, subject: share, text: "The company's market share lies between {low} and {high}.",
+     slots: {low: [share, market_share, company/low], high: [share, market_share, company/high]}}
+excludes:
+  - [position_behind, position_behind_range, position_level, position_level_range, position_above, position_above_range, position_range_model, position_outside]
+  - [group_in, group_out]
+  - [scale_small, scale_large]
+  - [bridge_more, bridge_less]
+  - [value_sure, value_unsure, value_plain, largest_sure, largest_unsure, largest_plain]
+  - [ratio_worse_percent, ratio_better_percent]
+  - [ratio_worse_days, ratio_better_days]
+  - [ratio_worse_times, ratio_better_times]
+sections_missing:
+  position: No cost score, because company or peer figures are incomplete.
+  peers: No peer comparison, because no peer passed the evidence check with complete figures.
+  gaps: No cost gaps, because the comparison with peers could not be made.
+  technology: No technology comparison, because no quoted evidence was found.
+  market: No market statement, because no dated market source was found.
+  potential: No levers, because no gap was computed.
+  confidence: No open points were recorded.

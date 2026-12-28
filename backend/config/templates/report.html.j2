@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>{{ title }}</title>
+<style>
+@page { size: A4; margin: 16mm 14mm; }
+body { font: 14px/1.5 "Segoe UI", system-ui, sans-serif; color: #191919; background: #fff; max-width: 820px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 28px 0 8px; border-top: 1px solid #e6e6e6; padding-top: 16px; } h3 { font-size: 14px; margin: 16px 0 4px; }
+.soft { color: #666; } .label { background: #fff4d6; border: 1px solid #d9b34a; padding: 6px 10px; border-radius: 6px; }
+.card { display: inline-block; border: 1px solid #e6e6e6; border-radius: 8px; padding: 12px 16px; margin: 6px 8px 6px 0; } .card b { display: block; font-size: 26px; }
+.note { border-left: 3px solid #8a8a8a; padding: 2px 10px; margin: 8px 0; color: #444; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 6px 0 12px; } th, td { text-align: left; border-bottom: 1px solid #e6e6e6; padding: 4px 6px; vertical-align: top; overflow-wrap: anywhere; }
+h2, h3 { break-after: avoid; } .evidence th, .evidence td:nth-child(odd) { overflow-wrap: normal; white-space: nowrap; } .evidence td:last-child { width: 38%; } sup { color: #666; } figure { margin: 12px 0; break-inside: avoid; } figure svg { max-width: 100%; height: auto; } tr { break-inside: avoid; }
+</style>
+</head>
+<body>
+<h1>{{ title }}</h1>
+<p class="soft">{{ subtitle }}</p>
+{% if synthetic %}<p class="label"><strong>Synthetic test data.</strong> The company, the peers and every figure in this report are invented.</p>{% endif %}
+{% for section in sections %}
+<h2>{{ section.title }}</h2>
+{% for b in section.blocks %}
+{% if b.block_type == "text" %}
+{% if b.title and b.title != section.title %}<h3>{{ b.title }}</h3>{% endif %}
+<p>{% if b.content.sentences %}{% for s in b.content.sentences %}{{ s.text }}<sup>{{ s.claims | join(", ") }}</sup> {% endfor %}{% else %}{{ b.content.text }}{% endif %}</p>
+{% elif b.block_type == "metric" %}
+{% for r in b.content.rows %}<div class="card">{{ r.label }}<b>{{ r.value }}</b>{% if r.low %}<span class="soft">bias-corrected, range {{ r.low }} to {{ r.high }}</span>{% endif %}{% if r.raw %}<br><span class="soft">raw value {{ r.raw }}</span>{% endif %}</div>{% endfor %}
+{% elif b.block_type == "chart" %}
+<figure role="img" aria-label="{{ b.content.alt }}">{{ b.svg | safe }}</figure>
+{% elif b.block_type in ("table", "comparison") %}
+<h3>{{ b.title }}</h3>
+<table><thead><tr>{% for k in b.columns %}<th>{{ k }}</th>{% endfor %}</tr></thead><tbody>
+{% for r in b.content.rows %}<tr>{% for k in b.columns %}<td>{{ "" if r[k] is none else r[k] }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table>
+{% elif b.block_type == "caveat" %}
+<p class="note">{{ b.content.text }}{% if b.claim_ids %}<sup>{{ b.claim_ids | join(", ") }}</sup>{% endif %}</p>
+{% elif b.block_type == "evidence" %}
+<table class="evidence"><thead><tr><th>Claim</th><th>Statement</th><th>Certainty</th><th>Quotes and records</th></tr></thead><tbody>
+{% for c in b.content.claims %}<tr><td>{{ c.claim }}</td><td>{{ c.text }}</td><td>{{ c.certainty }}</td><td>{% for q in c.quotes %}"{{ q }}" {% endfor %}{{ c.references | join(", ") }}</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% endfor %}
+{% endfor %}
+</body>
+</html>

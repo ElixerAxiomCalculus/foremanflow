@@ -1,0 +1,7 @@
+from app.analysis.m18_technology.capability_gap_engine import CapabilityGapEngine
+from app.analysis.m18_technology.emergence_tracker import EmergenceTracker
+from app.analysis.m18_technology.maturity_scorer import MaturityScorer
+from app.analysis.m18_technology.portfolio_proximity_engine import PortfolioProximityEngine
+from app.analysis.m18_technology.technology_efficiency_linker import TechnologyEfficiencyLinker
+
+AGENTS = [MaturityScorer, CapabilityGapEngine, PortfolioProximityEngine, EmergenceTracker, TechnologyEfficiencyLinker]

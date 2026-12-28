@@ -1,0 +1,47 @@
+[package]
+name = "foremanflow"
+version = "1.0.0"
+description = "ForemanFlow for Windows"
+license = "MIT"
+edition = "2021"
+publish = false
+
+[lib]
+name = "foremanflow_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2.8"
+tauri-plugin-opener = "2.7"
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-updater = "2.14"
+tauri-plugin-window-state = "2.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+getrandom = "0.3"
+url = "2"
+sha2 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_JobObjects",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"

@@ -1,0 +1,20 @@
+limits:
+  re_extractions: 2
+  rewrites: 3
+  recoveries: 1
+retrying: [retry, next_source]
+actions:
+  retry: Run the same agent once more
+  next_source: Try again so the next source in the fallback list is used
+  report_gap: Continue and state in the report what is missing
+  human_queue: Ask a person and continue without the result
+classes:
+  timeout: [report_gap, retry, human_queue]
+  rate_limited: [report_gap, retry]
+  dependency_down: [report_gap, retry]
+  not_configured: [report_gap]
+  policy_denied: [report_gap]
+  contract: [human_queue]
+  budget: [report_gap]
+  bug: [human_queue]
+  default: [human_queue]

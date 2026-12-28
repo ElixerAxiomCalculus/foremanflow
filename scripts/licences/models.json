@@ -1,0 +1,9 @@
+{
+  "urchade/gliner_medium-v2.1": "Apache-2.0",
+  "microsoft/deberta-v3-base": "MIT",
+  "MoritzLaurer/deberta-v3-base-zeroshot-v2.0-c": "MIT",
+  "BAAI/bge-m3": "MIT",
+  "BAAI/bge-reranker-v2-m3": "Apache-2.0",
+  "docling-project/docling-layout-heron": "Apache-2.0",
+  "docling-project/docling-models": "CDLA-Permissive-2.0 and Apache-2.0"
+}

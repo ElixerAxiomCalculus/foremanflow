@@ -1,0 +1,35 @@
+# A model idle for keep_s seconds is released below reserve_gb of free memory, any model below least_gb; a failed load is tried again after retry_s.
+memory: {reserve_gb: 2.5, least_gb: 1.0, keep_s: 5, retry_s: 60}
+small_models:
+  entities:
+    name: urchade/gliner_medium-v2.1
+    revision: 40ec419335d09393f298636f471328b722c6da9e
+    size_gb: 0.9
+    # Only the settings and the word list of the base model are fetched.
+    base: {name: microsoft/deberta-v3-base, revision: 8ccc9b6f36199bec6961081d44eb72fb3f7353f3}
+  entailment:
+    name: MoritzLaurer/deberta-v3-base-zeroshot-v2.0-c
+    revision: bddf8c5411c34ac3565e16e04384fd68b2618dda
+    size_gb: 0.9
+  embeddings:
+    name: BAAI/bge-m3
+    revision: 5617a9f61b028005a4858fdac845db406aefb181
+    size_gb: 2.4
+  reranker:
+    name: BAAI/bge-reranker-v2-m3
+    revision: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+    size_gb: 2.4
+layout_models:
+  page_layout:
+    name: docling-project/docling-layout-heron
+    revision: 8f39ad3c0b4c58e9c2d2c84a38465abf757272d8
+  table_structure:
+    name: docling-project/docling-models
+    revision: fc0f2d45e2218ea24bce5045f58a389aed16dc23
+qwen_fallbacks:
+  M01.1: default plan
+  M01.6: first allowed action
+  M03.1: form question
+  M21.4: template sentences
+  M24.3: template brief
+  M24.5: list of matching claims

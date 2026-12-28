@@ -1,0 +1,6 @@
+from app.analysis.m19_market_position.exposure_engine import ExposureEngine
+from app.analysis.m19_market_position.growth_decomposer import GrowthDecomposer
+from app.analysis.m19_market_position.share_and_concentration_engine import ShareAndConcentrationEngine
+from app.analysis.m19_market_position.strategic_group_engine import StrategicGroupEngine
+
+AGENTS = [ShareAndConcentrationEngine, StrategicGroupEngine, GrowthDecomposer, ExposureEngine]

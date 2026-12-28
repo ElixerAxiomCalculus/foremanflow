@@ -1,0 +1,27 @@
+# terms: weights of the summed figures; a missing figure skips the ratio.
+ratios:
+  materials_share: {label: Material cost to sales, unit: "%", over: {materials_cost: 1}, under: {net_sales: 1}, better: low, line: materials_cost}
+  employee_share: {label: Employee cost to sales, unit: "%", over: {employee_cost: 1}, under: {net_sales: 1}, better: low, line: employee_cost}
+  power_share: {label: Power and fuel to sales, unit: "%", over: {power_fuel: 1}, under: {net_sales: 1}, better: low, line: power_fuel}
+  other_share: {label: Other expenses to sales, unit: "%", over: {other_expenses: 1}, under: {net_sales: 1}, better: low, line: other_expenses}
+  operating_margin: {label: Operating margin, unit: "%", over: {operating_profit: 1}, under: {net_sales: 1}, better: high}
+  net_margin: {label: Net margin, unit: "%", over: {net_profit: 1}, under: {net_sales: 1}, better: high}
+  return_on_capital: {label: Return on capital employed, unit: "%", over: {operating_profit: 1}, under: {equity: 1, borrowings: 1}, better: high}
+  asset_turnover: {label: Sales to net fixed assets, unit: times, over: {net_sales: 1}, under: {net_fixed_assets: 1}, better: high, line: net_fixed_assets}
+  inventory_days: {label: Inventory days, unit: days, over: {inventories: 1}, under: {net_sales: 1}, better: low}
+  receivable_days: {label: Receivable days, unit: days, over: {receivables: 1}, under: {net_sales: 1}, better: low}
+  payable_days: {label: Payable days, unit: days, over: {payables: 1}, under: {materials_cost: 1}, better: none}
+scale: {"%": 100, times: 1, days: 365}
+groups:
+  cost: [materials_share, employee_share, power_share, other_share]
+  returns: [operating_margin, net_margin, return_on_capital, asset_turnover]
+  working_capital: [inventory_days, receivable_days, payable_days]
+capital_lines: [net_fixed_assets]
+min_band_firms: 4
+trend_years: 3
+health:
+  debt_to_equity: {label: Borrowings to equity, unit: times, over: {borrowings: 1}, under: {equity: 1}, better: low}
+  debt_to_ebitda: {label: Borrowings to EBITDA, unit: times, over: {borrowings: 1}, under: {ebitda: 1}, better: low}
+  interest_cover: {label: Interest cover, unit: times, over: {operating_profit: 1}, under: {finance_cost: 1}, better: high}
+  cash_conversion: {label: Operating cash flow to EBITDA, unit: "%", over: {operating_cash_flow: 1}, under: {ebitda: 1}, better: high}
+volatility: {ratio: operating_margin, min_years: 3}

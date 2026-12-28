@@ -1,0 +1,17 @@
+capacity_words: [installed capacity, production capacity, annual capacity, capacity of]
+utilisation_words: [capacity utilisation, capacity utilization, utilisation of, utilization of]
+founded: '\b(?:founded|established|incorporated|set up)\s+(?:in|on)\s+(?:\w+\s+){0,3}((?:18|19|20)\d\d)\b'
+owner: '\b(?:subsidiary|part|unit|member)\s+of\s+(?:the\s+)?((?:[A-Z][\w&.-]*\s?){1,6})'
+certificates: ['ISO ?9001(?::\d{4})?', 'IATF ?16949(?::\d{4})?', 'ISO/TS ?16949', 'ISO ?14001(?::\d{4})?', 'ISO ?45001(?::\d{4})?', 'AS ?9100[A-D]?', 'NABL']
+approvals: [approved supplier, supplier award, customer approval, quality award, preferred supplier]
+troubles: [recall, product liability, dispute with, penalty, quality complaint]
+related_party:
+  purchases_from_group:
+    label: Purchases from the group
+    synonyms: [Purchase of raw materials, Purchase of goods, Purchases of goods, Purchase of stock-in-trade, Purchases]
+  royalties_to_group:
+    label: Royalties to the group
+    synonyms: [Royalty, Royalty expense, Technical fees, Trade mark fees]
+  sales_to_group:
+    label: Sales to the group
+    synonyms: [Sale of goods, Sales of goods, Sale of products, Sales]

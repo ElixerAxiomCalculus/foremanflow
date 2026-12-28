@@ -1,0 +1,104 @@
+# Reviewed allow-list. A host that is not here is refused.
+defaults:
+  user_agent: ForemanFlow/1.0.0 (+https://github.com/ElixerAxiomCalculus/foremanflow)
+  max_bytes: 60000000
+  timeout_s: 40
+  max_redirects: 4
+sources:
+  sec_edgar:
+    name: SEC EDGAR data APIs
+    hosts: [data.sec.gov, www.sec.gov]
+    tier: 1
+    kind: api
+    licence: US government data, free to reuse
+    rate: {requests: 8, seconds: 1}
+    keys: [sec_contact_name, sec_contact_email]
+    doc_type: xbrl_facts
+    request: {url: "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", params: {}}
+    topics: [finance, company]
+  epo_ops:
+    name: EPO Open Patent Services
+    hosts: [ops.epo.org]
+    tier: 2
+    kind: api
+    licence: EPO fair use charter, up to 4 GB a week
+    rate: {requests: 1, seconds: 2}
+    weekly_bytes: 3500000000
+    keys: [epo_ops_key, epo_ops_secret]
+    doc_type: patents
+    request: {url: "https://ops.epo.org/3.2/rest-services/published-data/search/biblio", params: {q: "pa=\"{applicant}\"", Range: "1-100"}}
+    max_pages: 2
+    topics: [patents]
+  openalex:
+    name: OpenAlex
+    hosts: [api.openalex.org]
+    tier: 2
+    kind: api
+    licence: CC0
+    rate: {requests: 5, seconds: 1}
+    daily_budget_usd: 1.0
+    keys: [openalex_api_key]
+    doc_type: papers
+    request: {url: "https://api.openalex.org/works", params: {search: "{query}", group_by: publication_year}}
+    topics: [papers]
+  gdelt:
+    name: GDELT DOC 2.0
+    hosts: [api.gdeltproject.org]
+    tier: 3
+    kind: api
+    licence: Free with attribution; links and dates only
+    rate: {requests: 1, seconds: 6}
+    # It answers 429 for up to a minute after a burst.
+    patience: 15
+    keys: []
+    doc_type: news_index
+    request: {url: "https://api.gdeltproject.org/api/v2/doc/doc", params: {query: "\"{query}\"", mode: artlist, format: json, maxrecords: "50", timespan: 3months}}
+    topics: [news]
+  world_bank:
+    name: World Bank indicators
+    hosts: [api.worldbank.org]
+    tier: 1
+    kind: api
+    licence: CC BY 4.0
+    rate: {requests: 2, seconds: 1}
+    keys: []
+    doc_type: price_series
+    request: {url: "https://api.worldbank.org/v2/country/IND/indicator/{indicator}", params: {format: json, per_page: "60"}}
+    topics: [prices, exchange_rates]
+  gleif:
+    name: GLEIF LEI API
+    hosts: [api.gleif.org]
+    tier: 1
+    kind: api
+    licence: CC0
+    rate: {requests: 1, seconds: 1}
+    keys: []
+    doc_type: lei_records
+    request: {url: "https://api.gleif.org/api/v1/lei-records", params: {"filter[entity.legalName]": "{firm}", "page[size]": "10"}}
+    topics: [ownership]
+  comtrade:
+    name: UN Comtrade
+    hosts: [comtradeapi.un.org]
+    tier: 1
+    kind: api
+    licence: UN Comtrade terms of use; no redistribution
+    rate: {requests: 1, seconds: 2}
+    keys: [comtrade_api_key]
+    doc_type: trade_data
+    request: {url: "https://comtradeapi.un.org/data/v1/get/C/A/HS", params: {reporterCode: "699", partnerCode: "0", period: "{year}", cmdCode: "{hs}", flowCode: "M,X"}}
+    topics: [trade]
+# Company sites and press are added here one by one after review, with kind: site.
+manual_only:
+  nse: {hosts: [www.nseindia.com, nsearchives.nseindia.com], reason: Terms for automated collection are not confirmed}
+  bse: {hosts: [www.bseindia.com], reason: Terms for automated collection are not confirmed}
+topic_order:
+  finance: [sec_edgar]
+  company: [sec_edgar]
+  ownership: [gleif]
+  patents: [epo_ops]
+  papers: [openalex]
+  news: [gdelt]
+  prices: [world_bank]
+  exchange_rates: [world_bank]
+  trade: [comtrade]
+  technology: []

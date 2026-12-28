@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ops:world-patent-data xmlns="http://www.epo.org/exchange" xmlns:ops="http://ops.epo.org">
+ <ops:biblio-search total-result-count="5"><ops:query syntax="CQL">pa="Synthetic Alpha Bearings"</ops:query><ops:range begin="1" end="5"/>
+  <ops:search-result>
+   <exchange-documents><exchange-document country="EP" doc-number="9000001" kind="A1" family-id="90000001"><bibliographic-data>
+     <publication-reference><document-id document-id-type="docdb"><country>EP</country><doc-number>9000001</doc-number><kind>A1</kind><date>20230614</date></document-id></publication-reference>
+     <patent-classifications><patent-classification sequence="1"><classification-scheme office="EP" scheme="CPCI"/><section>F</section><class>16</class><subclass>C</subclass><main-group>33</main-group><subgroup>66</subgroup></patent-classification></patent-classifications>
+     <parties><applicants><applicant sequence="1" data-format="epodoc"><applicant-name><name>SYNTHETIC ALPHA BEARINGS [IN]</name></applicant-name></applicant></applicants></parties>
+     <invention-title lang="en">Bearing with integrated vibration sensor</invention-title></bibliographic-data></exchange-document></exchange-documents>
+   <exchange-documents><exchange-document country="US" doc-number="9000001" kind="A1" family-id="90000001"><bibliographic-data>
+     <publication-reference><document-id document-id-type="docdb"><country>US</country><doc-number>9000001</doc-number><kind>A1</kind><date>20231102</date></document-id></publication-reference>
+     <patent-classifications><patent-classification sequence="1"><classification-scheme office="EP" scheme="CPCI"/><section>F</section><class>16</class><subclass>C</subclass><main-group>33</main-group><subgroup>66</subgroup></patent-classification></patent-classifications>
+     <parties><applicants><applicant sequence="1" data-format="epodoc"><applicant-name><name>SYNTHETIC ALPHA BEARINGS [IN]</name></applicant-name></applicant></applicants></parties>
+     <invention-title lang="en">Bearing with integrated vibration sensor</invention-title></bibliographic-data></exchange-document></exchange-documents>
+   <exchange-documents><exchange-document country="EP" doc-number="9000002" kind="A1" family-id="90000002"><bibliographic-data>
+     <publication-reference><document-id document-id-type="docdb"><country>EP</country><doc-number>9000002</doc-number><kind>A1</kind><date>20240320</date></document-id></publication-reference>
+     <patent-classifications><patent-classification sequence="1"><classification-scheme office="EP" scheme="CPCI"/><section>C</section><class>21</class><subclass>D</subclass><main-group>9</main-group><subgroup>36</subgroup></patent-classification></patent-classifications>
+     <parties><applicants><applicant sequence="1" data-format="epodoc"><applicant-name><name>SYNTHETIC ALPHA BEARINGS [IN]</name></applicant-name></applicant></applicants></parties>
+     <invention-title lang="en">Heat treatment of bearing rings</invention-title></bibliographic-data></exchange-document></exchange-documents>
+   <exchange-documents><exchange-document country="DE" doc-number="9000003" kind="A1" family-id="90000003"><bibliographic-data>
+     <publication-reference><document-id document-id-type="docdb"><country>DE</country><doc-number>9000003</doc-number><kind>A1</kind><date>20261224</date></document-id></publication-reference>
+     <classifications-ipcr><classification-ipcr sequence="1"><text>F16C  33/    46            A I                    </text></classification-ipcr></classifications-ipcr><patent-classifications/>
+     <parties><applicants><applicant sequence="1" data-format="epodoc"><applicant-name><name>SYNTHETIC ALPHA BEARINGS LTD [IN]</name></applicant-name></applicant><applicant sequence="1" data-format="original"><applicant-name><name>Synthetic Alpha Bearings Limited</name></applicant-name></applicant></applicants></parties>
+     <invention-title lang="en">Cage for a needle bearing</invention-title></bibliographic-data></exchange-document></exchange-documents>
+   <exchange-documents><exchange-document country="GB" doc-number="9000004" kind="A1" family-id="90000004"><bibliographic-data>
+     <publication-reference><document-id document-id-type="docdb"><country>GB</country><doc-number>9000004</doc-number><kind>A1</kind><date>20250105</date></document-id></publication-reference>
+     <classifications-ipcr><classification-ipcr sequence="1"><text>A47F   5/    00            A I                    </text></classification-ipcr></classifications-ipcr><patent-classifications/>
+     <parties><applicants><applicant sequence="1" data-format="epodoc"><applicant-name><name>SYNTHETIC ALPHA BEARINGS TRADING LTD [GB]</name></applicant-name></applicant><applicant sequence="1" data-format="original"><applicant-name><name>Synthetic Alpha Bearings Trading Ltd</name></applicant-name></applicant></applicants></parties>
+     <invention-title lang="en">Display stand</invention-title></bibliographic-data></exchange-document></exchange-documents>
+  </ops:search-result></ops:biblio-search></ops:world-patent-data>

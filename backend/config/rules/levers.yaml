@@ -1,0 +1,29 @@
+# line: input with a computed gap. Levers are places to look at first, never promised savings.
+cost:
+  materials_cost:
+    - {id: material_yield, text: "Material yield, scrap and grinding allowance", when: always}
+    - {id: purchase_terms, text: "Purchase price and supplier terms for steel and rings", when: always}
+  employee_cost:
+    - {id: labour_hours, text: "Labour hours per bearing and line balance", when: always}
+  power_fuel:
+    - {id: energy_use, text: "Energy use of heat treatment, compressors and grinding", when: always}
+  net_fixed_assets:
+    - {id: asset_use, text: "Machine utilisation and idle assets", when: always}
+  other_expenses:
+    - {id: overheads, text: "Freight, stores, repairs and other overheads", when: always}
+technology:
+  raceway_super_finishing: "Raceway super-finishing capability"
+  ceramic_hybrid_balls: "Ceramic (hybrid) rolling elements"
+  inline_inspection: "In-line automated inspection"
+  seals_and_coatings: "Low-friction seals and coatings"
+  sensor_bearings: "Sensor-equipped bearings"
+  heat_treatment: "Heat treatment"
+  digital_production: "Digital production control"
+scale:
+  too_small: "Volume: the plant works below the most productive size"
+  too_large: "Structure: the firm works above the most productive size"
+  tolerance: 0.02
+certainty:
+  high: "The whole interval lies above zero"
+  medium: "The value is above zero but its interval reaches zero"
+  low: "Evidence is thin or unknown"

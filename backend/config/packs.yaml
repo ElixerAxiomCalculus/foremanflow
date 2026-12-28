@@ -1,0 +1,3 @@
+valid_days: 365
+min_examples: 20
+wanted_precision: 0.9

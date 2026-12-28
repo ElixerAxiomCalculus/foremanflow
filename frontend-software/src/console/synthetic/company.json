@@ -1,0 +1,234 @@
+{
+ "name": "Testbed Synthetic Bearings Pvt Ltd",
+ "products": [
+  "ball bearings"
+ ],
+ "processes": [
+  "grinding",
+  "super-finishing",
+  "heat treatment"
+ ],
+ "markets": [
+  "automotive"
+ ],
+ "sites": [
+  "Synthetic City"
+ ],
+ "attributes": {
+  "steel_share": 62.0,
+  "top_customer_share": 24.0,
+  "top_supplier_share": 35.0,
+  "export_share": 12.0,
+  "installed_capacity": 24000000.0,
+  "utilisation": 71.0
+ },
+ "figures": [
+  {
+   "field_id": "net_sales",
+   "value": "43.43",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "materials_cost",
+   "value": "13.67",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "employee_cost",
+   "value": "4.99",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "net_fixed_assets",
+   "value": "9.12",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "power_fuel",
+   "value": "1.99",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "stores_spares",
+   "value": "0.87",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "freight",
+   "value": "0.65",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "repairs",
+   "value": "0.43",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "other_income",
+   "value": "0.43",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "traded_goods",
+   "value": "0.87",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "inventory_change",
+   "value": "-0.51",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_cost",
+   "value": "0.66",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "depreciation",
+   "value": "0.82",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "other_expenses",
+   "value": "5.24",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_income",
+   "value": "43.86",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_expenses",
+   "value": "25.74",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "profit_before_tax",
+   "value": "18.12",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "tax",
+   "value": "4.53",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "net_profit",
+   "value": "13.59",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "operating_profit",
+   "value": "18.35",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "inventories",
+   "value": "6.95",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "receivables",
+   "value": "8.25",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "payables",
+   "value": "6.08",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "cash",
+   "value": "2.17",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "borrowings",
+   "value": "5.47",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "equity",
+   "value": "16.89",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_assets",
+   "value": "26.49",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "operating_cash_flow",
+   "value": "13.98",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "capital_expenditure",
+   "value": "1.09",
+   "unit": "INR crore",
+   "currency": "INR",
+   "period": "FY2025"
+  }
+ ],
+ "synthetic": true,
+ "technology": {
+  "inline_inspection": 1
+ }
+}

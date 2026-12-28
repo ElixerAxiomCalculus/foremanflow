@@ -1,0 +1,3 @@
+# A source or accuracy figure is flagged when it leaves the control limits of its own past.
+control: {sigmas: 3, min_now: 5, min_before: 20}
+layout: {recent_days: 45, min_pages: 20, bins: 5, limit: 0.25}

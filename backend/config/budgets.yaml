@@ -1,0 +1,7 @@
+heartbeat_seconds: 15
+max_concurrency: 4
+run:
+  tokens: 111500
+  calls: 69
+  seconds: 7200
+  retries: 40

@@ -1,0 +1,13 @@
+# Published figures copied from open papers. "published" in each CSV is the score the paper prints.
+banks_2016:
+  title: "Kitahara and Tsuchiya (2024), Enhancing Top Efficiency by Minimizing Second-Best Scores"
+  source: https://arxiv.org/html/2411.00438v1
+  table: "Table 2 (data) and Table 3 (CCR scores), 21 Japanese banks, 2016"
+  returns: crs
+  decimals: 3
+metafrontier_23:
+  title: "Bolos, Benitez and Coll-Serrano (2025), Conventional and Fuzzy Data Envelopment Analysis with deaR"
+  source: https://www.arxiv.org/pdf/2506.03766
+  table: "Metafrontier example, 23 units made up by the authors, pages 35 and 36"
+  returns: vrs
+  decimals: 5

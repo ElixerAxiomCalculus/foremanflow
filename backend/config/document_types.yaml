@@ -1,0 +1,26 @@
+# Seed phrases for the first classifier; replaced by labelled examples later.
+types:
+  annual_report: ["annual report directors report statement of profit and loss balance sheet notes to accounts auditors",
+    "standalone financial statements cash flow statement schedule notes board of directors shareholders",
+    "consolidated balance sheet statement of profit and loss for the year ended notes forming part"]
+  investor_presentation: ["investor presentation quarter results highlights revenue growth outlook slides",
+    "earnings presentation q4 performance highlights ebitda margin segment update"]
+  datasheet: ["product datasheet bore diameter outer diameter width dynamic load rating limiting speed designation",
+    "technical specification dimensions mm load rating kn speed rpm mass kg seal cage"]
+  news: ["reported today said in a statement announced shares reporter news agency",
+    "company announced on monday new plant investment according to a press release"]
+  company_page: ["about us our products contact careers locations company overview",
+    "we manufacture products our plants quality certifications customers"]
+  market_report: ["market size cagr billion estimate market research report segment region share",
+    "global market valued at usd billion growth rate forecast period"]
+rules:
+  annual_report: [statement of profit and loss, balance sheet, notes to]
+  datasheet: [load rating, bore, limiting speed]
+  market_report: [market size, cagr]
+sections:
+  profit_and_loss: [statement of profit and loss, profit and loss account, consolidated statement of income, statement of operations]
+  balance_sheet: [balance sheet, statement of financial position]
+  cash_flow: [cash flow statement, statement of cash flows]
+  notes: [notes to the financial statements, other expenses, employee benefits expense, cost of materials consumed]
+  segment: [segment reporting, segment information, operating segments, segment revenue]
+  related_party: [related party disclosures, related party transactions]

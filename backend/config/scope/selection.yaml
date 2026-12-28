@@ -1,0 +1,5 @@
+min_availability: 0.6
+min_firms_to_judge: 5
+max_correlation: 0.97
+max_vif: 10
+substitutes: {power_fuel: other_expenses}

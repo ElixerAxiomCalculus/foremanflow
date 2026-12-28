@@ -1,0 +1,26 @@
+name: Channels
+
+# Apps that take part in the beta read latest.json of the release named beta.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  beta:
+    if: startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - run: |
+          gh release download "$TAG" --pattern latest.json
+          gh release view beta > /dev/null 2>&1 || gh release create beta --prerelease --latest=false --title "Beta channel" --notes "Read by apps that take part in the beta. Download ForemanFlow from the newest release instead."
+          gh release upload beta latest.json --clobber

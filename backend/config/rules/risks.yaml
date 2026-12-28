@@ -1,0 +1,16 @@
+# test: above, below, is, empty or absent, on one field of a stored result. Scores run from 1 (low) to 3 (high).
+limits: {most: 12}
+rules:
+  - {id: few_firms, group: data, topic: envelopment, path: peers, test: fewer, value: 30, likelihood: 3, impact: 2, text: "The peer panel is small, so scores can move when a firm is added"}
+  - {id: thin_technology, group: data, topic: capability_gaps, path: company/coverage, test: below, value: 0.6, likelihood: 2, impact: 2, text: "Several of the company's own technology levels are unknown"}
+  - {id: no_market_total, group: data, topic: market_share, path: company, test: absent, value: null, likelihood: 2, impact: 1, text: "No sound market total was found, so the market share stays open"}
+  - {id: supplier, group: market, topic: exposure, path: largest_supplier/level, test: is, value: high, likelihood: 2, impact: 3, text: "The company depends on a few suppliers"}
+  - {id: supplier_medium, group: market, topic: exposure, path: largest_supplier/level, test: is, value: medium, likelihood: 2, impact: 2, text: "One supplier covers a large part of purchases"}
+  - {id: imports, group: market, topic: exposure, path: imported/level, test: is, value: high, likelihood: 2, impact: 2, text: "Much of the material is imported, so the exchange rate matters"}
+  - {id: customer, group: market, topic: exposure, path: largest_customer/level, test: is, value: high, likelihood: 2, impact: 3, text: "The company depends on a few customers"}
+  - {id: customer_medium, group: market, topic: exposure, path: largest_customer/level, test: is, value: medium, likelihood: 2, impact: 2, text: "One customer takes a large part of sales"}
+  - {id: input_prices, group: market, topic: exposure, path: price_shock/low, test: below, value: -2.0, likelihood: 2, impact: 3, text: "A usual swing in input prices moves the margin noticeably"}
+  - {id: plan_too_high, group: execution, topic: scenarios, path: ranges/above_best_practice, test: filled, value: null, likelihood: 3, impact: 3, text: "Some of the figures claim more output than any mix of peers achieves"}
+  - {id: capacity, group: execution, topic: headroom, path: limit, test: is, value: capacity, likelihood: 2, impact: 2, text: "Installed capacity ends the sales headroom before the other limits do"}
+  - {id: break_even, group: execution, topic: unit_economics, path: safety_margin, test: below, value: 0.1, likelihood: 2, impact: 3, text: "Volume is close to break-even"}
+  - {id: leverage, group: execution, topic: financial_health, path: company/interest_cover, test: below, value: 1.5, likelihood: 2, impact: 3, text: "Operating profit barely covers interest"}

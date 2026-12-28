@@ -1,0 +1,6 @@
+from app.acquisition.m06_retrieval_planning.repository_lookup import RepositoryLookup
+from app.acquisition.m06_retrieval_planning.request_deduplicator import RequestDeduplicator
+from app.acquisition.m06_retrieval_planning.source_router import SourceRouter
+from app.acquisition.m06_retrieval_planning.subquery_writer import SubqueryWriter
+
+AGENTS = [RepositoryLookup, SubqueryWriter, SourceRouter, RequestDeduplicator]

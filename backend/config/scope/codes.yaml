@@ -1,0 +1,54 @@
+# Official titles. The concordance is a working draft and is not reviewed.
+reviewed: false
+NIC:
+  "1311": Preparation and spinning of textile fibres
+  "2100": Manufacture of pharmaceuticals, medicinal chemical and botanical products
+  "2220": Manufacture of plastics products
+  "2410": Manufacture of basic iron and steel
+  "2591": Forging, pressing, stamping and roll-forming of metal; powder metallurgy
+  "2593": Manufacture of cutlery, hand tools and general hardware
+  "2710": Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus
+  "2811": Manufacture of engines and turbines, except aircraft, vehicle and cycle engines
+  "2812": Manufacture of fluid power equipment
+  "2813": Manufacture of other pumps, compressors, taps and valves
+  "2814": Manufacture of bearings, gears, gearing and driving elements
+  "2816": Manufacture of lifting and handling equipment
+  "2822": Manufacture of metal-forming machinery and machine tools
+  "2930": Manufacture of parts and accessories for motor vehicles
+HS:
+  "7228": Other bars and rods of other alloy steel
+  "7318": Screws, bolts, nuts, rivets, washers and similar articles of iron or steel
+  "8413": Pumps for liquids; liquid elevators
+  "8481": Taps, cocks, valves and similar appliances
+  "848210": Ball bearings
+  "848220": Tapered roller bearings, including cone and tapered roller assemblies
+  "848230": Spherical roller bearings
+  "848240": Needle roller bearings
+  "848250": Other cylindrical roller bearings
+  "848280": Other bearings, including combined ball and roller bearings
+  "848291": Balls, needles and rollers for bearings
+  "848299": Other parts of ball or roller bearings
+  "8483": Transmission shafts, bearing housings, plain shaft bearings, gears and gearing
+  "8501": Electric motors and generators
+  "8708": Parts and accessories of motor vehicles
+NAICS:
+  "331110": Iron and Steel Mills and Ferroalloy Manufacturing
+  "332722": Bolt, Nut, Screw, Rivet, and Washer Manufacturing
+  "332911": Industrial Valve Manufacturing
+  "332991": Ball and Roller Bearing Manufacturing
+  "333613": Mechanical Power Transmission Equipment Manufacturing
+  "335312": Motor and Generator Manufacturing
+concordance:
+  "2814": {HS: ["8482", "8483"], NAICS: ["332991", "333613"]}
+  "2813": {HS: ["8413", "8481"], NAICS: ["332911"]}
+  "2410": {HS: ["7228"], NAICS: ["331110"]}
+  "2930": {HS: ["8708"], NAICS: []}
+  "2710": {HS: ["8501"], NAICS: ["335312"]}
+  "2593": {HS: ["7318"], NAICS: ["332722"]}
+# Place in the supply chain, seen from each product code.
+chain:
+  "2814": {upstream: ["2410", "2591", "7228"], downstream: ["2930", "2710", "2811", "2813", "8708"]}
+processes: [turning, forging, heat treatment, grinding, honing, super-finishing, lapping, stamping,
+  injection moulding, assembly, coating, casting, machining]
+markets: [automotive, railway, wind energy, aerospace, agriculture, two-wheeler, electric motors, industrial machinery,
+  aftermarket, export, medical, robotics]

@@ -1,0 +1,6 @@
+from app.assurance.m21_interpretation.finance_interpreter import FinanceInterpreter
+from app.assurance.m21_interpretation.market_interpreter import MarketInterpreter
+from app.assurance.m21_interpretation.synthesiser import Synthesiser
+from app.assurance.m21_interpretation.technology_interpreter import TechnologyInterpreter
+
+AGENTS = [FinanceInterpreter, TechnologyInterpreter, MarketInterpreter, Synthesiser]

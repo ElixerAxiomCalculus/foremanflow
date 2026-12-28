@@ -1,0 +1,30 @@
+bootstrap_draws: 500
+report_bootstrap_draws: 2000
+rts_draws: 40
+error_draws: 200
+measurement_error: 0.03
+chunks: 4
+leading_quantile: 0.75
+leading_votes: 3
+size_bands: {small: 0.33, mid_tier: 0.75}
+quality:
+  base_month: 3
+  reconcile_level: 0.001
+  jump_ratio: 3.0
+  segment_gap: 0.02
+  conflict_gap: 0.01
+  outlier_z: 5.0
+  influence: 0.05
+  forest_min_rows: 30
+series: {exchange_rate: PA.NUS.FCRF, price_index: FP.WPI.TOTL}
+productivity: {min_years: 3, max_rows: 150}
+unit_economics: {swing: 0.10, samples: 256}
+stages: {emerging: 0.10, mature: 0.90, least_fit: 0.8, min_years: 8}
+technology_link: {least_coverage: 0.5, least_firms: 6, permutations: 9999}
+market:
+  home: India
+  weak_estimates: 2
+  groups: {max: 4, firms_per_group: 4, resamples: 40, stable: 0.6}
+  shocks: {draws: 20000, material_sd: 0.10, exchange_sd: 0.05, pass_through: [0.3, 0.9]}
+  dependence: {medium: 25, high: 50}
+product_mix: {min_products: 2, min_years: 4, points: 9, tail: 0.8}

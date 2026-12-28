@@ -1,0 +1,47 @@
+# Draft list. Set approved to true only after a person has checked names, weights and levels.
+industry: bearings
+nic: ["2814"]
+approved: false
+label: unapproved list
+levels:
+  0: Not used
+  1: Exploring
+  2: Limited use
+  3: Standard use
+  4: Leading
+capabilities:
+  - id: raceway_super_finishing
+    name: raceway super-finishing
+    weight: 0.20
+    terms: [super-finishing, super finishing, superfinishing, raceway honing]
+    cpc: [B24B]
+  - id: ceramic_hybrid_balls
+    name: ceramic (hybrid) rolling elements
+    weight: 0.15
+    terms: [ceramic ball, silicon nitride, hybrid bearing, ceramic rolling]
+    cpc: [C04B]
+  - id: inline_inspection
+    name: in-line automated inspection
+    weight: 0.20
+    terms: [in-line inspection, inline inspection, automated inspection, automatic inspection, machine vision, vision inspection]
+    cpc: [G01N, G01M]
+  - id: seals_and_coatings
+    name: low-friction seals and coatings
+    weight: 0.15
+    terms: [low friction, low-friction, coating, coated, dlc]
+    cpc: [C23C, F16J]
+  - id: sensor_bearings
+    name: sensor-equipped bearings
+    weight: 0.10
+    terms: [sensor bearing, sensor-equipped, sensorised, integrated sensor, vibration sensor, condition monitoring]
+    cpc: [G01P, G01H]
+  - id: heat_treatment
+    name: heat treatment
+    weight: 0.10
+    terms: [heat treatment, carburising, carburizing, induction hardening, bainitic]
+    cpc: [C21D]
+  - id: digital_production
+    name: digital production control
+    weight: 0.10
+    terms: [predictive maintenance, manufacturing execution, digital twin, industry 4.0, automated line, robotic]
+    cpc: [G05B]

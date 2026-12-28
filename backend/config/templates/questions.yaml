@@ -1,0 +1,11 @@
+finance:
+  - What are the annual {inputs} and {outputs} of each peer?
+  - Which reports print the same year twice?
+technology:
+  - Which patents do peers hold for {product}?
+  - Which process technologies do peers state for {product}?
+  - What does published research say about {product}?
+market:
+  - Which firms make {product} and with what evidence?
+  - What dated events concern the peers?
+  - How did input prices and exchange rates move?

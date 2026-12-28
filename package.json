@@ -1,0 +1,9 @@
+{
+  "name": "foremanflow-workspace",
+  "private": true,
+  "workspaces": ["frontend-software"],
+  "scripts": {
+    "app": "cd frontend-software && npx tauri dev",
+    "check": "npm run lint -w frontend-software && npm run types -w frontend-software && npm test -w frontend-software"
+  }
+}

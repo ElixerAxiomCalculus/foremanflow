@@ -1,0 +1,823 @@
+id: 2
+event: step
+data: {"kind": "step", "step": 1, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:47:47.565144+00:00", "name": "Company profile"}
+
+id: 3
+event: agent
+data: {"kind": "agent", "step": 1, "agent_id": "M01.2", "status": "ok", "created_at": "2026-12-28T10:47:47.577145+00:00"}
+
+id: 4
+event: agent
+data: {"kind": "agent", "step": 1, "agent_id": "M01.5", "status": "ok", "created_at": "2026-12-28T10:47:47.578145+00:00"}
+
+id: 5
+event: agent
+data: {"kind": "agent", "step": 1, "agent_id": "M02.4", "status": "ok", "created_at": "2026-12-28T10:47:47.580145+00:00"}
+
+id: 6
+event: agent
+data: {"kind": "agent", "step": 1, "agent_id": "M02.5", "status": "ok", "created_at": "2026-12-28T10:47:47.586146+00:00"}
+
+id: 7
+event: agent
+data: {"kind": "agent", "step": 1, "agent_id": "M03.1", "status": "ok", "created_at": "2026-12-28T10:47:47.587147+00:00"}
+
+id: 8
+event: agent
+data: {"kind": "agent", "step": 1, "agent_id": "M03.2", "status": "partial", "created_at": "2026-12-28T10:47:47.588146+00:00"}
+
+id: 9
+event: agent
+data: {"kind": "agent", "step": 1, "agent_id": "M02.3", "status": "ok", "created_at": "2026-12-28T10:47:49.608947+00:00"}
+
+id: 10
+event: agent
+data: {"kind": "agent", "step": 1, "agent_id": "M03.3", "status": "ok", "created_at": "2026-12-28T10:47:49.615947+00:00"}
+
+id: 11
+event: agent
+data: {"kind": "agent", "step": 1, "agent_id": "M03.4", "status": "ok", "created_at": "2026-12-28T10:47:49.620947+00:00"}
+
+id: 12
+event: agent
+data: {"kind": "agent", "step": 1, "agent_id": "M03.5", "status": "ok", "created_at": "2026-12-28T10:47:49.626946+00:00"}
+
+id: 13
+event: agent
+data: {"kind": "agent", "step": 1, "agent_id": "M01.1", "status": "ok", "created_at": "2026-12-28T10:47:49.633947+00:00"}
+
+id: 14
+event: agent
+data: {"kind": "agent", "step": 1, "agent_id": "M01.3", "status": "ok", "created_at": "2026-12-28T10:47:49.638947+00:00"}
+
+id: 15
+event: step
+data: {"kind": "step", "step": 1, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:47:49.642946+00:00"}
+
+id: 16
+event: step
+data: {"kind": "step", "step": 2, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:47:49.644947+00:00", "name": "Scope and variables"}
+
+id: 17
+event: agent
+data: {"kind": "agent", "step": 2, "agent_id": "M04.1", "status": "partial", "created_at": "2026-12-28T10:47:49.650947+00:00"}
+
+id: 18
+event: agent
+data: {"kind": "agent", "step": 2, "agent_id": "M04.2", "status": "ok", "created_at": "2026-12-28T10:47:49.663949+00:00"}
+
+id: 19
+event: agent
+data: {"kind": "agent", "step": 2, "agent_id": "M04.3", "status": "ok", "created_at": "2026-12-28T10:47:49.669953+00:00"}
+
+id: 20
+event: agent
+data: {"kind": "agent", "step": 2, "agent_id": "M04.4", "status": "ok", "created_at": "2026-12-28T10:47:49.693492+00:00"}
+
+id: 21
+event: agent
+data: {"kind": "agent", "step": 2, "agent_id": "M04.5", "status": "ok", "created_at": "2026-12-28T10:47:49.701499+00:00"}
+
+id: 22
+event: step
+data: {"kind": "step", "step": 2, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:47:49.705492+00:00"}
+
+id: 23
+event: run
+data: {"kind": "run", "step": 2, "agent_id": null, "status": "waiting", "created_at": "2026-12-28T10:47:49.709492+00:00", "gate": "C1"}
+
+id: 24
+event: agent
+data: {"kind": "agent", "step": 2, "agent_id": "M01.4", "status": "ok", "created_at": "2026-12-28T10:47:49.758492+00:00"}
+
+id: 25
+event: step
+data: {"kind": "step", "step": 3, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:47:49.761498+00:00", "name": "Peers"}
+
+id: 26
+event: agent
+data: {"kind": "agent", "step": 3, "agent_id": "M08.2", "status": "ok", "created_at": "2026-12-28T10:47:49.773496+00:00"}
+
+id: 27
+event: agent
+data: {"kind": "agent", "step": 3, "agent_id": "M08.3", "status": "ok", "created_at": "2026-12-28T10:47:49.779741+00:00"}
+
+id: 28
+event: agent
+data: {"kind": "agent", "step": 3, "agent_id": "M08.1", "status": "ok", "created_at": "2026-12-28T10:47:49.809585+00:00"}
+
+id: 29
+event: agent
+data: {"kind": "agent", "step": 3, "agent_id": "M08.4", "status": "partial", "created_at": "2026-12-28T10:47:49.817095+00:00"}
+
+id: 30
+event: agent
+data: {"kind": "agent", "step": 3, "agent_id": "M08.5", "status": "partial", "created_at": "2026-12-28T10:47:49.823625+00:00"}
+
+id: 31
+event: agent
+data: {"kind": "agent", "step": 3, "agent_id": "M05.1", "status": "ok", "created_at": "2026-12-28T10:47:49.845628+00:00"}
+
+id: 32
+event: agent
+data: {"kind": "agent", "step": 3, "agent_id": "M10.1", "status": "ok", "created_at": "2026-12-28T10:47:50.062632+00:00"}
+
+id: 33
+event: agent
+data: {"kind": "agent", "step": 3, "agent_id": "M05.2", "status": "partial", "created_at": "2026-12-28T10:47:50.093175+00:00"}
+
+id: 34
+event: agent
+data: {"kind": "agent", "step": 3, "agent_id": "M05.3", "status": "ok", "created_at": "2026-12-28T10:47:50.123165+00:00"}
+
+id: 35
+event: agent
+data: {"kind": "agent", "step": 3, "agent_id": "M05.4", "status": "ok", "created_at": "2026-12-28T10:47:50.146167+00:00"}
+
+id: 36
+event: agent
+data: {"kind": "agent", "step": 3, "agent_id": "M05.5", "status": "ok", "created_at": "2026-12-28T10:47:53.879941+00:00"}
+
+id: 37
+event: step
+data: {"kind": "step", "step": 3, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:47:53.885036+00:00"}
+
+id: 38
+event: run
+data: {"kind": "run", "step": 3, "agent_id": null, "status": "waiting", "created_at": "2026-12-28T10:47:53.890036+00:00", "gate": "C2"}
+
+id: 39
+event: agent
+data: {"kind": "agent", "step": 3, "agent_id": "M01.4", "status": "ok", "created_at": "2026-12-28T10:47:54.092406+00:00"}
+
+id: 40
+event: step
+data: {"kind": "step", "step": 4, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:47:54.096417+00:00", "name": "Plan and fetch"}
+
+id: 41
+event: agent
+data: {"kind": "agent", "step": 4, "agent_id": "M06.1", "status": "ok", "created_at": "2026-12-28T10:47:54.300658+00:00"}
+
+id: 42
+event: agent
+data: {"kind": "agent", "step": 4, "agent_id": "M07.4", "status": "ok", "created_at": "2026-12-28T10:47:54.300658+00:00"}
+
+id: 43
+event: agent
+data: {"kind": "agent", "step": 4, "agent_id": "M06.2", "status": "ok", "created_at": "2026-12-28T10:47:54.310664+00:00"}
+
+id: 44
+event: agent
+data: {"kind": "agent", "step": 4, "agent_id": "M06.3", "status": "ok", "created_at": "2026-12-28T10:47:54.324668+00:00"}
+
+id: 45
+event: agent
+data: {"kind": "agent", "step": 4, "agent_id": "M02.1", "status": "ok", "created_at": "2026-12-28T10:47:54.335664+00:00"}
+
+id: 46
+event: agent
+data: {"kind": "agent", "step": 4, "agent_id": "M02.2", "status": "ok", "created_at": "2026-12-28T10:47:54.344658+00:00"}
+
+id: 47
+event: agent
+data: {"kind": "agent", "step": 4, "agent_id": "M06.4", "status": "ok", "created_at": "2026-12-28T10:47:54.359657+00:00"}
+
+id: 48
+event: agent
+data: {"kind": "agent", "step": 4, "agent_id": "M07.1", "status": "partial", "created_at": "2026-12-28T10:47:54.372657+00:00"}
+
+id: 49
+event: agent
+data: {"kind": "agent", "step": 4, "agent_id": "M07.2", "status": "ok", "created_at": "2026-12-28T10:47:54.373658+00:00"}
+
+id: 50
+event: agent
+data: {"kind": "agent", "step": 4, "agent_id": "M07.3", "status": "ok", "created_at": "2026-12-28T10:47:54.374658+00:00"}
+
+id: 51
+event: agent
+data: {"kind": "agent", "step": 4, "agent_id": "M07.5", "status": "ok", "created_at": "2026-12-28T10:47:54.380659+00:00"}
+
+id: 52
+event: step
+data: {"kind": "step", "step": 4, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:47:54.385657+00:00"}
+
+id: 53
+event: step
+data: {"kind": "step", "step": 5, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:47:54.387658+00:00", "name": "Store and read documents"}
+
+id: 54
+event: agent
+data: {"kind": "agent", "step": 5, "agent_id": "M09.1", "status": "ok", "created_at": "2026-12-28T10:47:54.391659+00:00"}
+
+id: 55
+event: agent
+data: {"kind": "agent", "step": 5, "agent_id": "M08.2", "status": "ok", "created_at": "2026-12-28T10:47:54.398657+00:00"}
+
+id: 56
+event: agent
+data: {"kind": "agent", "step": 5, "agent_id": "M08.3", "status": "ok", "created_at": "2026-12-28T10:47:54.405658+00:00"}
+
+id: 57
+event: agent
+data: {"kind": "agent", "step": 5, "agent_id": "M08.1", "status": "ok", "created_at": "2026-12-28T10:47:54.412658+00:00"}
+
+id: 58
+event: agent
+data: {"kind": "agent", "step": 5, "agent_id": "M08.4", "status": "partial", "created_at": "2026-12-28T10:47:54.418669+00:00"}
+
+id: 59
+event: agent
+data: {"kind": "agent", "step": 5, "agent_id": "M08.5", "status": "ok", "created_at": "2026-12-28T10:47:54.425658+00:00"}
+
+id: 60
+event: agent
+data: {"kind": "agent", "step": 5, "agent_id": "M09.4", "status": "partial", "created_at": "2026-12-28T10:47:54.440657+00:00"}
+
+id: 61
+event: step
+data: {"kind": "step", "step": 5, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:47:54.445657+00:00"}
+
+id: 62
+event: step
+data: {"kind": "step", "step": 6, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:47:54.447658+00:00", "name": "Extract information"}
+
+id: 63
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M12.1", "status": "ok", "created_at": "2026-12-28T10:47:54.468668+00:00"}
+
+id: 64
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M12.2", "status": "partial", "created_at": "2026-12-28T10:47:54.468668+00:00"}
+
+id: 65
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M12.3", "status": "partial", "created_at": "2026-12-28T10:47:54.469669+00:00"}
+
+id: 66
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M12.4", "status": "partial", "created_at": "2026-12-28T10:47:54.470676+00:00"}
+
+id: 67
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M13.2", "status": "ok", "created_at": "2026-12-28T10:47:54.481662+00:00"}
+
+id: 68
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M13.4", "status": "ok", "created_at": "2026-12-28T10:47:54.483880+00:00"}
+
+id: 69
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M13.3", "status": "partial", "created_at": "2026-12-28T10:47:54.484880+00:00"}
+
+id: 70
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M14.2", "status": "partial", "created_at": "2026-12-28T10:47:54.485879+00:00"}
+
+id: 71
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M14.3", "status": "partial", "created_at": "2026-12-28T10:47:54.490880+00:00"}
+
+id: 72
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M14.4", "status": "partial", "created_at": "2026-12-28T10:47:54.491880+00:00"}
+
+id: 73
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M13.1", "status": "partial", "created_at": "2026-12-28T10:47:54.492880+00:00"}
+
+id: 74
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M14.6", "status": "ok", "created_at": "2026-12-28T10:47:54.493880+00:00"}
+
+id: 75
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M15.1", "status": "partial", "created_at": "2026-12-28T10:47:54.498879+00:00"}
+
+id: 76
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M15.3", "status": "ok", "created_at": "2026-12-28T10:47:54.499879+00:00"}
+
+id: 77
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M15.4", "status": "partial", "created_at": "2026-12-28T10:47:54.499879+00:00"}
+
+id: 78
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M15.5", "status": "partial", "created_at": "2026-12-28T10:47:54.500880+00:00"}
+
+id: 79
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M12.5", "status": "ok", "created_at": "2026-12-28T10:47:54.526880+00:00"}
+
+id: 80
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M14.1", "status": "ok", "created_at": "2026-12-28T10:47:54.527889+00:00"}
+
+id: 81
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M15.2", "status": "partial", "created_at": "2026-12-28T10:47:54.528880+00:00"}
+
+id: 82
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M09.2", "status": "ok", "created_at": "2026-12-28T10:47:54.594388+00:00"}
+
+id: 83
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M14.5", "status": "partial", "created_at": "2026-12-28T10:47:54.597388+00:00"}
+
+id: 84
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M09.3", "status": "partial", "created_at": "2026-12-28T10:47:54.605388+00:00"}
+
+id: 85
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M10.2", "status": "partial", "created_at": "2026-12-28T10:47:54.619388+00:00"}
+
+id: 86
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M10.3", "status": "ok", "created_at": "2026-12-28T10:47:54.620388+00:00"}
+
+id: 87
+event: agent
+data: {"kind": "agent", "step": 6, "agent_id": "M10.4", "status": "partial", "created_at": "2026-12-28T10:47:54.622388+00:00"}
+
+id: 88
+event: step
+data: {"kind": "step", "step": 6, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:47:54.627387+00:00"}
+
+id: 89
+event: step
+data: {"kind": "step", "step": 7, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:47:54.629388+00:00", "name": "Normalise and check"}
+
+id: 90
+event: agent
+data: {"kind": "agent", "step": 7, "agent_id": "M11.1", "status": "partial", "created_at": "2026-12-28T10:47:54.713931+00:00"}
+
+id: 91
+event: agent
+data: {"kind": "agent", "step": 7, "agent_id": "M11.2", "status": "ok", "created_at": "2026-12-28T10:47:54.777446+00:00"}
+
+id: 92
+event: agent
+data: {"kind": "agent", "step": 7, "agent_id": "M11.3", "status": "ok", "created_at": "2026-12-28T10:47:55.000600+00:00"}
+
+id: 93
+event: agent
+data: {"kind": "agent", "step": 7, "agent_id": "M11.4", "status": "ok", "created_at": "2026-12-28T10:47:55.715387+00:00"}
+
+id: 94
+event: agent
+data: {"kind": "agent", "step": 7, "agent_id": "M11.5", "status": "ok", "created_at": "2026-12-28T10:47:55.753389+00:00"}
+
+id: 95
+event: agent
+data: {"kind": "agent", "step": 7, "agent_id": "M01.6", "status": "ok", "created_at": "2026-12-28T10:47:55.760388+00:00"}
+
+id: 96
+event: step
+data: {"kind": "step", "step": 7, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:47:55.764391+00:00"}
+
+id: 97
+event: step
+data: {"kind": "step", "step": 8, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:47:55.767405+00:00", "name": "Freeze the panel"}
+
+id: 98
+event: agent
+data: {"kind": "agent", "step": 8, "agent_id": "M09.5", "status": "ok", "created_at": "2026-12-28T10:47:55.817194+00:00"}
+
+id: 99
+event: step
+data: {"kind": "step", "step": 8, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:47:55.824698+00:00"}
+
+id: 100
+event: step
+data: {"kind": "step", "step": 9, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:47:55.827700+00:00", "name": "Analyse"}
+
+id: 101
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M17.1", "status": "ok", "created_at": "2026-12-28T10:47:55.842700+00:00"}
+
+id: 102
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M18.1", "status": "ok", "created_at": "2026-12-28T10:47:55.843700+00:00"}
+
+id: 103
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M18.3", "status": "partial", "created_at": "2026-12-28T10:47:55.843700+00:00"}
+
+id: 104
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M19.1", "status": "partial", "created_at": "2026-12-28T10:47:55.851700+00:00"}
+
+id: 105
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M18.4", "status": "partial", "created_at": "2026-12-28T10:47:55.852700+00:00"}
+
+id: 106
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M19.4", "status": "ok", "created_at": "2026-12-28T10:47:55.854700+00:00"}
+
+id: 107
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M20.5", "status": "partial", "created_at": "2026-12-28T10:47:55.855700+00:00"}
+
+id: 108
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M16.1", "status": "ok", "created_at": "2026-12-28T10:47:59.143447+00:00"}
+
+id: 109
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M17.2", "status": "ok", "created_at": "2026-12-28T10:47:59.162367+00:00"}
+
+id: 110
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M17.4", "status": "ok", "created_at": "2026-12-28T10:47:59.170370+00:00"}
+
+id: 111
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M17.5", "status": "partial", "created_at": "2026-12-28T10:47:59.172371+00:00"}
+
+id: 112
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M18.2", "status": "ok", "created_at": "2026-12-28T10:47:59.175368+00:00"}
+
+id: 113
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M16.7", "status": "ok", "created_at": "2026-12-28T10:47:59.251371+00:00"}
+
+id: 114
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M19.3", "status": "partial", "created_at": "2026-12-28T10:47:59.255371+00:00"}
+
+id: 115
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M19.2", "status": "ok", "created_at": "2026-12-28T10:47:59.425892+00:00"}
+
+id: 116
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M16.2", "status": "ok", "created_at": "2026-12-28T10:47:59.677477+00:00"}
+
+id: 117
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M16.3", "status": "ok", "created_at": "2026-12-28T10:47:59.846543+00:00"}
+
+id: 118
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M16.6", "status": "ok", "created_at": "2026-12-28T10:47:59.860536+00:00"}
+
+id: 119
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M18.5", "status": "ok", "created_at": "2026-12-28T10:47:59.862535+00:00"}
+
+id: 120
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M17.3", "status": "ok", "created_at": "2026-12-28T10:47:59.881547+00:00"}
+
+id: 121
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M16.5", "status": "ok", "created_at": "2026-12-28T10:47:59.888545+00:00"}
+
+id: 122
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M16.4", "status": "ok", "created_at": "2026-12-28T10:48:02.045692+00:00"}
+
+id: 123
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M20.1", "status": "ok", "created_at": "2026-12-28T10:48:02.056672+00:00"}
+
+id: 124
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M20.3", "status": "ok", "created_at": "2026-12-28T10:48:02.057675+00:00"}
+
+id: 125
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M20.2", "status": "ok", "created_at": "2026-12-28T10:48:02.067670+00:00"}
+
+id: 126
+event: agent
+data: {"kind": "agent", "step": 9, "agent_id": "M20.4", "status": "ok", "created_at": "2026-12-28T10:48:02.068685+00:00"}
+
+id: 127
+event: step
+data: {"kind": "step", "step": 9, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:48:02.073670+00:00"}
+
+id: 128
+event: step
+data: {"kind": "step", "step": 10, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:48:02.075671+00:00", "name": "Draft claims"}
+
+id: 129
+event: agent
+data: {"kind": "agent", "step": 10, "agent_id": "M21.1", "status": "ok", "created_at": "2026-12-28T10:48:02.101234+00:00"}
+
+id: 130
+event: agent
+data: {"kind": "agent", "step": 10, "agent_id": "M21.2", "status": "ok", "created_at": "2026-12-28T10:48:02.103235+00:00"}
+
+id: 131
+event: agent
+data: {"kind": "agent", "step": 10, "agent_id": "M21.3", "status": "partial", "created_at": "2026-12-28T10:48:02.103235+00:00"}
+
+id: 132
+event: step
+data: {"kind": "step", "step": 10, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:48:02.109235+00:00"}
+
+id: 133
+event: step
+data: {"kind": "step", "step": 11, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:48:02.112239+00:00", "name": "Check claims"}
+
+id: 134
+event: agent
+data: {"kind": "agent", "step": 11, "agent_id": "M22.1", "status": "ok", "created_at": "2026-12-28T10:48:02.184243+00:00"}
+
+id: 135
+event: agent
+data: {"kind": "agent", "step": 11, "agent_id": "M22.2", "status": "ok", "created_at": "2026-12-28T10:48:02.186241+00:00"}
+
+id: 136
+event: agent
+data: {"kind": "agent", "step": 11, "agent_id": "M22.3", "status": "ok", "created_at": "2026-12-28T10:48:02.187238+00:00"}
+
+id: 137
+event: agent
+data: {"kind": "agent", "step": 11, "agent_id": "M22.4", "status": "ok", "created_at": "2026-12-28T10:48:02.189241+00:00"}
+
+id: 138
+event: agent
+data: {"kind": "agent", "step": 11, "agent_id": "M22.5", "status": "ok", "created_at": "2026-12-28T10:48:02.199237+00:00"}
+
+id: 139
+event: step
+data: {"kind": "step", "step": 11, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:48:02.204236+00:00"}
+
+id: 140
+event: step
+data: {"kind": "step", "step": 12, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:48:02.206234+00:00", "name": "Word and assemble"}
+
+id: 141
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M23.1", "status": "ok", "created_at": "2026-12-28T10:48:02.214237+00:00"}
+
+id: 142
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M24.1", "status": "ok", "created_at": "2026-12-28T10:48:02.216236+00:00"}
+
+id: 143
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M21.4", "status": "ok", "created_at": "2026-12-28T10:48:02.329937+00:00"}
+
+id: 144
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M23.2", "status": "ok", "created_at": "2026-12-28T10:48:02.331942+00:00"}
+
+id: 145
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M23.3", "status": "ok", "created_at": "2026-12-28T10:48:02.332935+00:00"}
+
+id: 146
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M24.3", "status": "ok", "created_at": "2026-12-28T10:48:02.333941+00:00"}
+
+id: 147
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M22.1", "status": "ok", "created_at": "2026-12-28T10:48:02.368937+00:00"}
+
+id: 148
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M22.2", "status": "ok", "created_at": "2026-12-28T10:48:02.369937+00:00"}
+
+id: 149
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M22.3", "status": "ok", "created_at": "2026-12-28T10:48:02.370937+00:00"}
+
+id: 150
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M22.4", "status": "ok", "created_at": "2026-12-28T10:48:02.826537+00:00"}
+
+id: 151
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M23.4", "status": "ok", "created_at": "2026-12-28T10:48:04.142653+00:00"}
+
+id: 152
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M22.5", "status": "ok", "created_at": "2026-12-28T10:48:04.152744+00:00"}
+
+id: 153
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M24.2", "status": "ok", "created_at": "2026-12-28T10:48:04.163655+00:00"}
+
+id: 154
+event: step
+data: {"kind": "step", "step": 12, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:48:04.168651+00:00"}
+
+id: 155
+event: run
+data: {"kind": "run", "step": 12, "agent_id": null, "status": "waiting", "created_at": "2026-12-28T10:48:04.175653+00:00", "gate": "C3"}
+
+id: 156
+event: agent
+data: {"kind": "agent", "step": 12, "agent_id": "M01.4", "status": "ok", "created_at": "2026-12-28T10:48:04.410210+00:00"}
+
+id: 157
+event: step
+data: {"kind": "step", "step": 13, "agent_id": null, "status": "started", "created_at": "2026-12-28T10:48:04.413224+00:00", "name": "Deliver and learn"}
+
+id: 158
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.415215+00:00", "block": {"id": "0f747d4c6ea34c0bb4319f725aa32c75", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 1, "section": "position", "block_type": "text", "depth": "brief", "title": "Position against peers", "content": {"text": "Benchmarks against observed peers. Not a forecast, and no statement about cause.", "role": "label"}, "claim_ids": []}}
+
+id: 159
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.416211+00:00", "block": {"id": "248db07b039248ad98dab71af5b9d674", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 2, "section": "position", "block_type": "text", "depth": "brief", "title": "Brief", "content": {"text": "The figures claim more than any observed mix of peers achieves; the bias-corrected cost score is 1.07, in a range of 1.01 to 1.11, and the raw score is 1.12. The company is not in the leading group: 1 of 3 models place it at the top. The scale score is 0.91; the company is smaller than the best-sized peers. Synthetic Firm 04 carries a weight of 66.8% in the peer mix used for the comparison. A place to look: Energy use of heat treatment, compressors and grinding. The matching gap is ₹0.6 crore, and ₹0.5 crore before bias correction. A place to look: Machine utilisation and idle assets. The matching gap is ₹0.8 crore, and ₹0.4 crore before bias correction. A place to look: Volume: the plant works below the most productive size. The scale loss is 8.6%. Risk to check: Some of the figures claim more output than any mix of peers achieves.", "sentences": [{"text": "The figures claim more than any observed mix of peers achieves; the bias-corrected cost score is 1.07, in a range of 1.01 to 1.11, and the raw score is 1.12.", "claims": ["c1"]}, {"text": "The company is not in the leading group: 1 of 3 models place it at the top.", "claims": ["c3"]}, {"text": "The scale score is 0.91; the company is smaller than the best-sized peers.", "claims": ["c2"]}, {"text": "Synthetic Firm 04 carries a weight of 66.8% in the peer mix used for the comparison.", "claims": ["c4"]}, {"text": "A place to look: Energy use of heat treatment, compressors and grinding. The matching gap is ₹0.6 crore, and ₹0.5 crore before bias correction.", "claims": ["c18"]}, {"text": "A place to look: Machine utilisation and idle assets. The matching gap is ₹0.8 crore, and ₹0.4 crore before bias correction.", "claims": ["c19"]}, {"text": "A place to look: Volume: the plant works below the most productive size. The scale loss is 8.6%.", "claims": ["c20"]}, {"text": "Risk to check: Some of the figures claim more output than any mix of peers achieves.", "claims": ["c15"]}], "writer": "template"}, "claim_ids": ["c1", "c15", "c18", "c19", "c2", "c20", "c3", "c4"]}}
+
+id: 160
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.416211+00:00", "block": {"id": "2203f6362b59481c85a06700e7fa138c", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 3, "section": "position", "block_type": "metric", "depth": "brief", "title": "Cost score", "content": {"chart": "score_card", "rows": [{"label": "Cost score", "value": "1.07", "low": "1.01", "high": "1.11", "raw": "1.12"}], "alt": "Where do we stand?", "references": ["72b795d8f0424a7ba078b85c992104f6", "ab1df3abb68940cf933151dd9964f0b6"]}, "claim_ids": []}}
+
+id: 161
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.416211+00:00", "block": {"id": "a7fc7f1bf5fb4621995ce240b7a7ff4c", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 4, "section": "position", "block_type": "chart", "depth": "brief", "title": "Sales against total inputs", "content": {"chart": "frontier_plot", "rows": [{"name": "Synthetic Firm 01, FY2024", "inputs": 49.78, "sales": 59.18, "group": "Other peers"}, {"name": "Synthetic Firm 01, FY2025", "inputs": 53.120000000000005, "sales": 57.07, "group": "Other peers"}, {"name": "Synthetic Firm 02, FY2024", "inputs": 110.4, "sales": 141.65, "group": "Leading peers"}, {"name": "Synthetic Firm 02, FY2025", "inputs": 117.24000000000001, "sales": 138.76, "group": "Other peers"}, {"name": "Synthetic Firm 03, FY2024", "inputs": 115.9, "sales": 125.04, "group": "Other peers"}, {"name": "Synthetic Firm 03, FY2025", "inputs": 126.41, "sales": 145.07, "group": "Other peers"}, {"name": "Synthetic Firm 04, FY2024", "inputs": 38.57, "sales": 56.59, "group": "Leading peers"}, {"name": "Synthetic Firm 04, FY2025", "inputs": 40.23, "sales": 53.98, "group": "Other peers"}, {"name": "Synthetic Firm 05, FY2024", "inputs": 47.2, "sales": 69.53, "group": "Leading peers"}, {"name": "Synthetic Firm 05, FY2025", "inputs": 51.379999999999995, "sales": 70.77, "group": "Other peers"}, {"name": "Synthetic Firm 06, FY2024", "inputs": 41.11, "sales": 41.29, "group": "Other peers"}, {"name": "Synthetic Firm 06, FY2025", "inputs": 44.160000000000004, "sales": 44.64, "group": "Other peers"}, {"name": "Synthetic Firm 07, FY2024", "inputs": 69.15, "sales": 81.42, "group": "Other peers"}, {"name": "Synthetic Firm 07, FY2025", "inputs": 71.18, "sales": 92.54, "group": "Leading peers"}, {"name": "Synthetic Firm 08, FY2024", "inputs": 60.32, "sales": 62.15, "group": "Other peers"}, {"name": "Synthetic Firm 08, FY2025", "inputs": 64.29, "sales": 63.34, "group": "Other peers"}, {"name": "Synthetic Firm 09, FY2024", "inputs": 106.88, "sales": 135.45, "group": "Leading peers"}, {"name": "Synthetic Firm 09, FY2025", "inputs": 110.21, "sales": 137.29, "group": "Leading peers"}, {"name": "Synthetic Firm 10, FY2024", "inputs": 14.9, "sales": 16.97, "group": "Other peers"}, {"name": "Synthetic Firm 10, FY2025", "inputs": 16.150000000000002, "sales": 18.62, "group": "Other peers"}, {"name": "Synthetic Firm 11, FY2024", "inputs": 158.82, "sales": 144.11, "group": "Other peers"}, {"name": "Synthetic Firm 11, FY2025", "inputs": 175.0, "sales": 172.62, "group": "Other peers"}, {"name": "Synthetic Firm 12, FY2024", "inputs": 54.73, "sales": 71.37, "group": "Leading peers"}, {"name": "Synthetic Firm 12, FY2025", "inputs": 58.089999999999996, "sales": 79.46, "group": "Leading peers"}, {"name": "Synthetic Firm 13, FY2024", "inputs": 97.53, "sales": 75.52, "group": "Other peers"}, {"name": "Synthetic Firm 13, FY2025", "inputs": 103.48, "sales": 84.25, "group": "Other peers"}, {"name": "Synthetic Firm 14, FY2024", "inputs": 54.65, "sales": 81.6, "group": "Leading peers"}, {"name": "Synthetic Firm 14, FY2025", "inputs": 57.87, "sales": 88.13, "group": "Leading peers"}, {"name": "Synthetic Firm 15, FY2024", "inputs": 37.63, "sales": 46.85, "group": "Other peers"}, {"name": "Synthetic Firm 15, FY2025", "inputs": 39.72, "sales": 50.55, "group": "Other peers"}, {"name": "Synthetic Firm 16, FY2024", "inputs": 67.73, "sales": 60.86, "group": "Other peers"}, {"name": "Synthetic Firm 16, FY2025", "inputs": 70.89, "sales": 72.11, "group": "Other peers"}, {"name": "Synthetic Firm 17, FY2024", "inputs": 110.33, "sales": 99.41, "group": "Other peers"}, {"name": "Synthetic Firm 17, FY2025", "inputs": 114.62, "sales": 106.9, "group": "Other peers"}, {"name": "Synthetic Firm 18, FY2024", "inputs": 57.6, "sales": 38.39, "group": "Other peers"}, {"name": "Synthetic Firm 18, FY2025", "inputs": 61.4, "sales": 45.08, "group": "Other peers"}, {"name": "Synthetic Firm 19, FY2024", "inputs": 52.84, "sales": 63.25, "group": "Other peers"}, {"name": "Synthetic Firm 19, FY2025", "inputs": 55.03, "sales": 54.93, "group": "Other peers"}, {"name": "Synthetic Firm 20, FY2024", "inputs": 83.46000000000001, "sales": 98.91, "group": "Other peers"}, {"name": "Synthetic Firm 20, FY2025", "inputs": 89.17, "sales": 112.25, "group": "Other peers"}, {"name": "Company", "inputs": 29.77, "sales": 43.43, "group": "Company"}], "alt": "Scatter of net sales against total inputs for each peer year, with the company marked.", "references": ["72b795d8f0424a7ba078b85c992104f6"], "spec": {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"domainColor": "#e6e6e6", "gridColor": "#e6e6e6", "labelColor": "#666666", "labelLimit": 220, "tickColor": "#e6e6e6", "titleColor": "#666666"}, "legend": {"labelColor": "#666666", "orient": "top", "title": null, "titleColor": "#666666"}, "title": {"anchor": "start", "color": "#191919", "fontSize": 14}}, "layer": [{"mark": {"type": "point", "filled": true, "opacity": 1, "size": 80, "stroke": "#ffffff", "strokeWidth": 1}, "encoding": {"color": {"field": "group", "scale": {"domain": ["Other peers", "Leading peers", "Company"], "range": ["#257de0", "#009c7e", "#e0601f"]}, "type": "nominal"}, "shape": {"field": "group", "scale": {"domain": ["Other peers", "Leading peers", "Company"], "range": ["circle", "triangle-up", "diamond"]}, "type": "nominal"}, "tooltip": [{"field": "name", "type": "nominal"}, {"field": "inputs", "format": ",.1f", "type": "quantitative"}, {"field": "sales", "format": ",.1f", "type": "quantitative"}, {"field": "group", "type": "nominal"}], "x": {"field": "inputs", "title": "Total inputs (INR crore)", "type": "quantitative"}, "y": {"field": "sales", "title": "Net sales (INR crore)", "type": "quantitative"}}}, {"mark": {"type": "text", "align": "center", "color": "#191919", "dy": -14, "fontWeight": "bold"}, "encoding": {"color": {"value": "#191919"}, "shape": {"field": "group", "scale": {"domain": ["Other peers", "Leading peers", "Company"], "range": ["circle", "triangle-up", "diamond"]}, "type": "nominal"}, "text": {"field": "name", "type": "nominal"}, "tooltip": [{"field": "name", "type": "nominal"}, {"field": "inputs", "format": ",.1f", "type": "quantitative"}, {"field": "sales", "format": ",.1f", "type": "quantitative"}, {"field": "group", "type": "nominal"}], "x": {"field": "inputs", "title": "Total inputs (INR crore)", "type": "quantitative"}, "y": {"field": "sales", "title": "Net sales (INR crore)", "type": "quantitative"}}, "transform": [{"filter": "datum.group == 'Company'"}]}], "background": "#ffffff", "data": {"values": [{"name": "Synthetic Firm 01, FY2024", "inputs": 49.78, "sales": 59.18, "group": "Other peers"}, {"name": "Synthetic Firm 01, FY2025", "inputs": 53.120000000000005, "sales": 57.07, "group": "Other peers"}, {"name": "Synthetic Firm 02, FY2024", "inputs": 110.4, "sales": 141.65, "group": "Leading peers"}, {"name": "Synthetic Firm 02, FY2025", "inputs": 117.24000000000001, "sales": 138.76, "group": "Other peers"}, {"name": "Synthetic Firm 03, FY2024", "inputs": 115.9, "sales": 125.04, "group": "Other peers"}, {"name": "Synthetic Firm 03, FY2025", "inputs": 126.41, "sales": 145.07, "group": "Other peers"}, {"name": "Synthetic Firm 04, FY2024", "inputs": 38.57, "sales": 56.59, "group": "Leading peers"}, {"name": "Synthetic Firm 04, FY2025", "inputs": 40.23, "sales": 53.98, "group": "Other peers"}, {"name": "Synthetic Firm 05, FY2024", "inputs": 47.2, "sales": 69.53, "group": "Leading peers"}, {"name": "Synthetic Firm 05, FY2025", "inputs": 51.379999999999995, "sales": 70.77, "group": "Other peers"}, {"name": "Synthetic Firm 06, FY2024", "inputs": 41.11, "sales": 41.29, "group": "Other peers"}, {"name": "Synthetic Firm 06, FY2025", "inputs": 44.160000000000004, "sales": 44.64, "group": "Other peers"}, {"name": "Synthetic Firm 07, FY2024", "inputs": 69.15, "sales": 81.42, "group": "Other peers"}, {"name": "Synthetic Firm 07, FY2025", "inputs": 71.18, "sales": 92.54, "group": "Leading peers"}, {"name": "Synthetic Firm 08, FY2024", "inputs": 60.32, "sales": 62.15, "group": "Other peers"}, {"name": "Synthetic Firm 08, FY2025", "inputs": 64.29, "sales": 63.34, "group": "Other peers"}, {"name": "Synthetic Firm 09, FY2024", "inputs": 106.88, "sales": 135.45, "group": "Leading peers"}, {"name": "Synthetic Firm 09, FY2025", "inputs": 110.21, "sales": 137.29, "group": "Leading peers"}, {"name": "Synthetic Firm 10, FY2024", "inputs": 14.9, "sales": 16.97, "group": "Other peers"}, {"name": "Synthetic Firm 10, FY2025", "inputs": 16.150000000000002, "sales": 18.62, "group": "Other peers"}, {"name": "Synthetic Firm 11, FY2024", "inputs": 158.82, "sales": 144.11, "group": "Other peers"}, {"name": "Synthetic Firm 11, FY2025", "inputs": 175.0, "sales": 172.62, "group": "Other peers"}, {"name": "Synthetic Firm 12, FY2024", "inputs": 54.73, "sales": 71.37, "group": "Leading peers"}, {"name": "Synthetic Firm 12, FY2025", "inputs": 58.089999999999996, "sales": 79.46, "group": "Leading peers"}, {"name": "Synthetic Firm 13, FY2024", "inputs": 97.53, "sales": 75.52, "group": "Other peers"}, {"name": "Synthetic Firm 13, FY2025", "inputs": 103.48, "sales": 84.25, "group": "Other peers"}, {"name": "Synthetic Firm 14, FY2024", "inputs": 54.65, "sales": 81.6, "group": "Leading peers"}, {"name": "Synthetic Firm 14, FY2025", "inputs": 57.87, "sales": 88.13, "group": "Leading peers"}, {"name": "Synthetic Firm 15, FY2024", "inputs": 37.63, "sales": 46.85, "group": "Other peers"}, {"name": "Synthetic Firm 15, FY2025", "inputs": 39.72, "sales": 50.55, "group": "Other peers"}, {"name": "Synthetic Firm 16, FY2024", "inputs": 67.73, "sales": 60.86, "group": "Other peers"}, {"name": "Synthetic Firm 16, FY2025", "inputs": 70.89, "sales": 72.11, "group": "Other peers"}, {"name": "Synthetic Firm 17, FY2024", "inputs": 110.33, "sales": 99.41, "group": "Other peers"}, {"name": "Synthetic Firm 17, FY2025", "inputs": 114.62, "sales": 106.9, "group": "Other peers"}, {"name": "Synthetic Firm 18, FY2024", "inputs": 57.6, "sales": 38.39, "group": "Other peers"}, {"name": "Synthetic Firm 18, FY2025", "inputs": 61.4, "sales": 45.08, "group": "Other peers"}, {"name": "Synthetic Firm 19, FY2024", "inputs": 52.84, "sales": 63.25, "group": "Other peers"}, {"name": "Synthetic Firm 19, FY2025", "inputs": 55.03, "sales": 54.93, "group": "Other peers"}, {"name": "Synthetic Firm 20, FY2024", "inputs": 83.46000000000001, "sales": 98.91, "group": "Other peers"}, {"name": "Synthetic Firm 20, FY2025", "inputs": 89.17, "sales": 112.25, "group": "Other peers"}, {"name": "Company", "inputs": 29.77, "sales": 43.43, "group": "Company"}]}, "height": 300, "title": "Sales against total inputs", "width": 560, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"}}, "claim_ids": []}}
+
+id: 162
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.416211+00:00", "block": {"id": "cd09bda3216345688d784e589e168d9a", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 5, "section": "peers", "block_type": "text", "depth": "full", "title": "Peers", "content": {"text": "Synthetic Firm 04 carries a weight of 66.8% in the peer mix used for the comparison. Synthetic Firm 09 belongs to the leading group of this panel, with 4 of 4 models in favour. Synthetic Firm 12 belongs to the leading group of this panel, with 4 of 4 models in favour. Synthetic Firm 14 belongs to the leading group of this panel, with 4 of 4 models in favour. Synthetic Firm 07 belongs to the leading group of this panel, with 3 of 4 models in favour.", "sentences": [{"text": "Synthetic Firm 04 carries a weight of 66.8% in the peer mix used for the comparison.", "claims": ["c4"]}, {"text": "Synthetic Firm 09 belongs to the leading group of this panel, with 4 of 4 models in favour.", "claims": ["c6"]}, {"text": "Synthetic Firm 12 belongs to the leading group of this panel, with 4 of 4 models in favour.", "claims": ["c7"]}, {"text": "Synthetic Firm 14 belongs to the leading group of this panel, with 4 of 4 models in favour.", "claims": ["c8"]}, {"text": "Synthetic Firm 07 belongs to the leading group of this panel, with 3 of 4 models in favour.", "claims": ["c9"]}], "writer": "template"}, "claim_ids": ["c4", "c6", "c7", "c8", "c9"]}}
+
+id: 163
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.416211+00:00", "block": {"id": "7dfae8ffaad14b07ae908f777f13bdd1", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 6, "section": "peers", "block_type": "table", "depth": "full", "title": "Peers in the panel", "content": {"chart": "peer_table", "rows": [{"Firm": "Synthetic Firm 04", "Role": "small", "Leading group": "no", "Weight in mix": "66.8%", "Evidence": "net sales 56.59 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 10", "Role": "small", "Leading group": "no", "Weight in mix": "33.2%", "Evidence": "net sales 16.97 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 01", "Role": "mid tier", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 59.18 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 02", "Role": "leader", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 141.65 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 03", "Role": "leader", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 125.04 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 05", "Role": "mid tier", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 69.53 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 06", "Role": "small", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 41.29 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 07", "Role": "mid tier", "Leading group": "yes", "Weight in mix": "0.0%", "Evidence": "net sales 81.42 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 08", "Role": "mid tier", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 62.15 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 09", "Role": "leader", "Leading group": "yes", "Weight in mix": "0.0%", "Evidence": "net sales 135.45 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 11", "Role": "leader", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 144.11 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 12", "Role": "mid tier", "Leading group": "yes", "Weight in mix": "0.0%", "Evidence": "net sales 71.37 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 13", "Role": "mid tier", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 75.52 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 14", "Role": "mid tier", "Leading group": "yes", "Weight in mix": "0.0%", "Evidence": "net sales 81.6 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 15", "Role": "small", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 46.85 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 16", "Role": "mid tier", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 60.86 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 17", "Role": "mid tier", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 99.41 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 18", "Role": "small", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 38.39 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 19", "Role": "small", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 63.25 INR crore", "Source": "synthetic-report.pdf, p. 80"}, {"Firm": "Synthetic Firm 20", "Role": "leader", "Leading group": "no", "Weight in mix": "0.0%", "Evidence": "net sales 98.91 INR crore", "Source": "synthetic-report.pdf, p. 80"}], "alt": "Who are we compared with?", "references": ["ece3ec3aba2e4071b5971586981f988c", "72b795d8f0424a7ba078b85c992104f6", "b2bc0df50396446c878e95f2116008e1", "bbf1e20bc97d41ec8e1d1a1478b53437"]}, "claim_ids": []}}
+
+id: 164
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.417216+00:00", "block": {"id": "96fda4d00d684648bab3a51582f920a2", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 7, "section": "potential", "block_type": "text", "depth": "full", "title": "Potential", "content": {"text": "A place to look: Volume: the plant works below the most productive size. The scale loss is 8.6%. A place to look: Machine utilisation and idle assets. The matching gap is ₹0.8 crore, and ₹0.4 crore before bias correction. A place to look: Energy use of heat treatment, compressors and grinding. The matching gap is ₹0.6 crore, and ₹0.5 crore before bias correction.", "sentences": [{"text": "A place to look: Volume: the plant works below the most productive size. The scale loss is 8.6%.", "claims": ["c20"]}, {"text": "A place to look: Machine utilisation and idle assets. The matching gap is ₹0.8 crore, and ₹0.4 crore before bias correction.", "claims": ["c19"]}, {"text": "A place to look: Energy use of heat treatment, compressors and grinding. The matching gap is ₹0.6 crore, and ₹0.5 crore before bias correction.", "claims": ["c18"]}], "writer": "template"}, "claim_ids": ["c18", "c19", "c20"]}}
+
+id: 165
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.417216+00:00", "block": {"id": "6422aebb8fbd40e38dcb126916865982", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 8, "section": "potential", "block_type": "chart", "depth": "full", "title": "Raw cost score at different sales levels", "content": {"chart": "plan_sweep", "rows": [{"sales": 21.969155925127104, "score": 0.7398557695320668}, {"sales": 23.7999189188877, "score": 0.772373798340452}, {"sales": 25.63068191264829, "score": 0.8048918271488396}, {"sales": 27.461444906408882, "score": 0.8374098559572254}, {"sales": 29.292207900169473, "score": 0.8699278847656101}, {"sales": 31.122970893930066, "score": 0.9024459135739956}, {"sales": 32.95373388769066, "score": 0.9349639423823805}, {"sales": 34.78449688145125, "score": 0.9674819711907654}, {"sales": 36.61525987521184, "score": 0.9999999999991507}, {"sales": 38.446022868972435, "score": 1.0325180288075357}], "alt": "Line of the raw cost score at rising sales with unchanged inputs, with best practice marked.", "references": ["61b308fd133a41238b18fb4e6d49d0d1"], "spec": {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"domainColor": "#e6e6e6", "gridColor": "#e6e6e6", "labelColor": "#666666", "labelLimit": 220, "tickColor": "#e6e6e6", "titleColor": "#666666"}, "legend": {"labelColor": "#666666", "orient": "top", "title": null, "titleColor": "#666666"}, "title": {"anchor": "start", "color": "#191919", "fontSize": 14}}, "layer": [{"data": {"values": [{"level": 1, "text": "Best observed practice, 1.00"}]}, "mark": {"type": "rule", "color": "#666666", "strokeDash": [6, 4], "strokeWidth": 1.5}, "encoding": {"y": {"field": "level", "type": "quantitative"}}}, {"data": {"values": [{"sales": 21.969155925127104, "score": 0.7398557695320668}, {"sales": 23.7999189188877, "score": 0.772373798340452}, {"sales": 25.63068191264829, "score": 0.8048918271488396}, {"sales": 27.461444906408882, "score": 0.8374098559572254}, {"sales": 29.292207900169473, "score": 0.8699278847656101}, {"sales": 31.122970893930066, "score": 0.9024459135739956}, {"sales": 32.95373388769066, "score": 0.9349639423823805}, {"sales": 34.78449688145125, "score": 0.9674819711907654}, {"sales": 36.61525987521184, "score": 0.9999999999991507}, {"sales": 38.446022868972435, "score": 1.0325180288075357}]}, "mark": {"type": "line", "color": "#257de0", "point": {"color": "#257de0", "filled": true, "size": 64}, "strokeWidth": 2}, "encoding": {"tooltip": [{"field": "sales", "format": ",.1f", "type": "quantitative"}, {"field": "score", "format": ".2f", "type": "quantitative"}], "x": {"field": "sales", "scale": {"zero": false}, "title": "Net sales with the same inputs (INR crore)", "type": "quantitative"}, "y": {"field": "score", "scale": {"zero": false}, "title": "Raw cost score", "type": "quantitative"}}}, {"data": {"values": [{"level": 1, "text": "Best observed practice, 1.00"}]}, "mark": {"type": "text", "align": "left", "color": "#666666", "dy": -8}, "encoding": {"text": {"field": "text", "type": "nominal"}, "x": {"value": 4}, "y": {"field": "level", "type": "quantitative"}}}], "background": "#ffffff", "height": 300, "title": "Raw cost score at different sales levels", "width": 560, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"}}, "claim_ids": []}}
+
+id: 166
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.417216+00:00", "block": {"id": "39baccdc32c94fea82645cc99b33d89a", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 9, "section": "potential", "block_type": "metric", "depth": "full", "title": "Sales ceiling", "content": {"chart": "ceiling_card", "rows": [{"label": "Sales best practice reaches with these inputs", "value": "₹36.6 crore"}], "alt": "How much could these inputs sell?", "references": ["61b308fd133a41238b18fb4e6d49d0d1", "ab1df3abb68940cf933151dd9964f0b6"]}, "claim_ids": []}}
+
+id: 167
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.417216+00:00", "block": {"id": "858d620410f94cb09715dbe7cbfadbd5", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 10, "section": "potential", "block_type": "table", "depth": "full", "title": "Places to look first", "content": {"chart": "lever_table", "rows": [{"Rank": 1, "Place to look": "Energy use of heat treatment, compressors and grinding", "Type": "cost", "Gap": "₹0.6 crore a year (raw ₹0.5 crore)", "Certainty": "high"}, {"Rank": 2, "Place to look": "Machine utilisation and idle assets", "Type": "cost", "Gap": "₹0.8 crore of capital, once (raw ₹0.4 crore)", "Certainty": "high"}, {"Rank": 3, "Place to look": "Volume: the plant works below the most productive size", "Type": "scale", "Gap": "8.6% scale loss", "Certainty": "medium"}], "alt": "What should we look at first?", "references": ["b98934014cc542aaa152c003674d9804", "67c1e260cf544a6e9d1d1604b45214bf", "ef8cfbdf826e475cb447a22eb5a90452", "72b795d8f0424a7ba078b85c992104f6"]}, "claim_ids": []}}
+
+id: 168
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.417216+00:00", "block": {"id": "aca5c6130da84726aee1940b8edf5e86", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 11, "section": "potential", "block_type": "caveat", "depth": "full", "title": "Please note", "content": {"text": "Risk to check: Some of the figures claim more output than any mix of peers achieves.", "sentences": [{"text": "Risk to check: Some of the figures claim more output than any mix of peers achieves.", "claims": ["c15"]}]}, "claim_ids": ["c15"]}}
+
+id: 169
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.417216+00:00", "block": {"id": "6f49ef13b9d64fe1944ce2b1c69dd83f", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 12, "section": "potential", "block_type": "caveat", "depth": "full", "title": "Please note", "content": {"text": "Risk to check: A usual swing in input prices moves the margin noticeably.", "sentences": [{"text": "Risk to check: A usual swing in input prices moves the margin noticeably.", "claims": ["c16"]}]}, "claim_ids": ["c16"]}}
+
+id: 170
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.418216+00:00", "block": {"id": "e3090bcccfda4e968bf946b5c523e824", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 13, "section": "potential", "block_type": "caveat", "depth": "full", "title": "Please note", "content": {"text": "Risk to check: One supplier covers a large part of purchases.", "sentences": [{"text": "Risk to check: One supplier covers a large part of purchases.", "claims": ["c17"]}]}, "claim_ids": ["c17"]}}
+
+id: 171
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.418216+00:00", "block": {"id": "5aa301730c404cb1a1c23c83de87fe1a", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 14, "section": "gaps", "block_type": "text", "depth": "full", "title": "Cost gaps", "content": {"text": "Operating margin is 42.3% against a peer median of 26.9%, on the stronger side. Running costs for each rupee of sales are not above the peer mix; the difference is -0.03. At the peers' practice, net fixed assets is lower by ₹0.8 crore after bias correction, in a range of ₹0.5 crore to ₹1.4 crore; the raw value is ₹0.4 crore. The largest unfavourable cost gap: at the peers' practice, power and fuel is lower by ₹0.6 crore after bias correction, in a range of ₹0.6 crore to ₹0.8 crore; the raw value is ₹0.5 crore. Power and fuel to sales is 4.6% against a peer median of 4.3%, on the weaker side.", "sentences": [{"text": "Operating margin is 42.3% against a peer median of 26.9%, on the stronger side.", "claims": ["c14"]}, {"text": "Running costs for each rupee of sales are not above the peer mix; the difference is -0.03.", "claims": ["c10"]}, {"text": "At the peers' practice, net fixed assets is lower by ₹0.8 crore after bias correction, in a range of ₹0.5 crore to ₹1.4 crore; the raw value is ₹0.4 crore.", "claims": ["c12"]}, {"text": "The largest unfavourable cost gap: at the peers' practice, power and fuel is lower by ₹0.6 crore after bias correction, in a range of ₹0.6 crore to ₹0.8 crore; the raw value is ₹0.5 crore.", "claims": ["c11"]}, {"text": "Power and fuel to sales is 4.6% against a peer median of 4.3%, on the weaker side.", "claims": ["c13"]}], "writer": "template"}, "claim_ids": ["c10", "c11", "c12", "c13", "c14"]}}
+
+id: 172
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.418216+00:00", "block": {"id": "208d07a4b4c44f6cb11ee551be0bc0d6", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 15, "section": "gaps", "block_type": "chart", "depth": "brief", "title": "Cost for each rupee of sales against the peer mix", "content": {"chart": "cost_bridge", "rows": [{"label": "Peer mix", "start": 0.0, "end": 0.7070660800980257, "side": "Total", "gap": 0.7070660800980257}, {"label": "cost of materials consumed", "start": 0.7070660800980257, "end": 0.6689665104237434, "gap": -0.03809956967428224, "side": "Below peers"}, {"label": "employee cost", "start": 0.6689665104237434, "end": 0.6644810014734729, "gap": -0.004485508950270528, "side": "Below peers"}, {"label": "net fixed assets", "start": 0.6644810014734729, "end": 0.6731387741453083, "gap": 0.008657772671835401, "side": "Above peers"}, {"label": "power and fuel", "start": 0.6731387741453083, "end": 0.6854708726686621, "gap": 0.012332098523353825, "side": "Above peers"}, {"label": "Company", "start": 0.0, "end": 0.6854708726686622, "side": "Total", "gap": 0.6854708726686622}], "alt": "Steps from the peer mix's inputs for each rupee of sales to the company's, one bar for each line.", "references": ["087d30b7fdb149b6b42b65e225ac153f"], "spec": {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"domainColor": "#e6e6e6", "gridColor": "#e6e6e6", "labelColor": "#666666", "labelLimit": 220, "tickColor": "#e6e6e6", "titleColor": "#666666"}, "legend": {"labelColor": "#666666", "orient": "top", "title": null, "titleColor": "#666666"}, "title": {"anchor": "start", "color": "#191919", "fontSize": 14}}, "layer": [{"mark": {"type": "bar", "cornerRadius": 2, "size": 20}, "encoding": {"color": {"field": "side", "scale": {"domain": ["Above peers", "Below peers", "Total"], "range": ["#ec4647", "#257de0", "#8a8a8a"]}, "type": "nominal"}, "tooltip": [{"field": "label", "type": "nominal"}, {"field": "gap", "format": "+.3f", "type": "quantitative"}], "x": {"axis": {"tickCount": 6}, "field": "start", "title": "Inputs for each rupee of sales", "type": "quantitative"}, "x2": {"field": "end"}, "y": {"field": "label", "sort": ["Peer mix", "cost of materials consumed", "employee cost", "net fixed assets", "power and fuel", "Company"], "title": null, "type": "nominal"}}}, {"mark": {"type": "text", "align": "left", "color": "#191919", "dx": 6}, "encoding": {"text": {"field": "gap", "format": ".3f", "type": "quantitative"}, "x": {"field": "tip", "type": "quantitative"}, "y": {"field": "label", "sort": ["Peer mix", "cost of materials consumed", "employee cost", "net fixed assets", "power and fuel", "Company"], "title": null, "type": "nominal"}}, "transform": [{"calculate": "max(datum.start, datum.end)", "as": "tip"}]}], "background": "#ffffff", "data": {"values": [{"label": "Peer mix", "start": 0.0, "end": 0.7070660800980257, "side": "Total", "gap": 0.7070660800980257}, {"label": "cost of materials consumed", "start": 0.7070660800980257, "end": 0.6689665104237434, "gap": -0.03809956967428224, "side": "Below peers"}, {"label": "employee cost", "start": 0.6689665104237434, "end": 0.6644810014734729, "gap": -0.004485508950270528, "side": "Below peers"}, {"label": "net fixed assets", "start": 0.6644810014734729, "end": 0.6731387741453083, "gap": 0.008657772671835401, "side": "Above peers"}, {"label": "power and fuel", "start": 0.6731387741453083, "end": 0.6854708726686621, "gap": 0.012332098523353825, "side": "Above peers"}, {"label": "Company", "start": 0.0, "end": 0.6854708726686622, "side": "Total", "gap": 0.6854708726686622}]}, "height": {"step": 34}, "title": "Cost for each rupee of sales against the peer mix", "width": 560, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"}}, "claim_ids": []}}
+
+id: 173
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.418216+00:00", "block": {"id": "079c63ea1c2e484fb896f572cd9ac124", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 16, "section": "gaps", "block_type": "chart", "depth": "brief", "title": "Value of each gap at the peers' practice", "content": {"chart": "gap_values", "rows": [{"label": "power and fuel", "value": 0.6272984658561233, "raw": 0.5355830388692584, "low": 0.5602370932870245, "high": 0.7540932245020169, "kind": "Yearly cost"}, {"label": "employee cost", "value": 0.035174236070884324, "raw": -0.19480565371024916, "low": -0.13298468308479577, "high": 0.353116872072396, "kind": "Yearly cost"}, {"label": "cost of materials consumed", "value": -1.0246392421548687, "raw": -1.654664310954086, "low": -1.4853070627677223, "high": -0.1536420810044335, "kind": "Yearly cost"}, {"label": "net fixed assets", "value": 0.7963310340324519, "raw": 0.37600706713787524, "low": 0.4889944924092461, "high": 1.3774205811935323, "kind": "One-time capital"}], "alt": "Bars with the money value of each gap and a line for its range.", "references": ["67c1e260cf544a6e9d1d1604b45214bf"], "spec": {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"domainColor": "#e6e6e6", "gridColor": "#e6e6e6", "labelColor": "#666666", "labelLimit": 220, "tickColor": "#e6e6e6", "titleColor": "#666666"}, "legend": {"labelColor": "#666666", "orient": "top", "title": null, "titleColor": "#666666"}, "title": {"anchor": "start", "color": "#191919", "fontSize": 14}}, "layer": [{"mark": {"type": "bar", "cornerRadiusEnd": 4, "size": 20}, "encoding": {"color": {"field": "kind", "scale": {"domain": ["Yearly cost", "One-time capital"], "range": ["#257de0", "#e0601f"]}, "type": "nominal"}, "tooltip": [{"field": "label", "type": "nominal"}, {"field": "value", "format": ",.2f", "type": "quantitative"}, {"field": "raw", "format": ",.2f", "type": "quantitative"}, {"field": "low", "format": ",.2f", "type": "quantitative"}, {"field": "high", "format": ",.2f", "type": "quantitative"}], "x": {"axis": {"tickCount": 6}, "field": "value", "title": "Bias-corrected value of the gap (INR crore); line shows its range", "type": "quantitative"}, "y": {"field": "label", "sort": ["power and fuel", "employee cost", "cost of materials consumed", "net fixed assets"], "title": null, "type": "nominal"}}}, {"mark": {"type": "rule", "color": "#191919", "strokeWidth": 2}, "encoding": {"x": {"field": "low", "type": "quantitative"}, "x2": {"field": "high"}, "y": {"field": "label", "sort": ["power and fuel", "employee cost", "cost of materials consumed", "net fixed assets"], "title": null, "type": "nominal"}}}], "background": "#ffffff", "data": {"values": [{"label": "power and fuel", "value": 0.6272984658561233, "raw": 0.5355830388692584, "low": 0.5602370932870245, "high": 0.7540932245020169, "kind": "Yearly cost"}, {"label": "employee cost", "value": 0.035174236070884324, "raw": -0.19480565371024916, "low": -0.13298468308479577, "high": 0.353116872072396, "kind": "Yearly cost"}, {"label": "cost of materials consumed", "value": -1.0246392421548687, "raw": -1.654664310954086, "low": -1.4853070627677223, "high": -0.1536420810044335, "kind": "Yearly cost"}, {"label": "net fixed assets", "value": 0.7963310340324519, "raw": 0.37600706713787524, "low": 0.4889944924092461, "high": 1.3774205811935323, "kind": "One-time capital"}]}, "height": {"step": 34}, "title": "Value of each gap at the peers' practice", "width": 560, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"}}, "claim_ids": []}}
+
+id: 174
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.418216+00:00", "block": {"id": "e96f8baa89224b4da277457a9b23fe77", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 17, "section": "gaps", "block_type": "table", "depth": "full", "title": "Company figures and peer targets", "content": {"chart": "target_table", "rows": [{"Input": "Cost of materials consumed", "Company": "₹13.7 crore", "Peer target": "₹15.3 crore", "Difference": "12.1%"}, {"Input": "Employee cost", "Company": "₹5.0 crore", "Peer target": "₹5.2 crore", "Difference": "3.9%"}, {"Input": "Net fixed assets", "Company": "₹9.1 crore", "Peer target": "₹8.7 crore", "Difference": "-4.1%"}, {"Input": "Power and fuel", "Company": "₹2.0 crore", "Peer target": "₹1.5 crore", "Difference": "-26.9%"}], "alt": "What do peers use?", "references": ["72b795d8f0424a7ba078b85c992104f6", "ab1df3abb68940cf933151dd9964f0b6"]}, "claim_ids": []}}
+
+id: 175
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.419216+00:00", "block": {"id": "9e6dbcd6026b4c209f38715b21d08364", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 18, "section": "gaps", "block_type": "comparison", "depth": "full", "title": "Ratios against peers", "content": {"chart": "ratio_table", "rows": [{"Ratio": "Material cost to sales", "Company": "31.5%", "Peer median": "44.7%", "Percentile": "0", "Percentile in size band": "0", "Better": "low"}, {"Ratio": "Employee cost to sales", "Company": "11.5%", "Peer median": "13.7%", "Percentile": "28", "Percentile in size band": "8", "Better": "low"}, {"Ratio": "Power and fuel to sales", "Company": "4.6%", "Peer median": "4.3%", "Percentile": "62", "Percentile in size band": "69", "Better": "low"}, {"Ratio": "Other expenses to sales", "Company": "12.1%", "Peer median": "11.8%", "Percentile": "62", "Percentile in size band": "69", "Better": "low"}, {"Ratio": "Operating margin", "Company": "42.3%", "Peer median": "26.9%", "Percentile": "100", "Percentile in size band": "100", "Better": "high"}, {"Ratio": "Net margin", "Company": "31.3%", "Peer median": "19.3%", "Percentile": "100", "Percentile in size band": "100", "Better": "high"}, {"Ratio": "Return on capital employed", "Company": "82.1%", "Peer median": "43.0%", "Percentile": "92", "Percentile in size band": "100", "Better": "high"}, {"Ratio": "Sales to net fixed assets", "Company": "4.76 times", "Peer median": "4.29 times", "Percentile": "68", "Percentile in size band": "77", "Better": "high"}, {"Ratio": "Inventory days", "Company": "58 days", "Peer median": "58 days", "Percentile": "62", "Percentile in size band": "54", "Better": "low"}, {"Ratio": "Receivable days", "Company": "69 days", "Peer median": "69 days", "Percentile": "22", "Percentile in size band": "38", "Better": "low"}, {"Ratio": "Payable days", "Company": "162 days", "Peer median": "114 days", "Percentile": "100", "Percentile in size band": "100", "Better": "none"}], "alt": "How do the ratios compare?", "references": ["a9fce8fd1ef44df9b268d7a006338216", "50cd6ba9e83846809c1d5b740fa8fdae", "ab1df3abb68940cf933151dd9964f0b6"]}, "claim_ids": []}}
+
+id: 176
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.419216+00:00", "block": {"id": "9ef511a9b35041feb8317c53333819c3", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 19, "section": "technology", "block_type": "text", "depth": "full", "title": "Technology", "content": {"text": "The documented technology maturity lies between 0.20 and 0.70, with evidence for 50.0% of the capability weight.", "sentences": [{"text": "The documented technology maturity lies between 0.20 and 0.70, with evidence for 50.0% of the capability weight.", "claims": ["c200"]}], "writer": "template"}, "claim_ids": ["c200"]}}
+
+id: 177
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.419216+00:00", "block": {"id": "571818c9c41742fcaa6825072799f2ea", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 20, "section": "technology", "block_type": "table", "depth": "full", "title": "Documented level of each capability", "content": {"chart": "capability_heatmap", "rows": [{"Firm": "Company", "Capability": "raceway super-finishing", "Level": 2, "text": "2"}, {"Firm": "Company", "Capability": "ceramic (hybrid) rolling elements", "Level": null, "text": "?"}, {"Firm": "Company", "Capability": "in-line automated inspection", "Level": 1, "text": "1"}, {"Firm": "Company", "Capability": "low-friction seals and coatings", "Level": null, "text": "?"}, {"Firm": "Company", "Capability": "sensor-equipped bearings", "Level": null, "text": "?"}, {"Firm": "Company", "Capability": "heat treatment", "Level": 2, "text": "2"}, {"Firm": "Company", "Capability": "digital production control", "Level": null, "text": "?"}], "alt": "Grid of capability levels by firm; a question sign means there is no evidence.", "references": ["604bd072b9ed4a44a6b9a2473d072e3b"]}, "claim_ids": []}}
+
+id: 178
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.419216+00:00", "block": {"id": "f2fdc9080a364a54aa69626c55f81c29", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 21, "section": "technology", "block_type": "table", "depth": "full", "title": "Raw cost score beside technology maturity", "content": {"chart": "technology_map", "rows": [{"Firm": "Company", "Raw cost score": "1.12", "Range from": "0.20", "Range to": "0.70", "Evidence found": "0.50"}], "alt": "Raw cost score of each firm against its range of technology maturity. Association only.", "references": ["3ef2c67923ae46179637f1e8add58fd4"]}, "claim_ids": []}}
+
+id: 179
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.419216+00:00", "block": {"id": "da34e58a72af43e4b96339a1ea65981e", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 22, "section": "market", "block_type": "caveat", "depth": "full", "title": "Market", "content": {"text": "No market statement, because no dated market source was found.", "missing": true}, "claim_ids": []}}
+
+id: 180
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.420212+00:00", "block": {"id": "88ea91c6fb724ba3a9d374f057b04a5a", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 23, "section": "confidence", "block_type": "table", "depth": "full", "title": "Votes and agreement of the models", "content": {"chart": "model_table", "rows": [{"Model": "DEA", "Votes": "yes", "Raw company score": "1.12", "Cut for the top group": "1.00"}, {"Model": "range directional model", "Votes": "yes", "Raw company score": "none", "Cut for the top group": "1.00"}, {"Model": "SFA", "Votes": "yes", "Raw company score": "0.89", "Cut for the top group": "0.90"}, {"Model": "StoNED", "Votes": "yes", "Raw company score": "0.90", "Cut for the top group": "0.94"}], "alt": "How sure is this?", "references": ["ece3ec3aba2e4071b5971586981f988c", "72b795d8f0424a7ba078b85c992104f6", "b2bc0df50396446c878e95f2116008e1", "bbf1e20bc97d41ec8e1d1a1478b53437"]}, "claim_ids": []}}
+
+id: 181
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.420212+00:00", "block": {"id": "be511e4ae4dc4e8287742e6a1aed32bc", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 24, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "The share of a cost change that customers accept is an assumption, not a measured value.", "sentences": [{"text": "The share of a cost change that customers accept is an assumption, not a measured value.", "claims": ["c21"]}]}, "claim_ids": ["c21"]}}
+
+id: 182
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.420212+00:00", "block": {"id": "c0a287d1a9f14ab784f757116f50eea8", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 25, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "The material price swing is assumed: no series is stored.", "sentences": [{"text": "The material price swing is assumed: no series is stored.", "claims": ["c22"]}]}, "claim_ids": ["c22"]}}
+
+id: 183
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.420212+00:00", "block": {"id": "344cfbc10c8b4fbc9ef76c0d3ebc293d", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 26, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "The exchange price swing is assumed: no series is stored.", "sentences": [{"text": "The exchange price swing is assumed: no series is stored.", "claims": ["c23"]}]}, "claim_ids": ["c23"]}}
+
+id: 184
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.420212+00:00", "block": {"id": "9729d69aef614fa3af5ac6b1ac9f4929", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 27, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "Margin volatility is left out: a figure is missing.", "sentences": [{"text": "Margin volatility is left out: a figure is missing.", "claims": ["c24"]}]}, "claim_ids": ["c24"]}}
+
+id: 185
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.421227+00:00", "block": {"id": "ef9e7d30c4d946c584809a81cec74aa3", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 28, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "The limit from the size of the market is unknown.", "sentences": [{"text": "The limit from the size of the market is unknown.", "claims": ["c25"]}]}, "claim_ids": ["c25"]}}
+
+id: 186
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.421227+00:00", "block": {"id": "ae8ae872f35b4f05bddca79449ae39ef", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 29, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "No path over time: it needs one output, three years and a panel of moderate size.", "sentences": [{"text": "No path over time: it needs one output, three years and a panel of moderate size.", "claims": ["c26"]}]}, "claim_ids": ["c26"]}}
+
+id: 187
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.421227+00:00", "block": {"id": "0eca85ef4a8149babd879f21f9749384", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 30, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "The company's own change needs its figures for two years.", "sentences": [{"text": "The company's own change needs its figures for two years.", "claims": ["c27"]}]}, "claim_ids": ["c27"]}}
+
+id: 188
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.421227+00:00", "block": {"id": "eebed4b276064850b579c8c726c1fdb8", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 31, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "Actual figures: they claim more than any mix of peers achieves (rule R2).", "sentences": [{"text": "Actual figures: they claim more than any mix of peers achieves (rule R2).", "claims": ["c28"]}]}, "claim_ids": ["c28"]}}
+
+id: 189
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.421227+00:00", "block": {"id": "ffdf556930d4407586d1fe6fd673a272", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 32, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "The peers form one group; no split fits the figures better.", "sentences": [{"text": "The peers form one group; no split fits the figures better.", "claims": ["c29"]}]}, "claim_ids": ["c29"]}}
+
+id: 190
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.422216+00:00", "block": {"id": "2d6964de3dcc48f285df700f17e320c4", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 33, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "The map shows association only. It does not show that technology is the reason for a cost gap.", "sentences": [{"text": "The map shows association only. It does not show that technology is the reason for a cost gap.", "claims": ["c30"]}]}, "claim_ids": ["c30"]}}
+
+id: 191
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.422216+00:00", "block": {"id": "ba422a5a7b9e4200ad55a71553db454d", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 34, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "Too few firms with technology evidence for a correlation.", "sentences": [{"text": "Too few firms with technology evidence for a correlation.", "claims": ["c31"]}]}, "claim_ids": ["c31"]}}
+
+id: 192
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.422216+00:00", "block": {"id": "b6f9dae2223049a3b32357825f45ceb9", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 35, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "Without Synthetic Firm 10, the raw cost score is 1.34.", "sentences": [{"text": "Without Synthetic Firm 10, the raw cost score is 1.34.", "claims": ["c32"]}]}, "claim_ids": ["c32"]}}
+
+id: 193
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.422216+00:00", "block": {"id": "faabfe75686b4830a48b9cc12721a581", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 36, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "The capability list and its weights are not approved yet.", "sentences": [{"text": "The capability list and its weights are not approved yet.", "claims": ["c201"]}]}, "claim_ids": ["c201"]}}
+
+id: 194
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.422216+00:00", "block": {"id": "7ca2e9ab6a414e909666b647b2613b17", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 37, "section": "confidence", "block_type": "caveat", "depth": "brief", "title": "Please note", "content": {"text": "The cut-off values of the small models are starting values. They are not yet calibrated on labelled examples."}, "claim_ids": []}}
+
+id: 195
+event: block
+data: {"kind": "block", "step": 13, "agent_id": null, "status": "ready", "created_at": "2026-12-28T10:48:04.423216+00:00", "block": {"id": "e42fb9d93925487c95b269073918baa3", "created_at": "2026-12-28T10:48:04.161654Z", "company_id": "27e1c41090244cb8a2ad96a82347b127", "run_id": "d31f4f26ace94a7599e9e7c3e12e8325", "supersedes": null, "synthetic": true, "order": 38, "section": "evidence", "block_type": "evidence", "depth": "full", "title": "Evidence", "content": {"claims": [{"claim": "c1", "id": "f8340577991d448c949899312a91dd2e", "text": "The figures claim more than any observed mix of peers achieves; the bias-corrected cost score is 1.07, in a range of 1.01 to 1.11, and the raw score is 1.12.", "type": "position", "certainty": "medium", "quotes": [], "references": ["72b795d8f0424a7ba078b85c992104f6", "5aab7a014712485d9e675cdfeb299a8c"], "figures": [{"slot": "corrected", "value": "1.07", "record_id": "5aab7a014712485d9e675cdfeb299a8c", "path": "values/company/corrected"}, {"slot": "low", "value": "1.01", "record_id": "5aab7a014712485d9e675cdfeb299a8c", "path": "intervals/company/0"}, {"slot": "high", "value": "1.11", "record_id": "5aab7a014712485d9e675cdfeb299a8c", "path": "intervals/company/1"}, {"slot": "theta", "value": "1.12", "record_id": "72b795d8f0424a7ba078b85c992104f6", "path": "values/company/actual/theta"}]}, {"claim": "c2", "id": "05e87235c1b049fd88daeda0e6e9ca68", "text": "The scale score is 0.91; the company is smaller than the best-sized peers.", "type": "position", "certainty": "medium", "quotes": [], "references": ["72b795d8f0424a7ba078b85c992104f6"], "figures": [{"slot": "scale", "value": "0.91", "record_id": "72b795d8f0424a7ba078b85c992104f6", "path": "values/company/actual/scale"}]}, {"claim": "c3", "id": "bca3081b02ca4bc392684b2a537e414d", "text": "The company is not in the leading group: 1 of 3 models place it at the top.", "type": "position", "certainty": "medium", "quotes": [], "references": ["ece3ec3aba2e4071b5971586981f988c"], "figures": [{"slot": "votes", "value": "1", "record_id": "ece3ec3aba2e4071b5971586981f988c", "path": "values/company/votes"}, {"slot": "voters", "value": "3", "record_id": "ece3ec3aba2e4071b5971586981f988c", "path": "values/company/voter_count"}]}, {"claim": "c4", "id": "f4b83e749d1b4ff0ba5c27da14da2231", "text": "Synthetic Firm 04 carries a weight of 66.8% in the peer mix used for the comparison.", "type": "peer", "certainty": "high", "quotes": [], "references": ["72b795d8f0424a7ba078b85c992104f6", "66dabed3d2b04568bcd8285734cce419"], "figures": [{"slot": "firm", "value": "Synthetic Firm 04", "record_id": "66dabed3d2b04568bcd8285734cce419", "path": "name"}, {"slot": "weight", "value": "66.8%", "record_id": "72b795d8f0424a7ba078b85c992104f6", "path": "values/company/actual/peers/synthetic-firm-04 FY2024"}]}, {"claim": "c5", "id": "4101dc807626423094ff34b5efcbef69", "text": "Synthetic Firm 10 carries a weight of 33.2% in the peer mix used for the comparison.", "type": "peer", "certainty": "high", "quotes": [], "references": ["72b795d8f0424a7ba078b85c992104f6", "4ac7c2eb9f9e4f6e86cd8612e33f6d7b"], "figures": [{"slot": "firm", "value": "Synthetic Firm 10", "record_id": "4ac7c2eb9f9e4f6e86cd8612e33f6d7b", "path": "name"}, {"slot": "weight", "value": "33.2%", "record_id": "72b795d8f0424a7ba078b85c992104f6", "path": "values/company/actual/peers/synthetic-firm-10 FY2024"}]}, {"claim": "c6", "id": "cb37e0eec9014007aa953f42e99eeb24", "text": "Synthetic Firm 09 belongs to the leading group of this panel, with 4 of 4 models in favour.", "type": "peer", "certainty": "medium", "quotes": [], "references": ["ece3ec3aba2e4071b5971586981f988c", "97d8499d0e464f729e9933115d4778c3"], "figures": [{"slot": "firm", "value": "Synthetic Firm 09", "record_id": "97d8499d0e464f729e9933115d4778c3", "path": "name"}, {"slot": "votes", "value": "4", "record_id": "ece3ec3aba2e4071b5971586981f988c", "path": "values/votes/synthetic-firm-09 FY2025"}, {"slot": "voters", "value": "4", "record_id": "ece3ec3aba2e4071b5971586981f988c", "path": "values/voter_count"}]}, {"claim": "c7", "id": "15dc4230754549fd983310ec30f8b723", "text": "Synthetic Firm 12 belongs to the leading group of this panel, with 4 of 4 models in favour.", "type": "peer", "certainty": "medium", "quotes": [], "references": ["ece3ec3aba2e4071b5971586981f988c", "b46a1dc4dfbc450b89b67742376c34fa"], "figures": [{"slot": "firm", "value": "Synthetic Firm 12", "record_id": "b46a1dc4dfbc450b89b67742376c34fa", "path": "name"}, {"slot": "votes", "value": "4", "record_id": "ece3ec3aba2e4071b5971586981f988c", "path": "values/votes/synthetic-firm-12 FY2025"}, {"slot": "voters", "value": "4", "record_id": "ece3ec3aba2e4071b5971586981f988c", "path": "values/voter_count"}]}, {"claim": "c8", "id": "d0f0072f4b7243c9a12287b29a7df1b6", "text": "Synthetic Firm 14 belongs to the leading group of this panel, with 4 of 4 models in favour.", "type": "peer", "certainty": "medium", "quotes": [], "references": ["ece3ec3aba2e4071b5971586981f988c", "7673e2e626cf417bb609882b1f4a405c"], "figures": [{"slot": "firm", "value": "Synthetic Firm 14", "record_id": "7673e2e626cf417bb609882b1f4a405c", "path": "name"}, {"slot": "votes", "value": "4", "record_id": "ece3ec3aba2e4071b5971586981f988c", "path": "values/votes/synthetic-firm-14 FY2025"}, {"slot": "voters", "value": "4", "record_id": "ece3ec3aba2e4071b5971586981f988c", "path": "values/voter_count"}]}, {"claim": "c9", "id": "af7555b0bd1442ae9bed710b2de8be23", "text": "Synthetic Firm 07 belongs to the leading group of this panel, with 3 of 4 models in favour.", "type": "peer", "certainty": "medium", "quotes": [], "references": ["ece3ec3aba2e4071b5971586981f988c", "be9084120b364093ace3ef643bbf6e9a"], "figures": [{"slot": "firm", "value": "Synthetic Firm 07", "record_id": "be9084120b364093ace3ef643bbf6e9a", "path": "name"}, {"slot": "votes", "value": "3", "record_id": "ece3ec3aba2e4071b5971586981f988c", "path": "values/votes/synthetic-firm-07 FY2025"}, {"slot": "voters", "value": "4", "record_id": "ece3ec3aba2e4071b5971586981f988c", "path": "values/voter_count"}]}, {"claim": "c10", "id": "6b96d12dac044abaa31443eb5f771b15", "text": "Running costs for each rupee of sales are not above the peer mix; the difference is -0.03.", "type": "gap", "certainty": "medium", "quotes": [], "references": ["087d30b7fdb149b6b42b65e225ac153f"], "figures": [{"slot": "gap", "value": "-0.03", "record_id": "087d30b7fdb149b6b42b65e225ac153f", "path": "values/running_cost_gap"}]}, {"claim": "c11", "id": "f2d01daf195e44f08b053f56793e9658", "text": "The largest unfavourable cost gap: at the peers' practice, power and fuel is lower by ₹0.6 crore after bias correction, in a range of ₹0.6 crore to ₹0.8 crore; the raw value is ₹0.5 crore.", "type": "gap", "certainty": "high", "quotes": [], "references": ["67c1e260cf544a6e9d1d1604b45214bf"], "figures": [{"slot": "label", "value": "power and fuel", "record_id": "67c1e260cf544a6e9d1d1604b45214bf", "path": "values/gaps/0/label"}, {"slot": "value", "value": "₹0.6 crore", "record_id": "67c1e260cf544a6e9d1d1604b45214bf", "path": "values/gaps/0/value"}, {"slot": "low", "value": "₹0.6 crore", "record_id": "67c1e260cf544a6e9d1d1604b45214bf", "path": "values/gaps/0/interval/0"}, {"slot": "high", "value": "₹0.8 crore", "record_id": "67c1e260cf544a6e9d1d1604b45214bf", "path": "values/gaps/0/interval/1"}, {"slot": "raw", "value": "₹0.5 crore", "record_id": "67c1e260cf544a6e9d1d1604b45214bf", "path": "values/gaps/0/raw"}]}, {"claim": "c12", "id": "0d7ede1f3e0e4f5c84974d5cebbb0084", "text": "At the peers' practice, net fixed assets is lower by ₹0.8 crore after bias correction, in a range of ₹0.5 crore to ₹1.4 crore; the raw value is ₹0.4 crore.", "type": "gap", "certainty": "high", "quotes": [], "references": ["67c1e260cf544a6e9d1d1604b45214bf"], "figures": [{"slot": "label", "value": "net fixed assets", "record_id": "67c1e260cf544a6e9d1d1604b45214bf", "path": "values/gaps/3/label"}, {"slot": "value", "value": "₹0.8 crore", "record_id": "67c1e260cf544a6e9d1d1604b45214bf", "path": "values/gaps/3/value"}, {"slot": "low", "value": "₹0.5 crore", "record_id": "67c1e260cf544a6e9d1d1604b45214bf", "path": "values/gaps/3/interval/0"}, {"slot": "high", "value": "₹1.4 crore", "record_id": "67c1e260cf544a6e9d1d1604b45214bf", "path": "values/gaps/3/interval/1"}, {"slot": "raw", "value": "₹0.4 crore", "record_id": "67c1e260cf544a6e9d1d1604b45214bf", "path": "values/gaps/3/raw"}]}, {"claim": "c13", "id": "005d31e6ae854fd3a9a1f35f1bb58ac5", "text": "Power and fuel to sales is 4.6% against a peer median of 4.3%, on the weaker side.", "type": "gap", "certainty": "medium", "quotes": [], "references": ["a9fce8fd1ef44df9b268d7a006338216"], "figures": [{"slot": "label", "value": "Power and fuel to sales", "record_id": "a9fce8fd1ef44df9b268d7a006338216", "path": "values/labels/power_share"}, {"slot": "value", "value": "4.6%", "record_id": "a9fce8fd1ef44df9b268d7a006338216", "path": "values/ratios/power_share/value"}, {"slot": "median", "value": "4.3%", "record_id": "a9fce8fd1ef44df9b268d7a006338216", "path": "values/ratios/power_share/median"}]}, {"claim": "c14", "id": "3927e66d27f7497689098489b9a822d8", "text": "Operating margin is 42.3% against a peer median of 26.9%, on the stronger side.", "type": "position", "certainty": "medium", "quotes": [], "references": ["a9fce8fd1ef44df9b268d7a006338216"], "figures": [{"slot": "label", "value": "Operating margin", "record_id": "a9fce8fd1ef44df9b268d7a006338216", "path": "values/labels/operating_margin"}, {"slot": "value", "value": "42.3%", "record_id": "a9fce8fd1ef44df9b268d7a006338216", "path": "values/ratios/operating_margin/value"}, {"slot": "median", "value": "26.9%", "record_id": "a9fce8fd1ef44df9b268d7a006338216", "path": "values/ratios/operating_margin/median"}]}, {"claim": "c15", "id": "e083abbccd5842bb8720f425ec2903e9", "text": "Risk to check: Some of the figures claim more output than any mix of peers achieves.", "type": "caveat", "certainty": "medium", "quotes": [], "references": ["0b39045de2084f4e927a1ad0fcd80f01"], "figures": [{"slot": "risk", "value": "Some of the figures claim more output than any mix of peers achieves", "record_id": "0b39045de2084f4e927a1ad0fcd80f01", "path": "values/risks/0/text"}]}, {"claim": "c16", "id": "f04fa3cdcf8140a7b7584fafc6989c44", "text": "Risk to check: A usual swing in input prices moves the margin noticeably.", "type": "caveat", "certainty": "medium", "quotes": [], "references": ["0b39045de2084f4e927a1ad0fcd80f01"], "figures": [{"slot": "risk", "value": "A usual swing in input prices moves the margin noticeably", "record_id": "0b39045de2084f4e927a1ad0fcd80f01", "path": "values/risks/1/text"}]}, {"claim": "c17", "id": "faac49ce6502490895931375ee24a471", "text": "Risk to check: One supplier covers a large part of purchases.", "type": "caveat", "certainty": "medium", "quotes": [], "references": ["0b39045de2084f4e927a1ad0fcd80f01"], "figures": [{"slot": "risk", "value": "One supplier covers a large part of purchases", "record_id": "0b39045de2084f4e927a1ad0fcd80f01", "path": "values/risks/2/text"}]}, {"claim": "c18", "id": "04a229f576b1490bacd0e5b865482ab0", "text": "A place to look: Energy use of heat treatment, compressors and grinding. The matching gap is ₹0.6 crore, and ₹0.5 crore before bias correction.", "type": "gap", "certainty": "high", "quotes": [], "references": ["b98934014cc542aaa152c003674d9804"], "figures": [{"slot": "lever", "value": "Energy use of heat treatment, compressors and grinding", "record_id": "b98934014cc542aaa152c003674d9804", "path": "values/levers/0/text"}, {"slot": "value", "value": "₹0.6 crore", "record_id": "b98934014cc542aaa152c003674d9804", "path": "values/levers/0/value"}, {"slot": "raw", "value": "₹0.5 crore", "record_id": "b98934014cc542aaa152c003674d9804", "path": "values/levers/0/raw"}]}, {"claim": "c19", "id": "885dd67b51cc46799d36e28da5038ebf", "text": "A place to look: Machine utilisation and idle assets. The matching gap is ₹0.8 crore, and ₹0.4 crore before bias correction.", "type": "gap", "certainty": "high", "quotes": [], "references": ["b98934014cc542aaa152c003674d9804"], "figures": [{"slot": "lever", "value": "Machine utilisation and idle assets", "record_id": "b98934014cc542aaa152c003674d9804", "path": "values/levers/1/text"}, {"slot": "value", "value": "₹0.8 crore", "record_id": "b98934014cc542aaa152c003674d9804", "path": "values/levers/1/value"}, {"slot": "raw", "value": "₹0.4 crore", "record_id": "b98934014cc542aaa152c003674d9804", "path": "values/levers/1/raw"}]}, {"claim": "c20", "id": "7fdd45b0c49842e7b0d19d242a6409cb", "text": "A place to look: Volume: the plant works below the most productive size. The scale loss is 8.6%.", "type": "gap", "certainty": "medium", "quotes": [], "references": ["b98934014cc542aaa152c003674d9804"], "figures": [{"slot": "lever", "value": "Volume: the plant works below the most productive size", "record_id": "b98934014cc542aaa152c003674d9804", "path": "values/levers/2/text"}, {"slot": "loss", "value": "8.6%", "record_id": "b98934014cc542aaa152c003674d9804", "path": "values/levers/2/loss"}]}, {"claim": "c21", "id": "7974d28bfffd4f64a801505dc38531a0", "text": "The share of a cost change that customers accept is an assumption, not a measured value.", "type": "caveat", "certainty": "high", "quotes": [], "references": ["791b5f4fd3df470592853cc1fe0ee7c8"], "figures": [{"slot": "note", "value": "The share of a cost change that customers accept is an assumption, not a measured value.", "record_id": "791b5f4fd3df470592853cc1fe0ee7c8", "path": "warnings/0"}]}, {"claim": "c22", "id": "b4a64b249d6b47a09a5bf5b1a685cc15", "text": "The material price swing is assumed: no series is stored.", "type": "caveat", "certainty": "high", "quotes": [], "references": ["791b5f4fd3df470592853cc1fe0ee7c8"], "figures": [{"slot": "note", "value": "The material price swing is assumed: no series is stored.", "record_id": "791b5f4fd3df470592853cc1fe0ee7c8", "path": "warnings/1"}]}, {"claim": "c23", "id": "f2dbad94ed7348fcb341afa78dcb2772", "text": "The exchange price swing is assumed: no series is stored.", "type": "caveat", "certainty": "high", "quotes": [], "references": ["791b5f4fd3df470592853cc1fe0ee7c8"], "figures": [{"slot": "note", "value": "The exchange price swing is assumed: no series is stored.", "record_id": "791b5f4fd3df470592853cc1fe0ee7c8", "path": "warnings/2"}]}, {"claim": "c24", "id": "48430c1c717145ce862f93baa8f4812e", "text": "Margin volatility is left out: a figure is missing.", "type": "caveat", "certainty": "high", "quotes": [], "references": ["a3d76b00c96e41aa9ab6b51a944183cd"], "figures": [{"slot": "note", "value": "Margin volatility is left out: a figure is missing.", "record_id": "a3d76b00c96e41aa9ab6b51a944183cd", "path": "warnings/0"}]}, {"claim": "c25", "id": "743ba4a21278489389ed3092c97c6347", "text": "The limit from the size of the market is unknown.", "type": "caveat", "certainty": "high", "quotes": [], "references": ["61b6a2ef816144f7ade0ca3507b0b70c"], "figures": [{"slot": "note", "value": "The limit from the size of the market is unknown.", "record_id": "61b6a2ef816144f7ade0ca3507b0b70c", "path": "warnings/0"}]}, {"claim": "c26", "id": "91925c6903c644bf8103fd7e86ef1180", "text": "No path over time: it needs one output, three years and a panel of moderate size.", "type": "caveat", "certainty": "high", "quotes": [], "references": ["c1bdd1d02f6546f59d3710d8d8c38fd5"], "figures": [{"slot": "note", "value": "No path over time: it needs one output, three years and a panel of moderate size.", "record_id": "c1bdd1d02f6546f59d3710d8d8c38fd5", "path": "warnings/0"}]}, {"claim": "c27", "id": "82e0828d80b44871a9703142a76f8bd1", "text": "The company's own change needs its figures for two years.", "type": "caveat", "certainty": "high", "quotes": [], "references": ["c1bdd1d02f6546f59d3710d8d8c38fd5"], "figures": [{"slot": "note", "value": "The company's own change needs its figures for two years.", "record_id": "c1bdd1d02f6546f59d3710d8d8c38fd5", "path": "warnings/1"}]}, {"claim": "c28", "id": "7757c3c4dc484195a5626b531179d604", "text": "Actual figures: they claim more than any mix of peers achieves (rule R2).", "type": "caveat", "certainty": "high", "quotes": [], "references": ["61b308fd133a41238b18fb4e6d49d0d1"], "figures": [{"slot": "note", "value": "Actual figures: they claim more than any mix of peers achieves (rule R2).", "record_id": "61b308fd133a41238b18fb4e6d49d0d1", "path": "warnings/0"}]}, {"claim": "c29", "id": "30bcd5e0160f4aed9eebc0f3ae80b3db", "text": "The peers form one group; no split fits the figures better.", "type": "caveat", "certainty": "high", "quotes": [], "references": ["a65eb29274e348cbbf4baa26a621a8be"], "figures": [{"slot": "note", "value": "The peers form one group; no split fits the figures better.", "record_id": "a65eb29274e348cbbf4baa26a621a8be", "path": "warnings/0"}]}, {"claim": "c30", "id": "2772356cc2e7475698fd2aa82f85a276", "text": "The map shows association only. It does not show that technology is the reason for a cost gap.", "type": "caveat", "certainty": "high", "quotes": [], "references": ["3ef2c67923ae46179637f1e8add58fd4"], "figures": [{"slot": "note", "value": "The map shows association only. It does not show that technology is the reason for a cost gap.", "record_id": "3ef2c67923ae46179637f1e8add58fd4", "path": "warnings/0"}]}, {"claim": "c31", "id": "a3a1805d9908497e8accf512729d7c93", "text": "Too few firms with technology evidence for a correlation.", "type": "caveat", "certainty": "high", "quotes": [], "references": ["3ef2c67923ae46179637f1e8add58fd4"], "figures": [{"slot": "note", "value": "Too few firms with technology evidence for a correlation.", "record_id": "3ef2c67923ae46179637f1e8add58fd4", "path": "warnings/1"}]}, {"claim": "c32", "id": "95cb608601014216bf5e1d7d4d98743f", "text": "Without Synthetic Firm 10, the raw cost score is 1.34.", "type": "caveat", "certainty": "medium", "quotes": [], "references": ["5aab7a014712485d9e675cdfeb299a8c", "4ac7c2eb9f9e4f6e86cd8612e33f6d7b"], "figures": [{"slot": "firm", "value": "Synthetic Firm 10", "record_id": "4ac7c2eb9f9e4f6e86cd8612e33f6d7b", "path": "name"}, {"slot": "theta", "value": "1.34", "record_id": "5aab7a014712485d9e675cdfeb299a8c", "path": "values/company/without_each_firm/synthetic-firm-10"}]}, {"claim": "c200", "id": "cc0a81364b084d99a5ec628ecd51d3c5", "text": "The documented technology maturity lies between 0.20 and 0.70, with evidence for 50.0% of the capability weight.", "type": "position", "certainty": "medium", "quotes": [], "references": ["604bd072b9ed4a44a6b9a2473d072e3b"], "figures": [{"slot": "low", "value": "0.20", "record_id": "604bd072b9ed4a44a6b9a2473d072e3b", "path": "values/firms/company/low"}, {"slot": "high", "value": "0.70", "record_id": "604bd072b9ed4a44a6b9a2473d072e3b", "path": "values/firms/company/high"}, {"slot": "coverage", "value": "50.0%", "record_id": "604bd072b9ed4a44a6b9a2473d072e3b", "path": "values/firms/company/coverage"}]}, {"claim": "c201", "id": "ad09d81c2fb4412988f1ca1da96692a4", "text": "The capability list and its weights are not approved yet.", "type": "caveat", "certainty": "high", "quotes": [], "references": ["604bd072b9ed4a44a6b9a2473d072e3b"], "figures": [{"slot": "note", "value": "The capability list and its weights are not approved yet.", "record_id": "604bd072b9ed4a44a6b9a2473d072e3b", "path": "warnings/0"}]}]}, "claim_ids": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31", "c32", "c200", "c201"]}}
+
+id: 196
+event: agent
+data: {"kind": "agent", "step": 13, "agent_id": "M24.5", "status": "ok", "created_at": "2026-12-28T10:48:05.011474+00:00"}
+
+id: 197
+event: agent
+data: {"kind": "agent", "step": 13, "agent_id": "M25.2", "status": "ok", "created_at": "2026-12-28T10:48:05.012530+00:00"}
+
+id: 198
+event: agent
+data: {"kind": "agent", "step": 13, "agent_id": "M25.4", "status": "ok", "created_at": "2026-12-28T10:48:05.025537+00:00"}
+
+id: 199
+event: agent
+data: {"kind": "agent", "step": 13, "agent_id": "M26.1", "status": "partial", "created_at": "2026-12-28T10:48:05.029539+00:00"}
+
+id: 200
+event: agent
+data: {"kind": "agent", "step": 13, "agent_id": "M26.2", "status": "partial", "created_at": "2026-12-28T10:48:05.040536+00:00"}
+
+id: 201
+event: agent
+data: {"kind": "agent", "step": 13, "agent_id": "M24.4", "status": "ok", "created_at": "2026-12-28T10:48:05.046560+00:00"}
+
+id: 202
+event: agent
+data: {"kind": "agent", "step": 13, "agent_id": "M25.3", "status": "ok", "created_at": "2026-12-28T10:48:06.371474+00:00"}
+
+id: 203
+event: agent
+data: {"kind": "agent", "step": 13, "agent_id": "M26.3", "status": "ok", "created_at": "2026-12-28T10:48:06.383475+00:00"}
+
+id: 204
+event: agent
+data: {"kind": "agent", "step": 13, "agent_id": "M25.1", "status": "ok", "created_at": "2026-12-28T10:48:06.391474+00:00"}
+
+id: 205
+event: step
+data: {"kind": "step", "step": 13, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:48:06.396472+00:00"}
+
+id: 206
+event: run
+data: {"kind": "run", "step": 13, "agent_id": null, "status": "finished", "created_at": "2026-12-28T10:48:06.399475+00:00", "gate": null}
+
+event: end
+data: {"status": "finished"}
+

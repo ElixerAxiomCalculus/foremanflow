@@ -1,0 +1,19 @@
+base_claim: "This company uses {name}."
+level_claims:
+  0: ["This company does not use {name}."]
+  1: ["This company is testing, studying or planning {name}.", "The company plans to use {name}.", "{name} is planned."]
+  2: ["This company uses {name} in one plant or product line.", "{name} is used at one plant."]
+  3: ["This company uses {name} across all its plants or main product lines.", "{name} is used in all plants."]
+  4: ["This company developed its own leading technology for {name}."]
+patent_level: 1
+standards: '\b(?:ISO|IATF|DIN|ABMA|ANSI|JIS|IS|EN)\s?(?:/TS\s?)?\d{2,5}(?:[-:]\d{1,4})?\b'
+upcoming: [draft standard, will replace, under revision, comes into force, will be revised]
+parameters:
+  bore: {names: [bore, inner diameter, d], unit: mm}
+  outer_diameter: {names: [outer diameter, outside diameter, D], unit: mm}
+  width: {names: [width, B], unit: mm}
+  dynamic_load: {names: [dynamic load rating, basic dynamic load rating, C], unit: kN}
+  static_load: {names: [static load rating, basic static load rating, C0], unit: kN}
+  limiting_speed: {names: [limiting speed, speed rating], unit: rpm}
+  mass: {names: [mass, weight], unit: kg}
+phrases: {min_firms: 1, clusters: 6, top_terms: 4}

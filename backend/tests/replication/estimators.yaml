@@ -1,0 +1,15 @@
+# Printed output of two independent programs. "published" is the efficiency (SFA) or the residual (StoNED) they print.
+frontier41:
+  title: "Coelli (1996), FRONTIER 4.1, example EG1"
+  source: https://cran.r-project.org/package=frontier
+  table: "inst/front41/EG1.OUT, 60 firms, Cobb-Douglas, half-normal inefficiency"
+  method: sfa
+  coefficients: [0.56161963, 0.28110205, 0.53647981]
+  sigma_squared: 0.21700046
+  gamma: 0.79720730
+  log_likelihood: -17.027229
+pystoned_89:
+  title: "Dai, Fang, Lee and Kuosmanen, pyStoNED, multiplicative production function solved with KNITRO"
+  source: https://github.com/ds2010/pyStoNED/blob/master/notebooks/CNLS_mult_prod.ipynb
+  table: "VRS residuals, 89 Finnish electricity distribution firms"
+  method: stoned

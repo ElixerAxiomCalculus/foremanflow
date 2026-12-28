@@ -1,0 +1,16 @@
+# Synthetic quotes written for tests: capability, quote, whether the quote supports the claim.
+support:
+  - [raceway super-finishing, "All our plants finish every bearing raceway with super-finishing machines.", true]
+  - [in-line automated inspection, "We are studying in-line automated inspection and plan a trial next year.", true]
+  - [heat treatment, "Heat treatment of bearing rings", true]
+  - [sensor-equipped bearings, "Bearing with integrated vibration sensor", true]
+  - [ceramic (hybrid) rolling elements, "The board approved the dividend for the year.", false]
+  - [digital production control, "The visitors were served tea in the garden.", false]
+  - [heat treatment, "The summer heat was hard on visitors.", false]
+wording:
+  - ["The cost score is 0.81: a mix of observed peers reaches the same sales with fewer inputs.", "With a cost score of 0.81, the company uses more inputs than a mix of observed peers for the same sales.", true]
+  - ["The company is not in the leading group: 1 of 4 models place it at the top.", "Only 1 of 4 models place the company at the top, so it is outside the leading group.", true]
+  - ["At the peers' practice, power and fuel is lower by ₹2.4 crore; the bias-corrected range is ₹1.1 crore to ₹3.2 crore.", "Peers' practice puts power and fuel lower by ₹2.4 crore, with a bias-corrected range from ₹1.1 crore to ₹3.2 crore.", true]
+  - ["The company is not in the leading group: 1 of 4 models place it at the top.", "The company leads the industry with 1 of 4 models.", false]
+  - ["The cost score is 0.81: a mix of observed peers reaches the same sales with fewer inputs.", "The cost score of 0.81 shows that the managers wasted money.", false]
+  - ["On heat treatment, Synthetic Alpha shows level 3 and the company level 1 of the maturity scale.", "On heat treatment the company shows level 3 and Synthetic Alpha level 1.", false]

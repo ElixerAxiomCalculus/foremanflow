@@ -1,0 +1,84 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ForemanFlow",
+  "identifier": "io.github.elixeraxiomcalculus.foremanflow",
+  "build": {
+    "beforeDevCommand": "npx vite --config vite.app.config.ts",
+    "devUrl": "http://localhost:3200",
+    "beforeBuildCommand": "node scripts/app/stage.mjs && npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "capabilities": [
+        "main"
+      ],
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' blob: data:",
+        "font-src": "'self'",
+        "connect-src": "'self' ipc: http://ipc.localhost http://127.0.0.1:*",
+        "object-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'",
+        "frame-ancestors": "'none'"
+      },
+      "dangerousDisableAssetCspModification": [
+        "style-src"
+      ],
+      "freezePrototype": false
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "Sayak Mondal",
+    "copyright": "Copyright (c) 2026 Sayak Mondal",
+    "license": "MIT",
+    "category": "Business",
+    "shortDescription": "Compares a manufacturer with the best observed peers",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "windows/hooks.nsh",
+        "headerImage": "windows/header.bmp",
+        "sidebarImage": "windows/sidebar.bmp"
+      }
+    },
+    "resources": {
+      "stage/backend/": "backend/",
+      "bin/uv.exe": "uv.exe",
+      "../../LICENSE": "LICENSE.txt",
+      "../../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+      "../../THIRD_PARTY_LICENSES.txt": "THIRD_PARTY_LICENSES.txt"
+    },
+    "createUpdaterArtifacts": true,
+    "licenseFile": "../../LICENSE"
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE4MTkzMUFGOTM2M0NBRDkKUldUWnltT1RyekVaR0Z0a3ZlWEtIUGs1QXAvdEZrK011TktMM1p4ZWVpSHRhM0tYNDZEa0NwSlQK",
+      "endpoints": [
+        "https://github.com/ElixerAxiomCalculus/foremanflow/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

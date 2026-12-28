@@ -1,0 +1,25 @@
+name: Problem
+description: Something does not work, or a figure looks wrong
+labels: [problem]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out keys, company figures and reports that are not public.
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "And what did you expect instead?" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to repeat it }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version of ForemanFlow, description: It is on the page Updates, placeholder: 1.0.0 }
+    validations: { required: true }
+  - type: dropdown
+    id: size
+    attributes: { label: Size of the installation, options: [Basic, Full, Full with Qwen, I build it from source] }
+  - type: textarea
+    id: report
+    attributes: { label: Problem report, description: "From Help, Create a problem report. Read it before you paste it.", render: text }

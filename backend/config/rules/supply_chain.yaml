@@ -1,0 +1,14 @@
+# Claims tested on a sentence that names two firms. {a} and {b} are the names in the text.
+cues: [supplier, supplies, supplied, supply, customer, customers, purchases, purchased, buys, sourced, sources, procures]
+supplies: ["{a} supplies {b}.", "{b} buys from {a}.", "{a} is a supplier of {b}."]
+max_names: 5
+# Industries that feed the bearing industry and that it feeds. General knowledge, not a claim about any firm.
+skeleton:
+  - [industry:steel, industry:bearing_rings]
+  - [industry:bearing_rings, industry:bearings]
+  - [industry:rolling_elements, industry:bearings]
+  - [industry:bearing_cages, industry:bearings]
+  - [industry:bearings, industry:automotive]
+  - [industry:bearings, industry:industrial_machinery]
+  - [industry:bearings, industry:railways]
+roles: {upstream: industry:bearings, downstream: industry:bearings}

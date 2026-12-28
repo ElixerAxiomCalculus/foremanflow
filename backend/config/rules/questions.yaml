@@ -1,0 +1,25 @@
+# Words that route a follow-up question to parts of the stored report. Words are matched at the start of a word.
+limits: {claims: 6, sentences_tokens: 700}
+# Words found in most claims; they do not decide which claim fits best.
+common: [cost, costs, sales, company, peer, peers, high, low, gap, level, our, we]
+# Questions with one right answer: the claims that hold it.
+direct:
+  largest_gap:
+    pattern: '^(?!.*\b(?:technolog|capabilit|patent|scale|size|capital|inventor|asset|price|market))(?:.*\b(?:largest|biggest|greatest|highest|worst|main|top)\b(?:\W+\w+){0,4}\W+(?:gaps?|overspend\w*|excess)\b|.*\boverspend\w*\b.*\bmost\b)'
+    templates: [largest_sure, largest_unsure, largest_plain, gap_none]
+topics:
+  position: {sections: [position], words: [score, efficien, position, stand, rank, leading, behind, overall]}
+  peers: {sections: [peers], words: [peer, competitor, compar, rival, benchmark, who]}
+  costs: {sections: [gaps], words: [cost, spend, expens, material, employee, labour, labor, staff, power, fuel, energy, asset, ratio, margin, inventor, working capital, gap]}
+  technology: {sections: [technology], words: [technolog, capabilit, patent, process, automat, machine, coating, inspection, matur]}
+  market: {sections: [market], words: [market, demand, share, price, news, event, trade, import, export, tariff]}
+  potential: {sections: [potential], words: [potential, grow, ceiling, headroom, capacity, improve, first, priorit, lever, risk, plan, should]}
+  confidence: {sections: [confidence], words: [sure, certain, confiden, reliab, trust, missing, caveat, limit, accura]}
+new_run:
+  - \bwhat if\b
+  - \bif (?:we|i|our)\b
+  - \bsuppose\b
+  - \bassum(?:e|ing)\b
+  - \b(?:add|remove|exclude|include|replace) (?:\w+ ){0,3}(?:peer|peers|firm|firms|company|companies|competitor|competitors)\b
+  - \b(?:re-?run|recalculate|recompute|refresh|update)\b
+  - \b(?:different|another|other) (?:year|period|product|industry|model|scenario)\b

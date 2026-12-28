@@ -1,0 +1,17 @@
+sections:
+  position: Position
+  peers: Peers
+  gaps: Cost gaps
+  technology: Technology
+  market: Market
+  potential: Potential
+  confidence: Confidence
+  evidence: Evidence
+limits: {position: 6, peers: 5, gaps: 8, technology: 6, market: 6, potential: 8, confidence: 8}
+column_names: {name: Firm, firm: Firm, score: Raw cost score, low: Range from, high: Range to, coverage: Evidence found, sales: Sales, inputs: Inputs, group: Group, label: Item, value: Value, raw: Raw value, gap: Gap, level: Level, capability: Capability}
+brief_sections: [position, gaps, confidence]
+brief_claims: 8
+technology_stake: 0.1
+standing_notes:
+  thresholds: The cut-off values of the small models are starting values. They are not yet calibrated on labelled examples.
+disclaimer: Benchmarks against observed peers. Not a forecast, and no statement about cause.

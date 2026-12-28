@@ -1,0 +1,26 @@
+# Synthetic sentences written for tests; they describe no real firm.
+# Supplier first, buyer second; null when the sentence states no supply relation.
+supply:
+  - ["Synthetic Gamma Steel supplies bearing steel to Synthetic Alpha Bearings.", [Synthetic Gamma Steel, Synthetic Alpha Bearings]]
+  - ["Synthetic Alpha Bearings buys its cages from Synthetic Delta Cages.", [Synthetic Delta Cages, Synthetic Alpha Bearings]]
+  - ["Synthetic Beta Bearings is a supplier of wheel bearings to Synthetic Omega Motors.", [Synthetic Beta Bearings, Synthetic Omega Motors]]
+  - ["Synthetic Omega Motors sourced hub units from Synthetic Alpha Bearings last year.", [Synthetic Alpha Bearings, Synthetic Omega Motors]]
+  - ["Synthetic Alpha Bearings and Synthetic Beta Bearings both attended the supplier fair.", null]
+  - ["Synthetic Gamma Steel and Synthetic Delta Cages opened new customer centres.", null]
+  - ["Synthetic Alpha Bearings and Synthetic Beta Bearings are suppliers to the car industry.", null]
+  - ["Synthetic Alpha Bearings won a customer award, while Synthetic Beta Bearings reported lower sales.", null]
+processes:
+  - ["Every raceway passes a centreless grinding machine before super-finishing.", grinding]
+  - ["Rings are hardened in an induction furnace at the Testville plant.", furnace]
+  - ["Balls are inspected by an automated optical inspection system.", inspection]
+# The first pair must be closer in meaning than the second.
+portfolios:
+  - [["Cage for a rolling bearing", "Sealing ring for a wheel bearing"], ["Rolling bearing with polymer cage", "Seal for hub bearings"], ["Method of etching a semiconductor wafer", "Battery pack for a scooter"]]
+related_party:
+  - [Purchase of raw materials and components, "related_party:purchases"]
+  - [Royalty and technical know-how fees, "related_party:royalties"]
+  - [Sale of finished goods, "related_party:sales"]
+profile:
+  - ["The company manufactures ball bearings and tapered roller bearings.", products, [ball bearings, tapered roller bearings]]
+  - ["Its main plant is located in Testville, India.", places, [Testville, India]]
+  - ["The board met four times during the year.", products, []]

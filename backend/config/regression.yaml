@@ -1,0 +1,6 @@
+# Fixed synthetic industries whose true efficiency is known. Same seeds every time, so results can be paired.
+firms: 20
+seeds: [900, 901, 902, 903]
+alpha: 0.05
+# Metric and the direction that counts as better.
+metrics: {precision: higher, recall: higher, error: lower}

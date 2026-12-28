@@ -1,0 +1,23 @@
+# Synthetic sentences written for tests; they describe no real firm.
+levels:
+  - [raceway super-finishing, "All our plants finish every bearing raceway with super-finishing machines.", 3]
+  - [raceway super-finishing, "Super-finishing is used at our Testville plant for one product line.", 2]
+  - [in-line automated inspection, "We are studying in-line automated inspection and plan a trial next year.", 1]
+  - [ceramic (hybrid) rolling elements, "We do not use ceramic rolling elements in any product.", 0]
+  - [heat treatment, "The visitors were shown a film about heat treatment in ancient times.", null]
+  - [digital production control, "Predictive maintenance runs on all machines in all our plants.", 3]
+  - [low-friction seals and coatings, "The firm applies a low friction coating to its rings.", 2]
+  - [sensor-equipped bearings, "Condition monitoring is planned for next year.", 1]
+  - [heat treatment, "Induction hardening is used in all our plants.", 3]
+  - [ceramic (hybrid) rolling elements, "Hybrid bearings are not part of our range.", 0]
+events:
+  - ["Synthetic Alpha Bearings to invest Rs 200 crore in a new plant", expansion]
+  - ["Synthetic Beta Bearings acquires a majority stake in a cage maker", merger_alliance]
+  - ["Synthetic Alpha Bearings launches a new range of sealed bearings", product_launch]
+  - ["Synthetic Beta Bearings recalls wheel bearings after failures", quality_issue]
+  - ["Synthetic Gamma Bearings quarterly profit rises 12 percent", results]
+  - ["Synthetic Alpha Bearings plants trees near its factory", null]
+  - ["Fire at Synthetic Beta Bearings factory halts output", quality_issue]
+  - ["Synthetic Gamma Bearings expands capacity at its Testville unit", expansion]
+  - ["Synthetic Alpha Bearings forms joint venture with steel firm", merger_alliance]
+  - ["Synthetic Gamma Bearings unveils sensor bearing", product_launch]

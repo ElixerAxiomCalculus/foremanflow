@@ -1,0 +1,9 @@
+size_words: [market size, market was valued, market is valued, market valued, market worth, market is worth, market is estimated, market is projected]
+places: [India, Asia, Europe, North America, global, world]
+policy:
+  duty: [import duty, customs duty, anti-dumping, basic customs duty]
+  incentive: [production linked incentive, pli scheme, subsidy, incentive scheme]
+  regulation: [quality control order, bis certification, regulation, mandatory standard]
+indicators:
+  FP.WPI.TOTL: {topic: input_prices, label: Wholesale price index of India}
+  PA.NUS.FCRF: {topic: exchange_rate, label: Rupees for one US dollar}

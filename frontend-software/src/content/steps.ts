@@ -1,0 +1,58 @@
+export const STEPS: Record<number, string> = {
+  1: "Company profile",
+  2: "Scope and variables",
+  3: "Peers",
+  4: "Plan and fetch",
+  5: "Store and read documents",
+  6: "Extract information",
+  7: "Normalise and check",
+  8: "Freeze the panel",
+  9: "Analyse",
+  10: "Draft claims",
+  11: "Check claims",
+  12: "Word and assemble",
+  13: "Deliver and learn",
+};
+
+/** What a module does, for the line under the active step. */
+export const ACTIVITY: Record<string, string> = {
+  M01: "Planning the run",
+  M02: "Checking what may be asked",
+  M03: "Reading the company form",
+  M04: "Choosing codes and variables",
+  M05: "Looking for comparable firms",
+  M06: "Planning what to fetch",
+  M07: "Collecting files and figures",
+  M08: "Reading documents",
+  M09: "Filing the evidence",
+  M10: "Matching company names",
+  M11: "Making figures comparable",
+  M12: "Finding financial figures",
+  M13: "Building company profiles",
+  M14: "Finding technologies in use",
+  M15: "Reading market news and prices",
+  M16: "Measuring distance to best practice",
+  M17: "Comparing ratios",
+  M18: "Comparing technology levels",
+  M19: "Placing the company in its market",
+  M20: "Valuing each gap",
+  M21: "Writing claims from the data",
+  M22: "Testing every claim",
+  M23: "Drawing charts and tables",
+  M24: "Assembling the report",
+  M25: "Recording how the run went",
+  M26: "Saving approved choices",
+};
+
+/** The nine subsystems and the number of the last module in each. */
+export const SUBSYSTEMS = [
+  { name: "Control Plane", to: 2 },
+  { name: "Intake and Scoping", to: 5 },
+  { name: "Data Acquisition", to: 8 },
+  { name: "Data Repository", to: 11 },
+  { name: "Domain Intelligence", to: 15 },
+  { name: "Analysis", to: 20 },
+  { name: "Assurance", to: 22 },
+  { name: "Delivery", to: 24 },
+  { name: "Operations and Learning", to: 26 },
+];

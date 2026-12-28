@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: If you use ForemanFlow in your work, please cite it as below.
+title: ForemanFlow
+abstract: Estimates how efficient a manufacturer is against the best observed peers, and shows the source of every figure.
+type: software
+version: 1.0.0
+license: MIT
+repository-code: https://github.com/ElixerAxiomCalculus/foremanflow
+authors:
+  - family-names: Mondal
+    given-names: Sayak
+keywords:
+  - data envelopment analysis
+  - stochastic frontier analysis
+  - StoNED
+  - benchmarking
+  - manufacturing

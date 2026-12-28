@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-back-use"
+description = "Enables the back_use command without any pre-configured scope."
+commands.allow = ["back_use"]
+
+[[permission]]
+identifier = "deny-back-use"
+description = "Denies the back_use command without any pre-configured scope."
+commands.deny = ["back_use"]

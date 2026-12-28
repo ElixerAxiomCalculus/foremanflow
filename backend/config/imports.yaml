@@ -1,0 +1,18 @@
+# Column titles are matched without case or punctuation. Vendor maps stay unconfirmed until a real export is checked.
+panel_template:
+  confirmed: true
+  layout: long
+  columns: {firm: firm, fiscal_year: fiscal_year, variable: variable, value: value, unit: unit, basis: basis,
+    source_file: source_file, page: page, note: note}
+prowess:
+  confirmed: false
+  layout: wide
+  licence: CMIE subscription; private, not for redistribution
+  firm: [Company Name, Company]
+  year: [Year, Finance Year, Period]
+capitaline:
+  confirmed: false
+  layout: wide
+  licence: Capitaline subscription; private, not for redistribution
+  firm: [Company Name, Company]
+  year: [Year End, Year]

@@ -1,0 +1,3968 @@
+{
+ "blocks": [
+  [
+   "position",
+   "text",
+   "Position against peers",
+   null
+  ],
+  [
+   "position",
+   "text",
+   "Brief",
+   null
+  ],
+  [
+   "position",
+   "metric",
+   "Cost score",
+   [
+    {
+     "high": "1.11",
+     "label": "Cost score",
+     "low": "1.01",
+     "raw": "1.12",
+     "value": "1.07"
+    }
+   ]
+  ],
+  [
+   "position",
+   "chart",
+   "Sales against total inputs",
+   [
+    {
+     "group": "Other peers",
+     "inputs": 49.78,
+     "name": "Synthetic Firm 01, FY2024",
+     "sales": 59.18
+    },
+    {
+     "group": "Other peers",
+     "inputs": 53.120000000000005,
+     "name": "Synthetic Firm 01, FY2025",
+     "sales": 57.07
+    },
+    {
+     "group": "Leading peers",
+     "inputs": 110.4,
+     "name": "Synthetic Firm 02, FY2024",
+     "sales": 141.65
+    },
+    {
+     "group": "Other peers",
+     "inputs": 117.24000000000001,
+     "name": "Synthetic Firm 02, FY2025",
+     "sales": 138.76
+    },
+    {
+     "group": "Other peers",
+     "inputs": 115.9,
+     "name": "Synthetic Firm 03, FY2024",
+     "sales": 125.04
+    },
+    {
+     "group": "Other peers",
+     "inputs": 126.41,
+     "name": "Synthetic Firm 03, FY2025",
+     "sales": 145.07
+    },
+    {
+     "group": "Leading peers",
+     "inputs": 38.57,
+     "name": "Synthetic Firm 04, FY2024",
+     "sales": 56.59
+    },
+    {
+     "group": "Other peers",
+     "inputs": 40.23,
+     "name": "Synthetic Firm 04, FY2025",
+     "sales": 53.98
+    },
+    {
+     "group": "Leading peers",
+     "inputs": 47.2,
+     "name": "Synthetic Firm 05, FY2024",
+     "sales": 69.53
+    },
+    {
+     "group": "Other peers",
+     "inputs": 51.379999999999995,
+     "name": "Synthetic Firm 05, FY2025",
+     "sales": 70.77
+    },
+    {
+     "group": "Other peers",
+     "inputs": 41.11,
+     "name": "Synthetic Firm 06, FY2024",
+     "sales": 41.29
+    },
+    {
+     "group": "Other peers",
+     "inputs": 44.160000000000004,
+     "name": "Synthetic Firm 06, FY2025",
+     "sales": 44.64
+    },
+    {
+     "group": "Other peers",
+     "inputs": 69.15,
+     "name": "Synthetic Firm 07, FY2024",
+     "sales": 81.42
+    },
+    {
+     "group": "Leading peers",
+     "inputs": 71.18,
+     "name": "Synthetic Firm 07, FY2025",
+     "sales": 92.54
+    },
+    {
+     "group": "Other peers",
+     "inputs": 60.32,
+     "name": "Synthetic Firm 08, FY2024",
+     "sales": 62.15
+    },
+    {
+     "group": "Other peers",
+     "inputs": 64.29,
+     "name": "Synthetic Firm 08, FY2025",
+     "sales": 63.34
+    },
+    {
+     "group": "Leading peers",
+     "inputs": 106.88,
+     "name": "Synthetic Firm 09, FY2024",
+     "sales": 135.45
+    },
+    {
+     "group": "Leading peers",
+     "inputs": 110.21,
+     "name": "Synthetic Firm 09, FY2025",
+     "sales": 137.29
+    },
+    {
+     "group": "Other peers",
+     "inputs": 14.9,
+     "name": "Synthetic Firm 10, FY2024",
+     "sales": 16.97
+    },
+    {
+     "group": "Other peers",
+     "inputs": 16.150000000000002,
+     "name": "Synthetic Firm 10, FY2025",
+     "sales": 18.62
+    },
+    {
+     "group": "Other peers",
+     "inputs": 158.82,
+     "name": "Synthetic Firm 11, FY2024",
+     "sales": 144.11
+    },
+    {
+     "group": "Other peers",
+     "inputs": 175.0,
+     "name": "Synthetic Firm 11, FY2025",
+     "sales": 172.62
+    },
+    {
+     "group": "Leading peers",
+     "inputs": 54.73,
+     "name": "Synthetic Firm 12, FY2024",
+     "sales": 71.37
+    },
+    {
+     "group": "Leading peers",
+     "inputs": 58.089999999999996,
+     "name": "Synthetic Firm 12, FY2025",
+     "sales": 79.46
+    },
+    {
+     "group": "Other peers",
+     "inputs": 97.53,
+     "name": "Synthetic Firm 13, FY2024",
+     "sales": 75.52
+    },
+    {
+     "group": "Other peers",
+     "inputs": 103.48,
+     "name": "Synthetic Firm 13, FY2025",
+     "sales": 84.25
+    },
+    {
+     "group": "Leading peers",
+     "inputs": 54.65,
+     "name": "Synthetic Firm 14, FY2024",
+     "sales": 81.6
+    },
+    {
+     "group": "Leading peers",
+     "inputs": 57.87,
+     "name": "Synthetic Firm 14, FY2025",
+     "sales": 88.13
+    },
+    {
+     "group": "Other peers",
+     "inputs": 37.63,
+     "name": "Synthetic Firm 15, FY2024",
+     "sales": 46.85
+    },
+    {
+     "group": "Other peers",
+     "inputs": 39.72,
+     "name": "Synthetic Firm 15, FY2025",
+     "sales": 50.55
+    },
+    {
+     "group": "Other peers",
+     "inputs": 67.73,
+     "name": "Synthetic Firm 16, FY2024",
+     "sales": 60.86
+    },
+    {
+     "group": "Other peers",
+     "inputs": 70.89,
+     "name": "Synthetic Firm 16, FY2025",
+     "sales": 72.11
+    },
+    {
+     "group": "Other peers",
+     "inputs": 110.33,
+     "name": "Synthetic Firm 17, FY2024",
+     "sales": 99.41
+    },
+    {
+     "group": "Other peers",
+     "inputs": 114.62,
+     "name": "Synthetic Firm 17, FY2025",
+     "sales": 106.9
+    },
+    {
+     "group": "Other peers",
+     "inputs": 57.6,
+     "name": "Synthetic Firm 18, FY2024",
+     "sales": 38.39
+    },
+    {
+     "group": "Other peers",
+     "inputs": 61.4,
+     "name": "Synthetic Firm 18, FY2025",
+     "sales": 45.08
+    },
+    {
+     "group": "Other peers",
+     "inputs": 52.84,
+     "name": "Synthetic Firm 19, FY2024",
+     "sales": 63.25
+    },
+    {
+     "group": "Other peers",
+     "inputs": 55.03,
+     "name": "Synthetic Firm 19, FY2025",
+     "sales": 54.93
+    },
+    {
+     "group": "Other peers",
+     "inputs": 83.46000000000001,
+     "name": "Synthetic Firm 20, FY2024",
+     "sales": 98.91
+    },
+    {
+     "group": "Other peers",
+     "inputs": 89.17,
+     "name": "Synthetic Firm 20, FY2025",
+     "sales": 112.25
+    },
+    {
+     "group": "Company",
+     "inputs": 29.77,
+     "name": "Company",
+     "sales": 43.43
+    }
+   ]
+  ],
+  [
+   "peers",
+   "text",
+   "Peers",
+   null
+  ],
+  [
+   "peers",
+   "table",
+   "Peers in the panel",
+   [
+    {
+     "Evidence": "net sales 56.59 INR crore",
+     "Firm": "Synthetic Firm 04",
+     "Leading group": "no",
+     "Role": "small",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "66.8%"
+    },
+    {
+     "Evidence": "net sales 16.97 INR crore",
+     "Firm": "Synthetic Firm 10",
+     "Leading group": "no",
+     "Role": "small",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "33.2%"
+    },
+    {
+     "Evidence": "net sales 59.18 INR crore",
+     "Firm": "Synthetic Firm 01",
+     "Leading group": "no",
+     "Role": "mid tier",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 141.65 INR crore",
+     "Firm": "Synthetic Firm 02",
+     "Leading group": "no",
+     "Role": "leader",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 125.04 INR crore",
+     "Firm": "Synthetic Firm 03",
+     "Leading group": "no",
+     "Role": "leader",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 69.53 INR crore",
+     "Firm": "Synthetic Firm 05",
+     "Leading group": "no",
+     "Role": "mid tier",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 41.29 INR crore",
+     "Firm": "Synthetic Firm 06",
+     "Leading group": "no",
+     "Role": "small",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 81.42 INR crore",
+     "Firm": "Synthetic Firm 07",
+     "Leading group": "yes",
+     "Role": "mid tier",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 62.15 INR crore",
+     "Firm": "Synthetic Firm 08",
+     "Leading group": "no",
+     "Role": "mid tier",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 135.45 INR crore",
+     "Firm": "Synthetic Firm 09",
+     "Leading group": "yes",
+     "Role": "leader",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 144.11 INR crore",
+     "Firm": "Synthetic Firm 11",
+     "Leading group": "no",
+     "Role": "leader",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 71.37 INR crore",
+     "Firm": "Synthetic Firm 12",
+     "Leading group": "yes",
+     "Role": "mid tier",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 75.52 INR crore",
+     "Firm": "Synthetic Firm 13",
+     "Leading group": "no",
+     "Role": "mid tier",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 81.6 INR crore",
+     "Firm": "Synthetic Firm 14",
+     "Leading group": "yes",
+     "Role": "mid tier",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 46.85 INR crore",
+     "Firm": "Synthetic Firm 15",
+     "Leading group": "no",
+     "Role": "small",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 60.86 INR crore",
+     "Firm": "Synthetic Firm 16",
+     "Leading group": "no",
+     "Role": "mid tier",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 99.41 INR crore",
+     "Firm": "Synthetic Firm 17",
+     "Leading group": "no",
+     "Role": "mid tier",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 38.39 INR crore",
+     "Firm": "Synthetic Firm 18",
+     "Leading group": "no",
+     "Role": "small",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 63.25 INR crore",
+     "Firm": "Synthetic Firm 19",
+     "Leading group": "no",
+     "Role": "small",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 98.91 INR crore",
+     "Firm": "Synthetic Firm 20",
+     "Leading group": "no",
+     "Role": "leader",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    }
+   ]
+  ],
+  [
+   "potential",
+   "text",
+   "Potential",
+   null
+  ],
+  [
+   "potential",
+   "chart",
+   "Raw cost score at different sales levels",
+   [
+    {
+     "sales": 21.969155925127104,
+     "score": 0.7398557695320668
+    },
+    {
+     "sales": 23.7999189188877,
+     "score": 0.772373798340452
+    },
+    {
+     "sales": 25.63068191264829,
+     "score": 0.8048918271488396
+    },
+    {
+     "sales": 27.461444906408882,
+     "score": 0.8374098559572254
+    },
+    {
+     "sales": 29.292207900169473,
+     "score": 0.8699278847656101
+    },
+    {
+     "sales": 31.122970893930066,
+     "score": 0.9024459135739956
+    },
+    {
+     "sales": 32.95373388769066,
+     "score": 0.9349639423823805
+    },
+    {
+     "sales": 34.78449688145125,
+     "score": 0.9674819711907654
+    },
+    {
+     "sales": 36.61525987521184,
+     "score": 0.9999999999991507
+    },
+    {
+     "sales": 38.446022868972435,
+     "score": 1.0325180288075357
+    }
+   ]
+  ],
+  [
+   "potential",
+   "metric",
+   "Sales ceiling",
+   [
+    {
+     "label": "Sales best practice reaches with these inputs",
+     "value": "₹36.6 crore"
+    }
+   ]
+  ],
+  [
+   "potential",
+   "table",
+   "Places to look first",
+   [
+    {
+     "Certainty": "high",
+     "Gap": "₹0.6 crore a year (raw ₹0.5 crore)",
+     "Place to look": "Energy use of heat treatment, compressors and grinding",
+     "Rank": 1,
+     "Type": "cost"
+    },
+    {
+     "Certainty": "high",
+     "Gap": "₹0.8 crore of capital, once (raw ₹0.4 crore)",
+     "Place to look": "Machine utilisation and idle assets",
+     "Rank": 2,
+     "Type": "cost"
+    },
+    {
+     "Certainty": "medium",
+     "Gap": "8.6% scale loss",
+     "Place to look": "Volume: the plant works below the most productive size",
+     "Rank": 3,
+     "Type": "scale"
+    },
+    {
+     "Certainty": "medium",
+     "Gap": "level 1 against 3",
+     "Place to look": "In-line automated inspection",
+     "Rank": 4,
+     "Type": "technology"
+    }
+   ]
+  ],
+  [
+   "potential",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "potential",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "potential",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "gaps",
+   "text",
+   "Cost gaps",
+   null
+  ],
+  [
+   "gaps",
+   "chart",
+   "Cost for each rupee of sales against the peer mix",
+   [
+    {
+     "end": 0.7070660800980257,
+     "gap": 0.7070660800980257,
+     "label": "Peer mix",
+     "side": "Total",
+     "start": 0.0
+    },
+    {
+     "end": 0.6689665104237434,
+     "gap": -0.03809956967428224,
+     "label": "cost of materials consumed",
+     "side": "Below peers",
+     "start": 0.7070660800980257
+    },
+    {
+     "end": 0.6644810014734729,
+     "gap": -0.004485508950270528,
+     "label": "employee cost",
+     "side": "Below peers",
+     "start": 0.6689665104237434
+    },
+    {
+     "end": 0.6731387741453083,
+     "gap": 0.008657772671835401,
+     "label": "net fixed assets",
+     "side": "Above peers",
+     "start": 0.6644810014734729
+    },
+    {
+     "end": 0.6854708726686621,
+     "gap": 0.012332098523353825,
+     "label": "power and fuel",
+     "side": "Above peers",
+     "start": 0.6731387741453083
+    },
+    {
+     "end": 0.6854708726686622,
+     "gap": 0.6854708726686622,
+     "label": "Company",
+     "side": "Total",
+     "start": 0.0
+    }
+   ]
+  ],
+  [
+   "gaps",
+   "chart",
+   "Value of each gap at the peers' practice",
+   [
+    {
+     "high": 0.7540932245020169,
+     "kind": "Yearly cost",
+     "label": "power and fuel",
+     "low": 0.5602370932870245,
+     "raw": 0.5355830388692584,
+     "value": 0.6272984658561233
+    },
+    {
+     "high": 0.353116872072396,
+     "kind": "Yearly cost",
+     "label": "employee cost",
+     "low": -0.13298468308479577,
+     "raw": -0.19480565371024916,
+     "value": 0.035174236070884324
+    },
+    {
+     "high": -0.1536420810044335,
+     "kind": "Yearly cost",
+     "label": "cost of materials consumed",
+     "low": -1.4853070627677223,
+     "raw": -1.654664310954086,
+     "value": -1.0246392421548687
+    },
+    {
+     "high": 1.3774205811935323,
+     "kind": "One-time capital",
+     "label": "net fixed assets",
+     "low": 0.4889944924092461,
+     "raw": 0.37600706713787524,
+     "value": 0.7963310340324519
+    }
+   ]
+  ],
+  [
+   "gaps",
+   "table",
+   "Company figures and peer targets",
+   [
+    {
+     "Company": "₹13.7 crore",
+     "Difference": "12.1%",
+     "Input": "Cost of materials consumed",
+     "Peer target": "₹15.3 crore"
+    },
+    {
+     "Company": "₹5.0 crore",
+     "Difference": "3.9%",
+     "Input": "Employee cost",
+     "Peer target": "₹5.2 crore"
+    },
+    {
+     "Company": "₹9.1 crore",
+     "Difference": "-4.1%",
+     "Input": "Net fixed assets",
+     "Peer target": "₹8.7 crore"
+    },
+    {
+     "Company": "₹2.0 crore",
+     "Difference": "-26.9%",
+     "Input": "Power and fuel",
+     "Peer target": "₹1.5 crore"
+    }
+   ]
+  ],
+  [
+   "gaps",
+   "comparison",
+   "Ratios against peers",
+   [
+    {
+     "Better": "low",
+     "Company": "31.5%",
+     "Peer median": "44.7%",
+     "Percentile": "0",
+     "Percentile in size band": "0",
+     "Ratio": "Material cost to sales"
+    },
+    {
+     "Better": "low",
+     "Company": "11.5%",
+     "Peer median": "13.7%",
+     "Percentile": "28",
+     "Percentile in size band": "8",
+     "Ratio": "Employee cost to sales"
+    },
+    {
+     "Better": "low",
+     "Company": "4.6%",
+     "Peer median": "4.3%",
+     "Percentile": "62",
+     "Percentile in size band": "69",
+     "Ratio": "Power and fuel to sales"
+    },
+    {
+     "Better": "low",
+     "Company": "12.1%",
+     "Peer median": "11.8%",
+     "Percentile": "62",
+     "Percentile in size band": "69",
+     "Ratio": "Other expenses to sales"
+    },
+    {
+     "Better": "high",
+     "Company": "42.3%",
+     "Peer median": "26.9%",
+     "Percentile": "100",
+     "Percentile in size band": "100",
+     "Ratio": "Operating margin"
+    },
+    {
+     "Better": "high",
+     "Company": "31.3%",
+     "Peer median": "19.3%",
+     "Percentile": "100",
+     "Percentile in size band": "100",
+     "Ratio": "Net margin"
+    },
+    {
+     "Better": "high",
+     "Company": "82.1%",
+     "Peer median": "43.0%",
+     "Percentile": "92",
+     "Percentile in size band": "100",
+     "Ratio": "Return on capital employed"
+    },
+    {
+     "Better": "high",
+     "Company": "4.76 times",
+     "Peer median": "4.29 times",
+     "Percentile": "68",
+     "Percentile in size band": "77",
+     "Ratio": "Sales to net fixed assets"
+    },
+    {
+     "Better": "low",
+     "Company": "58 days",
+     "Peer median": "58 days",
+     "Percentile": "62",
+     "Percentile in size band": "54",
+     "Ratio": "Inventory days"
+    },
+    {
+     "Better": "low",
+     "Company": "69 days",
+     "Peer median": "69 days",
+     "Percentile": "22",
+     "Percentile in size band": "38",
+     "Ratio": "Receivable days"
+    },
+    {
+     "Better": "none",
+     "Company": "162 days",
+     "Peer median": "114 days",
+     "Percentile": "100",
+     "Percentile in size band": "100",
+     "Ratio": "Payable days"
+    }
+   ]
+  ],
+  [
+   "technology",
+   "text",
+   "Technology",
+   null
+  ],
+  [
+   "technology",
+   "chart",
+   "Documented level of each capability",
+   [
+    {
+     "capability": "raceway super-finishing",
+     "firm": "Company",
+     "level": 2,
+     "text": "2"
+    },
+    {
+     "capability": "ceramic (hybrid) rolling elements",
+     "firm": "Company",
+     "level": null,
+     "text": "?"
+    },
+    {
+     "capability": "in-line automated inspection",
+     "firm": "Company",
+     "level": 1,
+     "text": "1"
+    },
+    {
+     "capability": "low-friction seals and coatings",
+     "firm": "Company",
+     "level": null,
+     "text": "?"
+    },
+    {
+     "capability": "sensor-equipped bearings",
+     "firm": "Company",
+     "level": null,
+     "text": "?"
+    },
+    {
+     "capability": "heat treatment",
+     "firm": "Company",
+     "level": 2,
+     "text": "2"
+    },
+    {
+     "capability": "digital production control",
+     "firm": "Company",
+     "level": null,
+     "text": "?"
+    },
+    {
+     "capability": "raceway super-finishing",
+     "firm": "Synthetic Firm 03",
+     "level": 2,
+     "text": "2"
+    },
+    {
+     "capability": "ceramic (hybrid) rolling elements",
+     "firm": "Synthetic Firm 03",
+     "level": null,
+     "text": "?"
+    },
+    {
+     "capability": "in-line automated inspection",
+     "firm": "Synthetic Firm 03",
+     "level": 3,
+     "text": "3"
+    },
+    {
+     "capability": "low-friction seals and coatings",
+     "firm": "Synthetic Firm 03",
+     "level": null,
+     "text": "?"
+    },
+    {
+     "capability": "sensor-equipped bearings",
+     "firm": "Synthetic Firm 03",
+     "level": null,
+     "text": "?"
+    },
+    {
+     "capability": "heat treatment",
+     "firm": "Synthetic Firm 03",
+     "level": null,
+     "text": "?"
+    },
+    {
+     "capability": "digital production control",
+     "firm": "Synthetic Firm 03",
+     "level": null,
+     "text": "?"
+    }
+   ]
+  ],
+  [
+   "technology",
+   "table",
+   "Raw cost score beside technology maturity",
+   [
+    {
+     "Evidence found": "0.50",
+     "Firm": "Company",
+     "Range from": "0.20",
+     "Range to": "0.70",
+     "Raw cost score": "1.12"
+    },
+    {
+     "Evidence found": "0.40",
+     "Firm": "Synthetic Firm 03",
+     "Range from": "0.25",
+     "Range to": "0.85",
+     "Raw cost score": "1.00"
+    }
+   ]
+  ],
+  [
+   "market",
+   "caveat",
+   "Market",
+   null
+  ],
+  [
+   "confidence",
+   "table",
+   "Votes and agreement of the models",
+   [
+    {
+     "Cut for the top group": "1.00",
+     "Model": "DEA",
+     "Raw company score": "1.12",
+     "Votes": "yes"
+    },
+    {
+     "Cut for the top group": "1.00",
+     "Model": "range directional model",
+     "Raw company score": "none",
+     "Votes": "yes"
+    },
+    {
+     "Cut for the top group": "0.90",
+     "Model": "SFA",
+     "Raw company score": "0.89",
+     "Votes": "yes"
+    },
+    {
+     "Cut for the top group": "0.94",
+     "Model": "StoNED",
+     "Raw company score": "0.90",
+     "Votes": "yes"
+    }
+   ]
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "evidence",
+   "evidence",
+   "Evidence",
+   null
+  ]
+ ],
+ "claims": {
+  "c1": "The figures claim more than any observed mix of peers achieves; the bias-corrected cost score is 1.07, in a range of 1.01 to 1.11, and the raw score is 1.12.",
+  "c10": "Running costs for each rupee of sales are not above the peer mix; the difference is -0.03.",
+  "c11": "The largest unfavourable cost gap: at the peers' practice, power and fuel is lower by ₹0.6 crore after bias correction, in a range of ₹0.6 crore to ₹0.8 crore; the raw value is ₹0.5 crore.",
+  "c12": "At the peers' practice, net fixed assets is lower by ₹0.8 crore after bias correction, in a range of ₹0.5 crore to ₹1.4 crore; the raw value is ₹0.4 crore.",
+  "c13": "Power and fuel to sales is 4.6% against a peer median of 4.3%, on the weaker side.",
+  "c14": "Operating margin is 42.3% against a peer median of 26.9%, on the stronger side.",
+  "c15": "Risk to check: Some of the figures claim more output than any mix of peers achieves.",
+  "c16": "Risk to check: A usual swing in input prices moves the margin noticeably.",
+  "c17": "Risk to check: One supplier covers a large part of purchases.",
+  "c18": "A place to look: Energy use of heat treatment, compressors and grinding. The matching gap is ₹0.6 crore, and ₹0.5 crore before bias correction.",
+  "c19": "A place to look: Machine utilisation and idle assets. The matching gap is ₹0.8 crore, and ₹0.4 crore before bias correction.",
+  "c2": "The scale score is 0.91; the company is smaller than the best-sized peers.",
+  "c20": "A place to look: Volume: the plant works below the most productive size. The scale loss is 8.6%.",
+  "c200": "The documented technology maturity lies between 0.20 and 0.70, with evidence for 50.0% of the capability weight.",
+  "c201": "On in-line automated inspection, Synthetic Firm 03 shows level 3 and the company level 1 of the maturity scale.",
+  "c202": "A source without a date documents in-line automated inspection at Synthetic Firm 03.",
+  "c203": "The capability list and its weights are not approved yet.",
+  "c21": "A place to look: In-line automated inspection, where the company shows level 1 and the leader level 3.",
+  "c22": "The share of a cost change that customers accept is an assumption, not a measured value.",
+  "c23": "The material price swing is assumed: no series is stored.",
+  "c24": "The exchange price swing is assumed: no series is stored.",
+  "c25": "Margin volatility is left out: a figure is missing.",
+  "c26": "The limit from the size of the market is unknown.",
+  "c27": "No path over time: it needs one output, three years and a panel of moderate size.",
+  "c28": "The company's own change needs its figures for two years.",
+  "c29": "Actual figures: they claim more than any mix of peers achieves (rule R2).",
+  "c3": "The company is not in the leading group: 1 of 3 models place it at the top.",
+  "c30": "The peers form one group; no split fits the figures better.",
+  "c31": "The map shows association only. It does not show that technology is the reason for a cost gap.",
+  "c32": "Too few firms with technology evidence for a correlation.",
+  "c33": "Without Synthetic Firm 10, the raw cost score is 1.34.",
+  "c4": "Synthetic Firm 04 carries a weight of 66.8% in the peer mix used for the comparison.",
+  "c5": "Synthetic Firm 10 carries a weight of 33.2% in the peer mix used for the comparison.",
+  "c6": "Synthetic Firm 09 belongs to the leading group of this panel, with 4 of 4 models in favour.",
+  "c7": "Synthetic Firm 12 belongs to the leading group of this panel, with 4 of 4 models in favour.",
+  "c8": "Synthetic Firm 14 belongs to the leading group of this panel, with 4 of 4 models in favour.",
+  "c9": "Synthetic Firm 07 belongs to the leading group of this panel, with 3 of 4 models in favour."
+ },
+ "results": {
+  "M16.1/model": [
+   {
+    "enough": true,
+    "firm_years": 40,
+    "full_rank": true,
+    "inputs": 4,
+    "models": [
+     "dea",
+     "rdm"
+    ],
+    "needed": 15,
+    "negative": false,
+    "outputs": 1,
+    "rank": 5,
+    "returns_to_scale": {
+     "p_value": 0.024390243902439025,
+     "ratio": 0.9345539573271772,
+     "supported": "vrs"
+    },
+    "rts_used": "vrs"
+   },
+   {},
+   []
+  ],
+  "M16.2/envelopment": [
+   {
+    "company": {
+     "actual": {
+      "input_gap_pct": {
+       "employee_cost": 3.903920916037057,
+       "materials_cost": 12.104347556357617,
+       "net_fixed_assets": -4.1228845080907375,
+       "power_fuel": -26.91372054619389
+      },
+      "input_gaps": {
+       "employee_cost": 0.19480565371024916,
+       "materials_cost": 1.654664310954086,
+       "net_fixed_assets": -0.37600706713787524,
+       "power_fuel": -0.5355830388692584
+      },
+      "input_slacks": {
+       "employee_cost": 0.40920128935199535,
+       "materials_cost": 0.0,
+       "net_fixed_assets": 1.4799235642776898,
+       "power_fuel": 0.7764595552407749
+      },
+      "input_targets": {
+       "employee_cost": 5.184805653710249,
+       "materials_cost": 15.324664310954086,
+       "net_fixed_assets": 8.743992932862124,
+       "power_fuel": 1.4544169611307416
+      },
+      "output_targets": {
+       "net_sales": 43.43
+      },
+      "peers": {
+       "synthetic-firm-04 FY2024": 0.6678445229681916,
+       "synthetic-firm-10 FY2024": 0.3321554770318041
+      },
+      "period": "FY2025",
+      "rdm": null,
+      "scale": 0.9142225913210402,
+      "size": "too_small",
+      "status": "optimal",
+      "theta": 1.121043475563578,
+      "theta_crs": 1.0248832712132796
+     }
+    },
+    "main": "actual",
+    "negative": false,
+    "peers": {
+     "synthetic-firm-01 FY2024": {
+      "dea": 0.9390458437606357,
+      "rdm": 0.9713502153964907
+     },
+     "synthetic-firm-01 FY2025": {
+      "dea": 0.8305041498966719,
+      "rdm": 0.9174573498652407
+     },
+     "synthetic-firm-02 FY2024": {
+      "dea": 1.0,
+      "rdm": 1.0
+     },
+     "synthetic-firm-02 FY2025": {
+      "dea": 0.929177145570613,
+      "rdm": 0.9408362396100673
+     },
+     "synthetic-firm-03 FY2024": {
+      "dea": 0.8953267508541004,
+      "rdm": 0.9177277642917426
+     },
+     "synthetic-firm-03 FY2025": {
+      "dea": 0.9999999999999976,
+      "rdm": 1.0000000000000004
+     },
+     "synthetic-firm-04 FY2024": {
+      "dea": 1.0000000000000009,
+      "rdm": 1.0
+     },
+     "synthetic-firm-04 FY2025": {
+      "dea": 0.9226730951353257,
+      "rdm": 0.968252134102774
+     },
+     "synthetic-firm-05 FY2024": {
+      "dea": 0.9999999999999997,
+      "rdm": 1.0
+     },
+     "synthetic-firm-05 FY2025": {
+      "dea": 0.970946239675408,
+      "rdm": 0.9877353035967896
+     },
+     "synthetic-firm-06 FY2024": {
+      "dea": 0.8917069338047529,
+      "rdm": 0.9517787764341203
+     },
+     "synthetic-firm-06 FY2025": {
+      "dea": 0.9134109850079197,
+      "rdm": 0.960070228684359
+     },
+     "synthetic-firm-07 FY2024": {
+      "dea": 0.9471423901649472,
+      "rdm": 0.9768060124988354
+     },
+     "synthetic-firm-07 FY2025": {
+      "dea": 1.000000000000188,
+      "rdm": 1.0
+     },
+     "synthetic-firm-08 FY2024": {
+      "dea": 0.8336373424086398,
+      "rdm": 0.9132231768596062
+     },
+     "synthetic-firm-08 FY2025": {
+      "dea": 0.8165569759413316,
+      "rdm": 0.9015701376974605
+     },
+     "synthetic-firm-09 FY2024": {
+      "dea": 1.0,
+      "rdm": 1.0
+     },
+     "synthetic-firm-09 FY2025": {
+      "dea": 0.9999999999999998,
+      "rdm": 1.0
+     },
+     "synthetic-firm-10 FY2024": {
+      "dea": 1.0000000000000002,
+      "rdm": 1.0
+     },
+     "synthetic-firm-10 FY2025": {
+      "dea": 1.0000000000000004,
+      "rdm": 1.0
+     },
+     "synthetic-firm-11 FY2024": {
+      "dea": 0.8452695176174622,
+      "rdm": 0.8692903722144306
+     },
+     "synthetic-firm-11 FY2025": {
+      "dea": 1.0000000000000009,
+      "rdm": 1.0000000000000009
+     },
+     "synthetic-firm-12 FY2024": {
+      "dea": 0.9999999999999934,
+      "rdm": 1.0
+     },
+     "synthetic-firm-12 FY2025": {
+      "dea": 1.000000000000002,
+      "rdm": 1.0
+     },
+     "synthetic-firm-13 FY2024": {
+      "dea": 0.5768455285734702,
+      "rdm": 0.7662283491590824
+     },
+     "synthetic-firm-13 FY2025": {
+      "dea": 0.6204036697755011,
+      "rdm": 0.7835478370481495
+     },
+     "synthetic-firm-14 FY2024": {
+      "dea": 0.9999999999999831,
+      "rdm": 1.0
+     },
+     "synthetic-firm-14 FY2025": {
+      "dea": 1.000000000000045,
+      "rdm": 1.0
+     },
+     "synthetic-firm-15 FY2024": {
+      "dea": 0.9691099639738928,
+      "rdm": 0.9865579077727181
+     },
+     "synthetic-firm-15 FY2025": {
+      "dea": 0.9937906616352061,
+      "rdm": 0.9971885512714452
+     },
+     "synthetic-firm-16 FY2024": {
+      "dea": 0.6665779505949517,
+      "rdm": 0.8408074842017395
+     },
+     "synthetic-firm-16 FY2025": {
+      "dea": 0.7563956900809338,
+      "rdm": 0.8964934402863498
+     },
+     "synthetic-firm-17 FY2024": {
+      "dea": 0.9480055848195369,
+      "rdm": 0.9696823437224871
+     },
+     "synthetic-firm-17 FY2025": {
+      "dea": 0.9576903547563091,
+      "rdm": 0.9729778774383887
+     },
+     "synthetic-firm-18 FY2024": {
+      "dea": 0.7743933144050997,
+      "rdm": 0.8959740606196337
+     },
+     "synthetic-firm-18 FY2025": {
+      "dea": 0.7778723927810557,
+      "rdm": 0.888027667880972
+     },
+     "synthetic-firm-19 FY2024": {
+      "dea": 0.848255138813868,
+      "rdm": 0.935670617554018
+     },
+     "synthetic-firm-19 FY2025": {
+      "dea": 0.712531671979815,
+      "rdm": 0.8667456854523344
+     },
+     "synthetic-firm-20 FY2024": {
+      "dea": 0.8475031032109369,
+      "rdm": 0.9089786536189901
+     },
+     "synthetic-firm-20 FY2025": {
+      "dea": 0.9403121938015804,
+      "rdm": 0.961760639209038
+     }
+    }
+   },
+   {},
+   [
+    "actual: figures are better than any mix of peers achieves."
+   ]
+  ],
+  "M16.3/noise_aware": [
+   {
+    "sfa": {
+     "coefficients": {
+      "const": 2.2268452019413867,
+      "ln employee_cost": 0.28319212771860935,
+      "ln materials_cost": 0.3093547228098755,
+      "ln net_fixed_assets": 0.11647380968402239,
+      "ln power_fuel": 0.19929502658434006
+     },
+     "company": 0.8917787623266993,
+     "converged": false,
+     "peers": {
+      "synthetic-firm-01 FY2024": 0.8532056829316228,
+      "synthetic-firm-01 FY2025": 0.7635674242622966,
+      "synthetic-firm-02 FY2024": 0.9279165606902493,
+      "synthetic-firm-02 FY2025": 0.8599296191437821,
+      "synthetic-firm-03 FY2024": 0.7836187139037082,
+      "synthetic-firm-03 FY2025": 0.8411179522758743,
+      "synthetic-firm-04 FY2024": 0.97489164327425,
+      "synthetic-firm-04 FY2025": 0.8874301685096988,
+      "synthetic-firm-05 FY2024": 0.9999595719301698,
+      "synthetic-firm-05 FY2025": 0.9519913305656316,
+      "synthetic-firm-06 FY2024": 0.7124229301138982,
+      "synthetic-firm-06 FY2025": 0.7345527270812628,
+      "synthetic-firm-07 FY2024": 0.7973046518064912,
+      "synthetic-firm-07 FY2025": 0.8740060732622001,
+      "synthetic-firm-08 FY2024": 0.7549138047630319,
+      "synthetic-firm-08 FY2025": 0.7332518176639107,
+      "synthetic-firm-09 FY2024": 0.9973752155573224,
+      "synthetic-firm-09 FY2025": 0.9999619947746621,
+      "synthetic-firm-10 FY2024": 0.6652967669468681,
+      "synthetic-firm-10 FY2025": 0.6899637932942008,
+      "synthetic-firm-11 FY2024": 0.6609022107238203,
+      "synthetic-firm-11 FY2025": 0.7187908675212972,
+      "synthetic-firm-12 FY2024": 0.9483852404609734,
+      "synthetic-firm-12 FY2025": 0.9999299669495614,
+      "synthetic-firm-13 FY2024": 0.5794478571135038,
+      "synthetic-firm-13 FY2025": 0.6179970811552677,
+      "synthetic-firm-14 FY2024": 0.9813175735613358,
+      "synthetic-firm-14 FY2025": 0.9999565663339222,
+      "synthetic-firm-15 FY2024": 0.7778961180963765,
+      "synthetic-firm-15 FY2025": 0.800427208625115,
+      "synthetic-firm-16 FY2024": 0.5588075024849144,
+      "synthetic-firm-16 FY2025": 0.6410447033685991,
+      "synthetic-firm-17 FY2024": 0.769394517025315,
+      "synthetic-firm-17 FY2025": 0.7968956065321238,
+      "synthetic-firm-18 FY2024": 0.4943710429216171,
+      "synthetic-firm-18 FY2025": 0.5467427651540393,
+      "synthetic-firm-19 FY2024": 0.8130076529903649,
+      "synthetic-firm-19 FY2025": 0.6823366319188277,
+      "synthetic-firm-20 FY2024": 0.8243910420718593,
+      "synthetic-firm-20 FY2025": 0.8716857436135224
+     },
+     "sigma_u": 0.2998162161859464,
+     "sigma_v": 1.1821918244971919e-05,
+     "votes": true,
+     "wrong_skew": false
+    },
+    "stoned": {
+     "company": 0.9037905335528971,
+     "peers": {
+      "synthetic-firm-01 FY2024": 0.902640268655448,
+      "synthetic-firm-01 FY2025": 0.8104917594557851,
+      "synthetic-firm-02 FY2024": 0.9373938358753039,
+      "synthetic-firm-02 FY2025": 0.8898774924447329,
+      "synthetic-firm-03 FY2024": 0.8668282069945895,
+      "synthetic-firm-03 FY2025": 0.9153748924209529,
+      "synthetic-firm-04 FY2024": 0.95138315278406,
+      "synthetic-firm-04 FY2025": 0.8945406519548853,
+      "synthetic-firm-05 FY2024": 0.9727781547085335,
+      "synthetic-firm-05 FY2025": 0.964941630199457,
+      "synthetic-firm-06 FY2024": 0.8840978750935317,
+      "synthetic-firm-06 FY2025": 0.9136069568100874,
+      "synthetic-firm-07 FY2024": 0.9252651935095589,
+      "synthetic-firm-07 FY2025": 0.9528626199091723,
+      "synthetic-firm-08 FY2024": 0.8363881253977451,
+      "synthetic-firm-08 FY2025": 0.8314398000379998,
+      "synthetic-firm-09 FY2024": 0.9557901724378234,
+      "synthetic-firm-09 FY2025": 0.9650952339478909,
+      "synthetic-firm-10 FY2024": 0.8890433312313423,
+      "synthetic-firm-10 FY2025": 0.9074547254721866,
+      "synthetic-firm-11 FY2024": 0.8506860932012186,
+      "synthetic-firm-11 FY2025": 0.9179341015980382,
+      "synthetic-firm-12 FY2024": 0.9526439573897383,
+      "synthetic-firm-12 FY2025": 0.9635524158462037,
+      "synthetic-firm-13 FY2024": 0.7008124922100245,
+      "synthetic-firm-13 FY2025": 0.741902131834548,
+      "synthetic-firm-14 FY2024": 0.9447900780891144,
+      "synthetic-firm-14 FY2025": 0.9530785842647536,
+      "synthetic-firm-15 FY2024": 0.8617812643250402,
+      "synthetic-firm-15 FY2025": 0.901099123911784,
+      "synthetic-firm-16 FY2024": 0.729187476559449,
+      "synthetic-firm-16 FY2025": 0.8361943718283132,
+      "synthetic-firm-17 FY2024": 0.921098137531078,
+      "synthetic-firm-17 FY2025": 0.930361777626705,
+      "synthetic-firm-18 FY2024": 0.7421427509701264,
+      "synthetic-firm-18 FY2025": 0.7654462731057119,
+      "synthetic-firm-19 FY2024": 0.8664005834188573,
+      "synthetic-firm-19 FY2025": 0.7332534422995514,
+      "synthetic-firm-20 FY2024": 0.8654933363414159,
+      "synthetic-firm-20 FY2025": 0.9058715172677954
+     },
+     "sigma_u": 0.16256942783665868,
+     "sigma_v": 0.05736100805439311,
+     "solver": "optimal",
+     "votes": true,
+     "wrong_skew": false
+    }
+   },
+   {},
+   []
+  ],
+  "M16.4/uncertainty": [
+   {
+    "company": {
+     "corrected": 1.0749553212988219,
+     "measurement_error_sd": 0.049135862322929734,
+     "most_influential": "synthetic-firm-10",
+     "order_m": 1.4641800183292444,
+     "theta": 1.121043475563578,
+     "without_each_firm": {
+      "synthetic-firm-01": 1.1210434755635912,
+      "synthetic-firm-02": 1.1210434755635912,
+      "synthetic-firm-03": 1.1210434755635728,
+      "synthetic-firm-04": 1.1575596847833733,
+      "synthetic-firm-05": 1.1210434755635912,
+      "synthetic-firm-06": 1.121043475563574,
+      "synthetic-firm-07": 1.121043475563574,
+      "synthetic-firm-08": 1.121043475563574,
+      "synthetic-firm-09": 1.1210434755635708,
+      "synthetic-firm-10": 1.3372998850357756,
+      "synthetic-firm-11": 1.1210434755635732,
+      "synthetic-firm-12": 1.1210434755635696,
+      "synthetic-firm-13": 1.1210434755635748,
+      "synthetic-firm-14": 1.1210434755635745,
+      "synthetic-firm-15": 1.121043475563574,
+      "synthetic-firm-16": 1.1210434755635748,
+      "synthetic-firm-17": 1.1210434755635748,
+      "synthetic-firm-18": 1.1210434755635748,
+      "synthetic-firm-19": 1.1210434755635748,
+      "synthetic-firm-20": 1.1210434755635748
+     }
+    },
+    "draws": 2000,
+    "peers": {
+     "synthetic-firm-01 FY2024": {
+      "corrected": 0.9131552587171408,
+      "theta": 0.9390458437606357
+     },
+     "synthetic-firm-01 FY2025": {
+      "corrected": 0.8088028503858856,
+      "theta": 0.8305041498966719
+     },
+     "synthetic-firm-02 FY2024": {
+      "corrected": 0.9188940693862606,
+      "theta": 1.0
+     },
+     "synthetic-firm-02 FY2025": {
+      "corrected": 0.8809844267083816,
+      "theta": 0.929177145570613
+     },
+     "synthetic-firm-03 FY2024": {
+      "corrected": 0.8606988301249187,
+      "theta": 0.8953267508541004
+     },
+     "synthetic-firm-03 FY2025": {
+      "corrected": 0.9246119132052222,
+      "theta": 0.9999999999999976
+     },
+     "synthetic-firm-04 FY2024": {
+      "corrected": 0.9332387748389523,
+      "theta": 1.0000000000000009
+     },
+     "synthetic-firm-04 FY2025": {
+      "corrected": 0.8784942361286615,
+      "theta": 0.9226730951353257
+     },
+     "synthetic-firm-05 FY2024": {
+      "corrected": 0.9270087317227851,
+      "theta": 0.9999999999999997
+     },
+     "synthetic-firm-05 FY2025": {
+      "corrected": 0.9160823059813186,
+      "theta": 0.970946239675408
+     },
+     "synthetic-firm-06 FY2024": {
+      "corrected": 0.867294184920804,
+      "theta": 0.8917069338047529
+     },
+     "synthetic-firm-06 FY2025": {
+      "corrected": 0.8884873262406527,
+      "theta": 0.9134109850079197
+     },
+     "synthetic-firm-07 FY2024": {
+      "corrected": 0.9084527840771222,
+      "theta": 0.9471423901649472
+     },
+     "synthetic-firm-07 FY2025": {
+      "corrected": 0.9464340563871447,
+      "theta": 1.000000000000188
+     },
+     "synthetic-firm-08 FY2024": {
+      "corrected": 0.8086821260542385,
+      "theta": 0.8336373424086398
+     },
+     "synthetic-firm-08 FY2025": {
+      "corrected": 0.7916098281884594,
+      "theta": 0.8165569759413316
+     },
+     "synthetic-firm-09 FY2024": {
+      "corrected": 0.910837906002832,
+      "theta": 1.0
+     },
+     "synthetic-firm-09 FY2025": {
+      "corrected": 0.9007496329559257,
+      "theta": 0.9999999999999998
+     },
+     "synthetic-firm-10 FY2024": {
+      "corrected": 0.8961912065587117,
+      "theta": 1.0000000000000002
+     },
+     "synthetic-firm-10 FY2025": {
+      "corrected": 0.9232389844029607,
+      "theta": 1.0000000000000004
+     },
+     "synthetic-firm-11 FY2024": {
+      "corrected": 0.8010881263680795,
+      "theta": 0.8452695176174622
+     },
+     "synthetic-firm-11 FY2025": {
+      "corrected": 0.8703470448416586,
+      "theta": 1.0000000000000009
+     },
+     "synthetic-firm-12 FY2024": {
+      "corrected": 0.9489530382630029,
+      "theta": 0.9999999999999934
+     },
+     "synthetic-firm-12 FY2025": {
+      "corrected": 0.9289168444914639,
+      "theta": 1.000000000000002
+     },
+     "synthetic-firm-13 FY2024": {
+      "corrected": 0.5566307541539004,
+      "theta": 0.5768455285734702
+     },
+     "synthetic-firm-13 FY2025": {
+      "corrected": 0.5954189184851535,
+      "theta": 0.6204036697755011
+     },
+     "synthetic-firm-14 FY2024": {
+      "corrected": 0.9449854601576464,
+      "theta": 0.9999999999999831
+     },
+     "synthetic-firm-14 FY2025": {
+      "corrected": 0.927250351195184,
+      "theta": 1.000000000000045
+     },
+     "synthetic-firm-15 FY2024": {
+      "corrected": 0.9381215731626806,
+      "theta": 0.9691099639738928
+     },
+     "synthetic-firm-15 FY2025": {
+      "corrected": 0.9629926714439103,
+      "theta": 0.9937906616352061
+     },
+     "synthetic-firm-16 FY2024": {
+      "corrected": 0.6446667346826332,
+      "theta": 0.6665779505949517
+     },
+     "synthetic-firm-16 FY2025": {
+      "corrected": 0.7269199113785947,
+      "theta": 0.7563956900809338
+     },
+     "synthetic-firm-17 FY2024": {
+      "corrected": 0.9190607056321273,
+      "theta": 0.9480055848195369
+     },
+     "synthetic-firm-17 FY2025": {
+      "corrected": 0.9225845208754965,
+      "theta": 0.9576903547563091
+     },
+     "synthetic-firm-18 FY2024": {
+      "corrected": 0.7571876103562145,
+      "theta": 0.7743933144050997
+     },
+     "synthetic-firm-18 FY2025": {
+      "corrected": 0.7609017104922565,
+      "theta": 0.7778723927810557
+     },
+     "synthetic-firm-19 FY2024": {
+      "corrected": 0.8125297924406933,
+      "theta": 0.848255138813868
+     },
+     "synthetic-firm-19 FY2025": {
+      "corrected": 0.6844821948656974,
+      "theta": 0.712531671979815
+     },
+     "synthetic-firm-20 FY2024": {
+      "corrected": 0.8132951342999422,
+      "theta": 0.8475031032109369
+     },
+     "synthetic-firm-20 FY2025": {
+      "corrected": 0.9042635043663647,
+      "theta": 0.9403121938015804
+     }
+    }
+   },
+   {
+    "company": [
+     1.0112393621802804,
+     1.108654503494347
+    ],
+    "synthetic-firm-01 FY2024": [
+     0.8828472863825595,
+     0.9308018885798229
+    ],
+    "synthetic-firm-01 FY2025": [
+     0.7805725385895944,
+     0.8261438760934424
+    ],
+    "synthetic-firm-02 FY2024": [
+     0.7758356443830037,
+     0.9939479348422136
+    ],
+    "synthetic-firm-02 FY2025": [
+     0.7688746561325566,
+     0.9233793808745238
+    ],
+    "synthetic-firm-03 FY2024": [
+     0.7992282635805911,
+     0.8894602836032478
+    ],
+    "synthetic-firm-03 FY2025": [
+     0.77151680900849,
+     0.9949179751444435
+    ],
+    "synthetic-firm-04 FY2024": [
+     0.8126322208916967,
+     0.993953771723348
+    ],
+    "synthetic-firm-04 FY2025": [
+     0.7790992661087072,
+     0.9140951359798909
+    ],
+    "synthetic-firm-05 FY2024": [
+     0.7405995362418043,
+     0.9956927205872751
+    ],
+    "synthetic-firm-05 FY2025": [
+     0.7365223344642593,
+     0.9669854586139052
+    ],
+    "synthetic-firm-06 FY2024": [
+     0.8178653929400329,
+     0.8871406758843595
+    ],
+    "synthetic-firm-06 FY2025": [
+     0.8419225275385613,
+     0.9090424900966588
+    ],
+    "synthetic-firm-07 FY2024": [
+     0.840761935008953,
+     0.9405772130322237
+    ],
+    "synthetic-firm-07 FY2025": [
+     0.8844678688874006,
+     0.9955447229083798
+    ],
+    "synthetic-firm-08 FY2024": [
+     0.7776577215829746,
+     0.8307325556024503
+    ],
+    "synthetic-firm-08 FY2025": [
+     0.7599999989751393,
+     0.8114857065793672
+    ],
+    "synthetic-firm-09 FY2024": [
+     0.665335351204599,
+     0.9965766886550178
+    ],
+    "synthetic-firm-09 FY2025": [
+     0.6906975440754728,
+     0.9952536736963675
+    ],
+    "synthetic-firm-10 FY2024": [
+     0.6344008513244084,
+     0.992210512284166
+    ],
+    "synthetic-firm-10 FY2025": [
+     0.7621874323075959,
+     0.9940433728416219
+    ],
+    "synthetic-firm-11 FY2024": [
+     0.6822491648231621,
+     0.8412859963929327
+    ],
+    "synthetic-firm-11 FY2025": [
+     0.266329601989577,
+     0.9939394100289408
+    ],
+    "synthetic-firm-12 FY2024": [
+     0.898477611780468,
+     0.9937500005970118
+    ],
+    "synthetic-firm-12 FY2025": [
+     0.8578487677873841,
+     0.9905544544662377
+    ],
+    "synthetic-firm-13 FY2024": [
+     0.5196097676868345,
+     0.5737954138673101
+    ],
+    "synthetic-firm-13 FY2025": [
+     0.5489762602237532,
+     0.6174667160190477
+    ],
+    "synthetic-firm-14 FY2024": [
+     0.8359640335797134,
+     0.991894491424962
+    ],
+    "synthetic-firm-14 FY2025": [
+     0.8185893895984975,
+     0.9933230275436229
+    ],
+    "synthetic-firm-15 FY2024": [
+     0.8876861771905399,
+     0.9634397412253766
+    ],
+    "synthetic-firm-15 FY2025": [
+     0.9117741891548461,
+     0.9874545014820542
+    ],
+    "synthetic-firm-16 FY2024": [
+     0.5939469128639763,
+     0.6610223778773473
+    ],
+    "synthetic-firm-16 FY2025": [
+     0.658191407271238,
+     0.7519934957192566
+    ],
+    "synthetic-firm-17 FY2024": [
+     0.8558983735844774,
+     0.9426849044574986
+    ],
+    "synthetic-firm-17 FY2025": [
+     0.8523422185189301,
+     0.9525400655260897
+    ],
+    "synthetic-firm-18 FY2024": [
+     0.7219295751925972,
+     0.770244449339196
+    ],
+    "synthetic-firm-18 FY2025": [
+     0.7291050980657687,
+     0.7739132333685966
+    ],
+    "synthetic-firm-19 FY2024": [
+     0.7512768170326668,
+     0.8431677573232582
+    ],
+    "synthetic-firm-19 FY2025": [
+     0.6214391234824694,
+     0.7080076813347734
+    ],
+    "synthetic-firm-20 FY2024": [
+     0.7657317473041662,
+     0.8444772340888276
+    ],
+    "synthetic-firm-20 FY2025": [
+     0.8461746944056847,
+     0.9328475210264358
+    ]
+   },
+   [
+    "The score moves by 0.22 without synthetic-firm-10."
+   ]
+  ],
+  "M16.5/scenarios": [
+   {
+    "main": "actual",
+    "plan": false,
+    "ranges": {
+     "above_best_practice": [
+      "actual"
+     ],
+     "ceiling": [
+      36.61525987525988,
+      36.61525987525988
+     ],
+     "scenarios": [
+      "actual"
+     ],
+     "theta": [
+      1.121043475563578,
+      1.121043475563578
+     ]
+    },
+    "scenarios": {
+     "actual": {
+      "ceiling": 36.61525987525988,
+      "crossing": 36.61525987521184,
+      "room": -6.814740124740119,
+      "sales": 43.43,
+      "state": "above best practice",
+      "sweep": [
+       [
+        21.969155925127104,
+        0.7398557695320668
+       ],
+       [
+        23.7999189188877,
+        0.772373798340452
+       ],
+       [
+        25.63068191264829,
+        0.8048918271488396
+       ],
+       [
+        27.461444906408882,
+        0.8374098559572254
+       ],
+       [
+        29.292207900169473,
+        0.8699278847656101
+       ],
+       [
+        31.122970893930066,
+        0.9024459135739956
+       ],
+       [
+        32.95373388769066,
+        0.9349639423823805
+       ],
+       [
+        34.78449688145125,
+        0.9674819711907654
+       ],
+       [
+        36.61525987521184,
+        0.9999999999991507
+       ],
+       [
+        38.446022868972435,
+        1.0325180288075357
+       ]
+      ],
+      "theta": 1.121043475563578
+     }
+    },
+    "unit": "INR crore"
+   },
+   {},
+   [
+    "Actual figures: they claim more than any mix of peers achieves (rule R2)."
+   ]
+  ],
+  "M16.6/leading_group": [
+   {
+    "agreement": {
+     "dea/rdm": 0.8627243749650957,
+     "dea/sfa": 0.5314510155470993,
+     "dea/stoned": 0.7214383351146614,
+     "rdm/sfa": 0.5440384897512487,
+     "rdm/stoned": 0.7048380433723075,
+     "sfa/stoned": 0.6666666666666667
+    },
+    "company": {
+     "leading": false,
+     "scenario": "actual",
+     "scores": {
+      "dea": 1.121043475563578,
+      "rdm": null,
+      "sfa": 0.8917787623266993,
+      "stoned": 0.9037905335528971
+     },
+     "split": false,
+     "voter_count": 3,
+     "voters": [
+      "dea",
+      "sfa",
+      "stoned"
+     ],
+     "votes": 1
+    },
+    "cuts": {
+     "dea": 0.9999999999999997,
+     "rdm": 1.0,
+     "sfa": 0.8975517665548365,
+     "stoned": 0.9392428964287565
+    },
+    "leading": [
+     "synthetic-firm-02 FY2024",
+     "synthetic-firm-04 FY2024",
+     "synthetic-firm-05 FY2024",
+     "synthetic-firm-07 FY2025",
+     "synthetic-firm-09 FY2024",
+     "synthetic-firm-09 FY2025",
+     "synthetic-firm-12 FY2024",
+     "synthetic-firm-12 FY2025",
+     "synthetic-firm-14 FY2024",
+     "synthetic-firm-14 FY2025"
+    ],
+    "leading_firms": [
+     "synthetic-firm-07",
+     "synthetic-firm-09",
+     "synthetic-firm-12",
+     "synthetic-firm-14"
+    ],
+    "needed": 3,
+    "silent": {},
+    "split": [
+     "synthetic-firm-03 FY2025",
+     "synthetic-firm-05 FY2025",
+     "synthetic-firm-10 FY2024",
+     "synthetic-firm-10 FY2025",
+     "synthetic-firm-11 FY2025"
+    ],
+    "voter_count": 4,
+    "voters": [
+     "dea",
+     "rdm",
+     "sfa",
+     "stoned"
+    ],
+    "votes": {
+     "synthetic-firm-01 FY2024": 0,
+     "synthetic-firm-01 FY2025": 0,
+     "synthetic-firm-02 FY2024": 3,
+     "synthetic-firm-02 FY2025": 0,
+     "synthetic-firm-03 FY2024": 0,
+     "synthetic-firm-03 FY2025": 2,
+     "synthetic-firm-04 FY2024": 4,
+     "synthetic-firm-04 FY2025": 0,
+     "synthetic-firm-05 FY2024": 4,
+     "synthetic-firm-05 FY2025": 2,
+     "synthetic-firm-06 FY2024": 0,
+     "synthetic-firm-06 FY2025": 0,
+     "synthetic-firm-07 FY2024": 0,
+     "synthetic-firm-07 FY2025": 3,
+     "synthetic-firm-08 FY2024": 0,
+     "synthetic-firm-08 FY2025": 0,
+     "synthetic-firm-09 FY2024": 4,
+     "synthetic-firm-09 FY2025": 4,
+     "synthetic-firm-10 FY2024": 2,
+     "synthetic-firm-10 FY2025": 2,
+     "synthetic-firm-11 FY2024": 0,
+     "synthetic-firm-11 FY2025": 2,
+     "synthetic-firm-12 FY2024": 4,
+     "synthetic-firm-12 FY2025": 4,
+     "synthetic-firm-13 FY2024": 0,
+     "synthetic-firm-13 FY2025": 0,
+     "synthetic-firm-14 FY2024": 4,
+     "synthetic-firm-14 FY2025": 4,
+     "synthetic-firm-15 FY2024": 0,
+     "synthetic-firm-15 FY2025": 0,
+     "synthetic-firm-16 FY2024": 0,
+     "synthetic-firm-16 FY2025": 0,
+     "synthetic-firm-17 FY2024": 0,
+     "synthetic-firm-17 FY2025": 0,
+     "synthetic-firm-18 FY2024": 0,
+     "synthetic-firm-18 FY2025": 0,
+     "synthetic-firm-19 FY2024": 0,
+     "synthetic-firm-19 FY2025": 0,
+     "synthetic-firm-20 FY2024": 0,
+     "synthetic-firm-20 FY2025": 0
+    }
+   },
+   {},
+   []
+  ],
+  "M16.7/productivity": [
+   {
+    "dynamic": null,
+    "steps": [
+     {
+      "catch_up": 1.0292251802258645,
+      "company": null,
+      "firms": {
+       "synthetic-firm-01": {
+        "catch_up": 0.8611490682431243,
+        "frontier_shift": 1.0222336512693602,
+        "index": 0.8802955563173763
+       },
+       "synthetic-firm-02": {
+        "catch_up": 0.9791640214745037,
+        "frontier_shift": 0.9416200549733189,
+        "index": 0.9220004797287181
+       },
+       "synthetic-firm-03": {
+        "catch_up": 1.1166797953893512,
+        "frontier_shift": 0.9559050039653516,
+        "index": 1.0674398042396858
+       },
+       "synthetic-firm-04": {
+        "catch_up": 1.0000000000000004,
+        "frontier_shift": 0.8993132316425768,
+        "index": 0.8993132316425773
+       },
+       "synthetic-firm-05": {
+        "catch_up": 1.0,
+        "frontier_shift": 0.9536121188953606,
+        "index": 0.9536121188953606
+       },
+       "synthetic-firm-06": {
+        "catch_up": 1.0503626234577048,
+        "frontier_shift": 0.9873739907852546,
+        "index": 1.0371007352951036
+       },
+       "synthetic-firm-07": {
+        "catch_up": 1.0708623632126606,
+        "frontier_shift": 0.9606466969110973,
+        "index": 1.028720392066654
+       },
+       "synthetic-firm-08": {
+        "catch_up": 0.9863944704247588,
+        "frontier_shift": 0.9955954796952673,
+        "index": 0.9820498759512969
+       },
+       "synthetic-firm-09": {
+        "catch_up": 1.000000000000003,
+        "frontier_shift": 1.0055003959630613,
+        "index": 1.0055003959630644
+       },
+       "synthetic-firm-10": {
+        "catch_up": 1.0555841696392878,
+        "frontier_shift": 0.98706088964366,
+        "index": 1.0419258495779196
+       },
+       "synthetic-firm-11": {
+        "catch_up": 1.1549020524568734,
+        "frontier_shift": 0.9490213040350379,
+        "index": 1.0960266518553639
+       },
+       "synthetic-firm-12": {
+        "catch_up": 1.000000000000001,
+        "frontier_shift": 1.021763719856885,
+        "index": 1.021763719856886
+       },
+       "synthetic-firm-13": {
+        "catch_up": 1.0339639404957215,
+        "frontier_shift": 1.019659323072353,
+        "index": 1.05429097164709
+       },
+       "synthetic-firm-14": {
+        "catch_up": 1.0000000000000002,
+        "frontier_shift": 1.012719050793294,
+        "index": 1.0127190507932942
+       },
+       "synthetic-firm-15": {
+        "catch_up": 1.0722269074563124,
+        "frontier_shift": 0.9809542969863813,
+        "index": 1.0518055922136886
+       },
+       "synthetic-firm-16": {
+        "catch_up": 1.206347807281941,
+        "frontier_shift": 0.953363591878336,
+        "index": 1.1500880786048657
+       },
+       "synthetic-firm-17": {
+        "catch_up": 0.9820666939593752,
+        "frontier_shift": 1.0362320333144248,
+        "index": 1.0176489671318982
+       },
+       "synthetic-firm-18": {
+        "catch_up": 1.09275273888822,
+        "frontier_shift": 0.9904559320298485,
+        "index": 1.0823234324737017
+       },
+       "synthetic-firm-19": {
+        "catch_up": 0.8803991926708202,
+        "frontier_shift": 0.9326849517620427,
+        "index": 0.8211350785475253
+       },
+       "synthetic-firm-20": {
+        "catch_up": 1.1055461928353512,
+        "frontier_shift": 0.9612159152783246,
+        "index": 1.0626685956286992
+       }
+      },
+      "from": "FY2024",
+      "frontier_shift": 0.9777215532236981,
+      "index": 1.0062956418273727,
+      "to": "FY2025"
+     }
+    ],
+    "years": [
+     "FY2024",
+     "FY2025"
+    ]
+   },
+   {},
+   [
+    "No path over time: it needs one output, three years and a panel of moderate size.",
+    "The company's own change needs its figures for two years."
+   ]
+  ],
+  "M17.1/ratios": [
+   {
+    "company": {
+     "asset_turnover": 4.762061403508772,
+     "employee_share": 11.489753626525443,
+     "inventory_days": 58.410085194565966,
+     "materials_share": 31.47593829150357,
+     "net_margin": 31.291733824545247,
+     "operating_margin": 42.251899608565516,
+     "other_share": 12.065392585770205,
+     "payable_days": 162.34089246525235,
+     "power_share": 4.582086115588303,
+     "receivable_days": 69.33571264103155,
+     "return_on_capital": 82.06618962432917
+    },
+    "company_years": {
+     "FY2025": {
+      "asset_turnover": 4.762061403508772,
+      "employee_share": 11.489753626525443,
+      "inventory_days": 58.410085194565966,
+      "materials_share": 31.47593829150357,
+      "net_margin": 31.291733824545247,
+      "operating_margin": 42.251899608565516,
+      "other_share": 12.065392585770205,
+      "payable_days": 162.34089246525235,
+      "power_share": 4.582086115588303,
+      "receivable_days": 69.33571264103155,
+      "return_on_capital": 82.06618962432917
+     }
+    },
+    "labels": {
+     "asset_turnover": "Sales to net fixed assets",
+     "employee_share": "Employee cost to sales",
+     "inventory_days": "Inventory days",
+     "materials_share": "Material cost to sales",
+     "net_margin": "Net margin",
+     "operating_margin": "Operating margin",
+     "other_share": "Other expenses to sales",
+     "payable_days": "Payable days",
+     "power_share": "Power and fuel to sales",
+     "receivable_days": "Receivable days",
+     "return_on_capital": "Return on capital employed"
+    },
+    "peers": {
+     "synthetic-firm-01 FY2024": {
+      "asset_turnover": 3.942704863424384,
+      "employee_share": 10.206150726596823,
+      "inventory_days": 58.40740114903684,
+      "materials_share": 44.457587022642784,
+      "net_margin": 20.648867860763772,
+      "operating_margin": 28.37107130787428,
+      "other_share": 11.591753970936127,
+      "payable_days": 115.00760167236793,
+      "power_share": 4.089219330855019,
+      "receivable_days": 69.32409597837108,
+      "return_on_capital": 48.89341875364006
+     },
+     "synthetic-firm-01 FY2025": {
+      "asset_turnover": 3.5691056910569103,
+      "employee_share": 11.950236551603295,
+      "inventory_days": 58.39232521464868,
+      "materials_share": 48.48431750481864,
+      "net_margin": 17.522340984755562,
+      "operating_margin": 24.373576309794988,
+      "other_share": 12.125459961450849,
+      "payable_days": 105.39754246476328,
+      "power_share": 4.625898019975469,
+      "receivable_days": 69.32889434028387,
+      "return_on_capital": 39.30488838654987
+     },
+     "synthetic-firm-02 FY2024": {
+      "asset_turnover": 4.322551113823619,
+      "employee_share": 12.502647370278856,
+      "inventory_days": 58.389692905047646,
+      "materials_share": 38.30568302153194,
+      "net_margin": 24.10871867278503,
+      "operating_margin": 32.806212495587715,
+      "other_share": 11.493116837274973,
+      "payable_days": 133.39384445263545,
+      "power_share": 3.9957642075538296,
+      "receivable_days": 69.34098129191669,
+      "return_on_capital": 59.976768198244706
+     },
+     "synthetic-firm-02 FY2025": {
+      "asset_turnover": 4.1126259632483695,
+      "employee_share": 13.851253963678294,
+      "inventory_days": 58.395791294321135,
+      "materials_share": 42.12309022773134,
+      "net_margin": 21.382242721245316,
+      "operating_margin": 29.259152493513984,
+      "other_share": 11.703660997405592,
+      "payable_days": 121.33361847733104,
+      "power_share": 4.2014989910637075,
+      "receivable_days": 69.33842605938311,
+      "return_on_capital": 51.81214905564063
+     },
+     "synthetic-firm-03 FY2024": {
+      "asset_turnover": 3.224342444559051,
+      "employee_share": 15.507037747920664,
+      "inventory_days": 58.410508637236084,
+      "materials_share": 41.306781829814454,
+      "net_margin": 18.650031989763274,
+      "operating_margin": 26.103646833013435,
+      "other_share": 12.364043506078055,
+      "payable_days": 123.73959341723138,
+      "power_share": 4.862444017914267,
+      "receivable_days": 69.3570057581574,
+      "return_on_capital": 39.2402019716278
+     },
+     "synthetic-firm-03 FY2025": {
+      "asset_turnover": 3.4614650441422095,
+      "employee_share": 14.813538291859103,
+      "inventory_days": 58.39698076790515,
+      "materials_share": 38.99496794650858,
+      "net_margin": 19.92141724684635,
+      "operating_margin": 27.64182808299442,
+      "other_share": 11.939063900186117,
+      "payable_days": 131.04383949089623,
+      "power_share": 4.439236230785139,
+      "receivable_days": 69.34169711173917,
+      "return_on_capital": 43.648633939262
+     },
+     "synthetic-firm-04 FY2024": {
+      "asset_turnover": 4.816170212765957,
+      "employee_share": 11.556812157625021,
+      "inventory_days": 58.371620427637396,
+      "materials_share": 32.726630146669024,
+      "net_margin": 30.199681922601165,
+      "operating_margin": 40.76691995052129,
+      "other_share": 10.620250927725746,
+      "payable_days": 156.09071274298057,
+      "power_share": 3.1100901219296695,
+      "receivable_days": 69.33645520409966,
+      "return_on_capital": 79.71665514858327
+     },
+     "synthetic-firm-04 FY2025": {
+      "asset_turnover": 4.54759898904802,
+      "employee_share": 12.467580585402002,
+      "inventory_days": 58.42163764357171,
+      "materials_share": 36.49499814746203,
+      "net_margin": 26.67654686921082,
+      "operating_margin": 36.14301593182661,
+      "other_share": 11.078177102630605,
+      "payable_days": 140.0710659898477,
+      "power_share": 3.575398295665061,
+      "receivable_days": 69.3756947017414,
+      "return_on_capital": 68.21678321678323
+     },
+     "synthetic-firm-05 FY2024": {
+      "asset_turnover": 6.634541984732825,
+      "employee_share": 11.822235006472027,
+      "inventory_days": 58.42729756939451,
+      "materials_share": 38.228102977132174,
+      "net_margin": 26.96677693082123,
+      "operating_margin": 36.02761397957716,
+      "other_share": 10.268948655256724,
+      "payable_days": 133.6136192626035,
+      "power_share": 2.7613979577160936,
+      "receivable_days": 69.3463253271969,
+      "return_on_capital": 84.5426932163348
+     },
+     "synthetic-firm-05 FY2025": {
+      "asset_turnover": 6.307486631016042,
+      "employee_share": 12.420517168291648,
+      "inventory_days": 58.38349583156705,
+      "materials_share": 41.486505581461074,
+      "net_margin": 23.8519146531016,
+      "operating_margin": 31.934435495266356,
+      "other_share": 10.343365832980076,
+      "payable_days": 123.19993188010899,
+      "power_share": 2.840186519711742,
+      "receivable_days": 69.3690829447506,
+      "return_on_capital": 72.92675056469828
+     },
+     "synthetic-firm-06 FY2024": {
+      "asset_turnover": 3.6539823008849552,
+      "employee_share": 14.652458222329862,
+      "inventory_days": 58.43182368612255,
+      "materials_share": 53.911358682489706,
+      "net_margin": 11.673528699442965,
+      "operating_margin": 16.541535480745942,
+      "other_share": 11.140712036812786,
+      "payable_days": 94.77538185085355,
+      "power_share": 3.632840881569387,
+      "receivable_days": 69.30491644465972,
+      "return_on_capital": 27.1031746031746
+     },
+     "synthetic-firm-06 FY2025": {
+      "asset_turnover": 3.517730496453901,
+      "employee_share": 14.023297491039425,
+      "inventory_days": 58.38037634408602,
+      "materials_share": 53.024193548387096,
+      "net_margin": 12.948028673835125,
+      "operating_margin": 18.301971326164875,
+      "other_share": 10.954301075268816,
+      "payable_days": 96.37727080692859,
+      "power_share": 3.4498207885304657,
+      "receivable_days": 69.33691756272403,
+      "return_on_capital": 29.220314735336192
+     },
+     "synthetic-firm-07 FY2024": {
+      "asset_turnover": 5.865994236311239,
+      "employee_share": 12.687300417587815,
+      "inventory_days": 58.41255219847703,
+      "materials_share": 50.07369196757554,
+      "net_margin": 14.296241709653648,
+      "operating_margin": 19.295013510194057,
+      "other_share": 12.613608450012281,
+      "payable_days": 102.06033848417954,
+      "power_share": 5.1215917464996314,
+      "receivable_days": 69.3508965856055,
+      "return_on_capital": 42.33360280247911
+     },
+     "synthetic-firm-07 FY2025": {
+      "asset_turnover": 5.91687979539642,
+      "employee_share": 12.10287443267776,
+      "inventory_days": 58.414199265182624,
+      "materials_share": 43.30019451048195,
+      "net_margin": 20.8018154311649,
+      "operating_margin": 27.955478711908363,
+      "other_share": 12.1244867084504,
+      "payable_days": 118.05340653855754,
+      "power_share": 4.614220877458395,
+      "receivable_days": 69.33974497514588,
+      "return_on_capital": 61.65395614871306
+     },
+     "synthetic-firm-08 FY2024": {
+      "asset_turnover": 3.4876543209876543,
+      "employee_share": 11.021721641190668,
+      "inventory_days": 58.37650844730491,
+      "materials_share": 52.35720032180209,
+      "net_margin": 13.966210780370073,
+      "operating_margin": 19.694288012872086,
+      "other_share": 12.48592115848753,
+      "payable_days": 97.58758451137061,
+      "power_share": 5.00402252614642,
+      "receivable_days": 69.35880933226068,
+      "return_on_capital": 31.264367816091955
+     },
+     "synthetic-firm-08 FY2025": {
+      "asset_turnover": 3.3389562467053246,
+      "employee_share": 11.161982949163246,
+      "inventory_days": 58.37464477423429,
+      "materials_share": 55.24155352068203,
+      "net_margin": 11.035680454688979,
+      "operating_margin": 15.882538680138932,
+      "other_share": 12.64603725923587,
+      "payable_days": 92.52786510431551,
+      "power_share": 5.146826649826334,
+      "receivable_days": 69.32349226397221,
+      "return_on_capital": 24.464980544747082
+     },
+     "synthetic-firm-09 FY2024": {
+      "asset_turnover": 4.934426229508197,
+      "employee_share": 11.376891842008122,
+      "inventory_days": 58.394610557401265,
+      "materials_share": 44.60686600221484,
+      "net_margin": 22.27390180878553,
+      "operating_margin": 30.166112956810633,
+      "other_share": 10.151347360649687,
+      "payable_days": 114.53823237338631,
+      "power_share": 2.6578073089700998,
+      "receivable_days": 69.36212624584716,
+      "return_on_capital": 59.85936126574862
+     },
+     "synthetic-firm-09 FY2025": {
+      "asset_turnover": 4.576333333333333,
+      "employee_share": 10.882074440964383,
+      "inventory_days": 58.40957098113482,
+      "materials_share": 44.875810328501714,
+      "net_margin": 23.250054628887757,
+      "operating_margin": 31.57549712287858,
+      "other_share": 10.168256974288004,
+      "payable_days": 113.8662554780068,
+      "power_share": 2.6658897224852502,
+      "receivable_days": 69.336441110059,
+      "return_on_capital": 59.834368530020704
+     },
+     "synthetic-firm-10 FY2024": {
+      "asset_turnover": 6.285185185185185,
+      "employee_share": 14.496169711255158,
+      "inventory_days": 58.503241013553335,
+      "materials_share": 52.44549204478492,
+      "net_margin": 11.962286387743076,
+      "operating_margin": 16.087212728344138,
+      "other_share": 12.433706540954626,
+      "payable_days": 97.6067415730337,
+      "power_share": 4.949911608721274,
+      "receivable_days": 69.25751325869183,
+      "return_on_capital": 36.693548387096776
+     },
+     "synthetic-firm-10 FY2025": {
+      "asset_turnover": 6.5795053003533575,
+      "employee_share": 13.748657357679914,
+      "inventory_days": 58.4156820622986,
+      "materials_share": 53.11493018259935,
+      "net_margin": 12.943071965628356,
+      "operating_margin": 17.293233082706767,
+      "other_share": 12.191192266380236,
+      "payable_days": 96.32457027300302,
+      "power_share": 4.672395273899033,
+      "receivable_days": 69.39312567132116,
+      "return_on_capital": 40.40150564617315
+     },
+     "synthetic-firm-11 FY2024": {
+      "asset_turnover": 4.024294889695616,
+      "employee_share": 19.38102838109777,
+      "inventory_days": 58.40607868988966,
+      "materials_share": 60.3636111303865,
+      "net_margin": 1.8596905141905486,
+      "operating_margin": 3.2683366872527926,
+      "other_share": 13.108042467559502,
+      "payable_days": 84.67295091389815,
+      "power_share": 5.613767261119977,
+      "receivable_days": 69.34772049129135,
+      "return_on_capital": 5.707015630679753
+     },
+     "synthetic-firm-11 FY2025": {
+      "asset_turnover": 4.364601769911505,
+      "employee_share": 18.711620901401922,
+      "inventory_days": 58.401691576874065,
+      "materials_share": 54.5996987602827,
+      "net_margin": 6.4592747074498895,
+      "operating_margin": 9.257328235430425,
+      "other_share": 12.657861198007183,
+      "payable_days": 93.60265251989391,
+      "power_share": 5.155833622986908,
+      "receivable_days": 69.35465183640365,
+      "return_on_capital": 17.027171017581246
+     },
+     "synthetic-firm-12 FY2024": {
+      "asset_turnover": 4.855102040816327,
+      "employee_share": 8.897295782541683,
+      "inventory_days": 58.404091354911024,
+      "materials_share": 43.46364018495166,
+      "net_margin": 24.5201064873196,
+      "operating_margin": 33.17920694969875,
+      "other_share": 11.223203026481714,
+      "payable_days": 117.54835589941973,
+      "power_share": 3.7270561860725793,
+      "receivable_days": 69.34846574190837,
+      "return_on_capital": 65.18029176988715
+     },
+     "synthetic-firm-12 FY2025": {
+      "asset_turnover": 5.106683804627249,
+      "employee_share": 8.98565315882205,
+      "inventory_days": 58.38346337780016,
+      "materials_share": 41.22829096400705,
+      "net_margin": 27.04505411527813,
+      "operating_margin": 36.471180468160085,
+      "other_share": 10.797885728668513,
+      "payable_days": 123.89499389499389,
+      "power_share": 3.3098414296501386,
+      "receivable_days": 69.36194311603323,
+      "return_on_capital": 73.85321100917432
+     },
+     "synthetic-firm-13 FY2024": {
+      "asset_turnover": 2.8660341555977227,
+      "employee_share": 15.717690677966102,
+      "inventory_days": 58.38453389830509,
+      "materials_share": 71.71610169491525,
+      "net_margin": -7.243114406779662,
+      "operating_margin": -5.733580508474577,
+      "other_share": 14.327330508474578,
+      "payable_days": 71.23430576070902,
+      "power_share": 6.819385593220339,
+      "receivable_days": 69.3557997881356,
+      "return_on_capital": -7.926047958996888
+     },
+     "synthetic-firm-13 FY2025": {
+      "asset_turnover": 3.0525362318840576,
+      "employee_share": 14.896142433234422,
+      "inventory_days": 58.4,
+      "materials_share": 68.99703264094956,
+      "net_margin": -4.498516320474778,
+      "operating_margin": -3.1335311572700295,
+      "other_share": 13.661721068249259,
+      "payable_days": 74.02976088078444,
+      "power_share": 6.172106824925816,
+      "receivable_days": 69.36083086053414,
+      "return_on_capital": -4.532188841201717
+     },
+     "synthetic-firm-14 FY2024": {
+      "asset_turnover": 5.040148239654107,
+      "employee_share": 10.36764705882353,
+      "inventory_days": 58.417892156862756,
+      "materials_share": 32.43872549019608,
+      "net_margin": 30.747549019607845,
+      "operating_margin": 41.43382352941177,
+      "other_share": 11.825980392156863,
+      "payable_days": 157.47261050245564,
+      "power_share": 4.325980392156863,
+      "receivable_days": 69.33210784313727,
+      "return_on_capital": 83.27586206896551
+     },
+     "synthetic-firm-14 FY2025": {
+      "asset_turnover": 5.328295042321645,
+      "employee_share": 10.416430273459662,
+      "inventory_days": 58.39668671281062,
+      "materials_share": 32.259162600703505,
+      "net_margin": 30.920231476228302,
+      "operating_margin": 41.58629297628504,
+      "other_share": 11.709973902189947,
+      "payable_days": 158.4277172001407,
+      "power_share": 4.221037104277772,
+      "receivable_days": 69.3305344377624,
+      "return_on_capital": 86.33686690223792
+     },
+     "synthetic-firm-15 FY2024": {
+      "asset_turnover": 4.1386925795053005,
+      "employee_share": 16.15795090715048,
+      "inventory_days": 58.43116328708644,
+      "materials_share": 35.58164354322306,
+      "net_margin": 23.329775880469583,
+      "operating_margin": 31.867662753468515,
+      "other_share": 11.931696905016008,
+      "payable_days": 143.6352729454109,
+      "power_share": 4.418356456776947,
+      "receivable_days": 69.33831376734258,
+      "return_on_capital": 56.66034155597723
+     },
+     "synthetic-firm-15 FY2025": {
+      "asset_turnover": 4.174236168455821,
+      "employee_share": 16.51829871414441,
+      "inventory_days": 58.41444114737883,
+      "materials_share": 33.94658753709199,
+      "net_margin": 25.024727992087044,
+      "operating_margin": 34.08506429277943,
+      "other_share": 11.671612265084075,
+      "payable_days": 150.59440559440557,
+      "power_share": 4.154302670623146,
+      "receivable_days": 69.38971315529179,
+      "return_on_capital": 60.948001414927475
+     },
+     "synthetic-firm-16 FY2024": {
+      "asset_turnover": 4.101078167115903,
+      "employee_share": 23.11863292803155,
+      "inventory_days": 58.414393690437066,
+      "materials_share": 56.04666447584621,
+      "net_margin": 0.21360499507065397,
+      "operating_margin": 1.0351626684193231,
+      "other_share": 15.248110417351297,
+      "payable_days": 91.16974494283201,
+      "power_share": 7.739073282944463,
+      "receivable_days": 69.3296089385475,
+      "return_on_capital": 1.829268292682927
+     },
+     "synthetic-firm-16 FY2025": {
+      "asset_turnover": 4.852624495289367,
+      "employee_share": 21.73068922479545,
+      "inventory_days": 58.412148107058655,
+      "materials_share": 49.90985993620857,
+      "net_margin": 7.876854805158786,
+      "operating_margin": 10.99708778255443,
+      "other_share": 13.54874497295798,
+      "payable_days": 102.43123089747151,
+      "power_share": 6.060185827208431,
+      "receivable_days": 69.345444459853,
+      "return_on_capital": 21.595860566448803
+     },
+     "synthetic-firm-17 FY2024": {
+      "asset_turnover": 4.322173913043478,
+      "employee_share": 10.431546122120512,
+      "inventory_days": 58.41615531636656,
+      "materials_share": 73.31254400965697,
+      "net_margin": 0.6035610099587567,
+      "operating_margin": 1.4787244743989538,
+      "other_share": 11.598430741374107,
+      "payable_days": 69.7145993413831,
+      "power_share": 4.104214867719546,
+      "receivable_days": 69.35771049190222,
+      "return_on_capital": 2.703199705774182
+     },
+     "synthetic-firm-17 FY2025": {
+      "asset_turnover": 4.2572680207088816,
+      "employee_share": 10.58933582787652,
+      "inventory_days": 58.38634237605239,
+      "materials_share": 69.38260056127221,
+      "net_margin": 2.806361085126286,
+      "operating_margin": 4.434050514499532,
+      "other_share": 11.262862488306828,
+      "payable_days": 73.66927329108805,
+      "power_share": 3.760523854069223,
+      "receivable_days": 69.34658559401309,
+      "return_on_capital": 8.027095681625742
+     },
+     "synthetic-firm-18 FY2024": {
+      "asset_turnover": 2.3508879363135335,
+      "employee_share": 26.048450117218025,
+      "inventory_days": 58.37718155769731,
+      "materials_share": 77.15550924719979,
+      "net_margin": -23.54779890596509,
+      "operating_margin": -21.463922896587654,
+      "other_share": 11.799947903099765,
+      "payable_days": 66.17319378798109,
+      "power_share": 4.2979942693409745,
+      "receivable_days": 69.31101849439958,
+      "return_on_capital": -25.605966438781852
+     },
+     "synthetic-firm-18 FY2025": {
+      "asset_turnover": 2.307062436028659,
+      "employee_share": 24.20141969831411,
+      "inventory_days": 58.37732919254659,
+      "materials_share": 64.61845607808341,
+      "net_margin": -8.340727595385982,
+      "operating_margin": -6.211180124223603,
+      "other_share": 11.535048802129548,
+      "payable_days": 79.06453827669068,
+      "power_share": 4.037267080745342,
+      "receivable_days": 69.38886424134871,
+      "return_on_capital": -7.306889352818372
+     },
+     "synthetic-firm-19 FY2024": {
+      "asset_turnover": 3.700994733762434,
+      "employee_share": 13.928853754940711,
+      "inventory_days": 58.4,
+      "materials_share": 38.41897233201581,
+      "net_margin": 22.798418972332016,
+      "operating_margin": 31.33596837944664,
+      "other_share": 11.683794466403162,
+      "payable_days": 133.08230452674894,
+      "power_share": 4.173913043478261,
+      "receivable_days": 69.36442687747036,
+      "return_on_capital": 51.762862366153044
+     },
+     "synthetic-firm-19 FY2025": {
+      "asset_turnover": 3.103389830508475,
+      "employee_share": 16.111414527580557,
+      "inventory_days": 58.40797378481704,
+      "materials_share": 46.75040961223375,
+      "net_margin": 12.980156562898234,
+      "operating_margin": 18.62370289459312,
+      "other_share": 12.597851811396323,
+      "payable_days": 109.3010124610592,
+      "power_share": 5.097396686692154,
+      "receivable_days": 69.37192790824686,
+      "return_on_capital": 27.258193445243805
+     },
+     "synthetic-firm-20 FY2024": {
+      "asset_turnover": 4.3591890700749225,
+      "employee_share": 14.113840865433223,
+      "inventory_days": 58.416236983115965,
+      "materials_share": 42.98857547265191,
+      "net_margin": 21.615610150642,
+      "operating_margin": 29.471236477605906,
+      "other_share": 11.839045597007381,
+      "payable_days": 118.89111006585135,
+      "power_share": 4.337276311798605,
+      "receivable_days": 69.3392983520372,
+      "return_on_capital": 54.172086972681655
+     },
+     "synthetic-firm-20 FY2025": {
+      "asset_turnover": 4.546375050627784,
+      "employee_share": 13.603563474387528,
+      "inventory_days": 58.400000000000006,
+      "materials_share": 39.57238307349666,
+      "net_margin": 23.750556792873052,
+      "operating_margin": 32.24944320712695,
+      "other_share": 11.759465478841872,
+      "payable_days": 129.0893741557857,
+      "power_share": 4.267260579064588,
+      "receivable_days": 69.35812917594654,
+      "return_on_capital": 60.86079354404842
+     }
+    },
+    "period": "FY2025",
+    "scenario": "actual",
+    "skipped": [],
+    "units": {
+     "asset_turnover": "times",
+     "employee_share": "%",
+     "inventory_days": "days",
+     "materials_share": "%",
+     "net_margin": "%",
+     "operating_margin": "%",
+     "other_share": "%",
+     "payable_days": "days",
+     "power_share": "%",
+     "receivable_days": "days",
+     "return_on_capital": "%"
+    }
+   },
+   {},
+   []
+  ],
+  "M17.2/percentiles": [
+   {
+    "band": "small",
+    "labels": {
+     "asset_turnover": "Sales to net fixed assets",
+     "employee_share": "Employee cost to sales",
+     "inventory_days": "Inventory days",
+     "materials_share": "Material cost to sales",
+     "net_margin": "Net margin",
+     "operating_margin": "Operating margin",
+     "other_share": "Other expenses to sales",
+     "payable_days": "Payable days",
+     "power_share": "Power and fuel to sales",
+     "receivable_days": "Receivable days",
+     "return_on_capital": "Return on capital employed"
+    },
+    "ratios": {
+     "asset_turnover": {
+      "better": "high",
+      "firm_years": 40,
+      "median": 4.28972096687618,
+      "peer_trend": null,
+      "percentile": 67.5,
+      "size_band": {
+       "firm_years": 13,
+       "median": 3.942704863424384,
+       "percentile": 76.92307692307692
+      },
+      "trend": null,
+      "value": 4.762061403508772
+     },
+     "employee_share": {
+      "better": "low",
+      "firm_years": 40,
+      "median": 13.67611041603372,
+      "peer_trend": null,
+      "percentile": 27.5,
+      "size_band": {
+       "firm_years": 13,
+       "median": 14.496169711255158,
+       "percentile": 7.6923076923076925
+      },
+      "trend": null,
+      "value": 11.489753626525443
+     },
+     "inventory_days": {
+      "better": "low",
+      "firm_years": 40,
+      "median": 58.402891465892544,
+      "peer_trend": null,
+      "percentile": 62.5,
+      "size_band": {
+       "firm_years": 13,
+       "median": 58.40797378481704,
+       "percentile": 53.84615384615385
+      },
+      "trend": null,
+      "value": 58.410085194565966
+     },
+     "materials_share": {
+      "better": "low",
+      "firm_years": 40,
+      "median": 44.74133816535828,
+      "peer_trend": null,
+      "percentile": 0.0,
+      "size_band": {
+       "firm_years": 13,
+       "median": 48.48431750481864,
+       "percentile": 0.0
+      },
+      "trend": null,
+      "value": 31.47593829150357
+     },
+     "net_margin": {
+      "better": "high",
+      "firm_years": 40,
+      "median": 19.285724618304812,
+      "peer_trend": null,
+      "percentile": 100.0,
+      "size_band": {
+       "firm_years": 13,
+       "median": 12.980156562898234,
+       "percentile": 100.0
+      },
+      "trend": null,
+      "value": 31.291733824545247
+     },
+     "operating_margin": {
+      "better": "high",
+      "firm_years": 40,
+      "median": 26.872737458003925,
+      "peer_trend": null,
+      "percentile": 100.0,
+      "size_band": {
+       "firm_years": 13,
+       "median": 18.62370289459312,
+       "percentile": 100.0
+      },
+      "trend": null,
+      "value": 42.251899608565516
+     },
+     "other_share": {
+      "better": "low",
+      "firm_years": 40,
+      "median": 11.77970669097082,
+      "peer_trend": null,
+      "percentile": 62.5,
+      "size_band": {
+       "firm_years": 13,
+       "median": 11.671612265084075,
+       "percentile": 69.23076923076923
+      },
+      "trend": null,
+      "value": 12.065392585770205
+     },
+     "payable_days": {
+      "better": "none",
+      "firm_years": 40,
+      "median": 114.20224392569656,
+      "peer_trend": null,
+      "percentile": 100.0,
+      "size_band": {
+       "firm_years": 13,
+       "median": 105.39754246476328,
+       "percentile": 100.0
+      },
+      "trend": null,
+      "value": 162.34089246525235
+     },
+     "power_share": {
+      "better": "low",
+      "firm_years": 40,
+      "median": 4.282627424202781,
+      "peer_trend": null,
+      "percentile": 62.5,
+      "size_band": {
+       "firm_years": 13,
+       "median": 4.154302670623146,
+       "percentile": 69.23076923076923
+      },
+      "trend": null,
+      "value": 4.582086115588303
+     },
+     "receivable_days": {
+      "better": "low",
+      "firm_years": 40,
+      "median": 69.346455460605,
+      "peer_trend": null,
+      "percentile": 22.5,
+      "size_band": {
+       "firm_years": 13,
+       "median": 69.33691756272403,
+       "percentile": 38.46153846153846
+      },
+      "trend": null,
+      "value": 69.33571264103155
+     },
+     "return_on_capital": {
+      "better": "high",
+      "firm_years": 40,
+      "median": 42.99111837087055,
+      "peer_trend": null,
+      "percentile": 92.5,
+      "size_band": {
+       "firm_years": 13,
+       "median": 39.30488838654987,
+       "percentile": 100.0
+      },
+      "trend": null,
+      "value": 82.06618962432917
+     }
+    },
+    "units": {
+     "asset_turnover": "times",
+     "employee_share": "%",
+     "inventory_days": "days",
+     "materials_share": "%",
+     "net_margin": "%",
+     "operating_margin": "%",
+     "other_share": "%",
+     "payable_days": "days",
+     "power_share": "%",
+     "receivable_days": "days",
+     "return_on_capital": "%"
+    }
+   },
+   {},
+   []
+  ],
+  "M17.3/cost_bridge": [
+   {
+    "capital_gap": 0.008657772671835401,
+    "company_total": 0.6854708726686622,
+    "composite": {
+     "synthetic-firm-04 FY2024": 0.6678445229681916,
+     "synthetic-firm-10 FY2024": 0.3321554770318041
+    },
+    "composite_sales": 43.42999999999968,
+    "lines": [
+     {
+      "company": 0.3147593829150357,
+      "from_output": -2.464588518055658e-15,
+      "from_use": -0.03809956967427979,
+      "gap": -0.03809956967428224,
+      "kind": "cost",
+      "label": "cost of materials consumed",
+      "line": "materials_cost",
+      "peer": 0.35285895258931793
+     },
+     {
+      "company": 0.11489753626525444,
+      "from_output": -8.648732373186398e-16,
+      "from_use": -0.0044855089502696685,
+      "gap": -0.004485508950270528,
+      "kind": "cost",
+      "label": "employee cost",
+      "line": "employee_cost",
+      "peer": 0.11938304521552497
+     },
+     {
+      "company": 0.20999309233248906,
+      "from_output": -1.5184653078506655e-15,
+      "from_use": 0.008657772671836901,
+      "gap": 0.008657772671835401,
+      "kind": "capital",
+      "label": "net fixed assets",
+      "line": "net_fixed_assets",
+      "peer": 0.20133531966065366
+     },
+     {
+      "company": 0.04582086115588303,
+      "from_output": -2.927804372127826e-16,
+      "from_use": 0.012332098523354117,
+      "gap": 0.012332098523353825,
+      "kind": "cost",
+      "label": "power and fuel",
+      "line": "power_fuel",
+      "peer": 0.03348876263252921
+     }
+    ],
+    "peer_total": 0.7070660800980257,
+    "period": "FY2025",
+    "running_cost_gap": -0.030252980101198944,
+    "scale_effect": 0.050422485408362694,
+    "scenario": "actual",
+    "total": -0.021595207429363494,
+    "unit": "per rupee of sales"
+   },
+   {},
+   []
+  ],
+  "M17.4/financial_health": [
+   {
+    "company": {
+     "cash_conversion": 72.92644757433489,
+     "debt_to_ebitda": 0.2853416797078768,
+     "debt_to_equity": 0.32386027235050324,
+     "interest_cover": 27.803030303030305,
+     "margin_volatility": null
+    },
+    "labels": {
+     "cash_conversion": "Operating cash flow to EBITDA",
+     "debt_to_ebitda": "Borrowings to EBITDA",
+     "debt_to_equity": "Borrowings to equity",
+     "interest_cover": "Interest cover",
+     "margin_volatility": "Margin volatility"
+    },
+    "peer_count": {
+     "cash_conversion": 18,
+     "debt_to_ebitda": 18,
+     "debt_to_equity": 20,
+     "interest_cover": 20,
+     "margin_volatility": 0
+    },
+    "peer_median": {
+     "cash_conversion": 71.4752877221807,
+     "debt_to_ebitda": 0.47685411422246987,
+     "debt_to_equity": 0.3405378021488272,
+     "interest_cover": 14.68907284768212,
+     "margin_volatility": null
+    },
+    "peers": {
+     "synthetic-firm-01": {
+      "cash_conversion": 70.814332247557,
+      "debt_to_ebitda": 0.6247557003257329,
+      "debt_to_equity": 0.37170542635658915,
+      "interest_cover": 12.095652173913045,
+      "margin_volatility": null
+     },
+     "synthetic-firm-02": {
+      "cash_conversion": 71.76901924839596,
+      "debt_to_ebitda": 0.4637946837763519,
+      "debt_to_equity": 0.34824501032346866,
+      "interest_cover": 16.707818930041153,
+      "margin_volatility": null
+     },
+     "synthetic-firm-03": {
+      "cash_conversion": 71.16480510599497,
+      "debt_to_ebitda": 0.5730567586049692,
+      "debt_to_equity": 0.3767420950097407,
+      "interest_cover": 13.27814569536424,
+      "margin_volatility": null
+     },
+     "synthetic-firm-04": {
+      "cash_conversion": 72.54616132167152,
+      "debt_to_ebitda": 0.34596695821185613,
+      "debt_to_equity": 0.33147113594040967,
+      "interest_cover": 22.952941176470592,
+      "margin_volatility": null
+     },
+     "synthetic-firm-05": {
+      "cash_conversion": 72.76577721304531,
+      "debt_to_ebitda": 0.2850487081745023,
+      "debt_to_equity": 0.2774113767518549,
+      "interest_cover": 27.901234567901234,
+      "margin_volatility": null
+     },
+     "synthetic-firm-06": {
+      "cash_conversion": 69.4951664876477,
+      "debt_to_ebitda": 0.8174006444683136,
+      "debt_to_equity": 0.37395577395577395,
+      "interest_cover": 8.978021978021978,
+      "margin_volatility": null
+     },
+     "synthetic-firm-07": {
+      "cash_conversion": 72.32404692082112,
+      "debt_to_ebitda": 0.34384164222873903,
+      "debt_to_equity": 0.2879066912216084,
+      "interest_cover": 22.893805309734518,
+      "margin_volatility": null
+     },
+     "synthetic-firm-08": {
+      "cash_conversion": 68.56414613423959,
+      "debt_to_ebitda": 0.9668649107901446,
+      "debt_to_equity": 0.3826496301277741,
+      "interest_cover": 7.343065693430657,
+      "margin_volatility": null
+     },
+     "synthetic-firm-09": {
+      "cash_conversion": 72.20412595005428,
+      "debt_to_ebitda": 0.3908794788273615,
+      "debt_to_equity": 0.3305785123966942,
+      "interest_cover": 20.069444444444443,
+      "margin_volatility": null
+     },
+     "synthetic-firm-10": {
+      "cash_conversion": 71.18155619596543,
+      "debt_to_ebitda": 0.48991354466858783,
+      "debt_to_equity": 0.2711323763955343,
+      "interest_cover": 16.1,
+      "margin_volatility": null
+     },
+     "synthetic-firm-11": {
+      "cash_conversion": 66.42784032753327,
+      "debt_to_ebitda": 1.214431934493347,
+      "debt_to_equity": 0.3384198516828294,
+      "interest_cover": 5.607017543859649,
+      "margin_volatility": null
+     },
+     "synthetic-firm-12": {
+      "cash_conversion": 72.74522712310731,
+      "debt_to_ebitda": 0.3074391046741277,
+      "debt_to_equity": 0.31237458193979933,
+      "interest_cover": 25.874999999999996,
+      "margin_volatility": null
+     },
+     "synthetic-firm-13": {
+      "cash_conversion": null,
+      "debt_to_ebitda": null,
+      "debt_to_equity": 0.3972175581674262,
+      "interest_cover": -1.3266331658291457,
+      "margin_volatility": null
+     },
+     "synthetic-firm-14": {
+      "cash_conversion": 73.046670162559,
+      "debt_to_ebitda": 0.26035658101730463,
+      "debt_to_equity": 0.305350553505535,
+      "interest_cover": 30.798319327731093,
+      "margin_volatility": null
+     },
+     "synthetic-firm-15": {
+      "cash_conversion": 72.21615720524018,
+      "debt_to_ebitda": 0.3962882096069869,
+      "debt_to_equity": 0.34554973821989526,
+      "interest_cover": 19.804597701149426,
+      "margin_volatility": null
+     },
+     "synthetic-firm-16": {
+      "cash_conversion": 67.96116504854369,
+      "debt_to_ebitda": 0.9622437971952535,
+      "debt_to_equity": 0.320863309352518,
+      "interest_cover": 7.411214953271028,
+      "margin_volatility": null
+     },
+     "synthetic-firm-17": {
+      "cash_conversion": 59.85714285714287,
+      "debt_to_ebitda": 2.152857142857143,
+      "debt_to_equity": 0.34265575261482495,
+      "interest_cover": 2.6187845303867405,
+      "margin_volatility": null
+     },
+     "synthetic-firm-18": {
+      "cash_conversion": null,
+      "debt_to_ebitda": null,
+      "debt_to_equity": 0.4406015037593985,
+      "interest_cover": -1.9858156028368794,
+      "margin_volatility": null
+     },
+     "synthetic-firm-19": {
+      "cash_conversion": 69.12013536379018,
+      "debt_to_ebitda": 0.898477157360406,
+      "debt_to_equity": 0.3946488294314381,
+      "interest_cover": 8.05511811023622,
+      "margin_volatility": null
+     },
+     "synthetic-firm-20": {
+      "cash_conversion": 72.25403435710567,
+      "debt_to_ebitda": 0.38547631441957314,
+      "debt_to_equity": 0.33154242220729796,
+      "interest_cover": 20.337078651685395,
+      "margin_volatility": null
+     }
+    },
+    "skipped": [
+     "margin_volatility"
+    ]
+   },
+   {},
+   [
+    "Margin volatility is left out: a figure is missing."
+   ]
+  ],
+  "M18.1/maturity": [
+   {
+    "approved": false,
+    "firms": {
+     "company": {
+      "coverage": 0.5,
+      "evidence": {
+       "heat_treatment": "116129b534736ee8dd82b50a347c1a5cc9bf205d",
+       "inline_inspection": "1ba5a036587f4ee2e58b700c7f81af385a19d514",
+       "raceway_super_finishing": "866729326ccbf6a429d6ed5187a0cd8ff3761fe1"
+      },
+      "high": 0.7,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": 2,
+       "inline_inspection": 1,
+       "raceway_super_finishing": 2,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0.2
+     },
+     "synthetic-firm-01": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-02": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-03": {
+      "coverage": 0.4,
+      "evidence": {
+       "inline_inspection": "55be573169ddf1838ee5ab8298c2c1a1e65f0957",
+       "raceway_super_finishing": "4b7cdc21cff30f38be0ea3be65e7f00f8a97df7f"
+      },
+      "high": 0.85,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": 3,
+       "raceway_super_finishing": 2,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0.25
+     },
+     "synthetic-firm-04": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-05": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-06": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-07": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-08": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-09": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-10": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-11": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-12": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-13": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-14": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-15": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-16": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-17": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-18": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-19": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     },
+     "synthetic-firm-20": {
+      "coverage": 0,
+      "evidence": {},
+      "high": 1.0,
+      "levels": {
+       "ceramic_hybrid_balls": null,
+       "digital_production": null,
+       "heat_treatment": null,
+       "inline_inspection": null,
+       "raceway_super_finishing": null,
+       "seals_and_coatings": null,
+       "sensor_bearings": null
+      },
+      "low": 0
+     }
+    },
+    "label": "unapproved list",
+    "names": {
+     "ceramic_hybrid_balls": "ceramic (hybrid) rolling elements",
+     "digital_production": "digital production control",
+     "heat_treatment": "heat treatment",
+     "inline_inspection": "in-line automated inspection",
+     "raceway_super_finishing": "raceway super-finishing",
+     "seals_and_coatings": "low-friction seals and coatings",
+     "sensor_bearings": "sensor-equipped bearings"
+    },
+    "weights": {
+     "ceramic_hybrid_balls": 0.15,
+     "digital_production": 0.1,
+     "heat_treatment": 0.1,
+     "inline_inspection": 0.2,
+     "raceway_super_finishing": 0.2,
+     "seals_and_coatings": 0.15,
+     "sensor_bearings": 0.1
+    }
+   },
+   {
+    "company": [
+     0.2,
+     0.7
+    ],
+    "synthetic-firm-01": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-02": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-03": [
+     0.25,
+     0.85
+    ],
+    "synthetic-firm-04": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-05": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-06": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-07": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-08": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-09": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-10": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-11": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-12": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-13": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-14": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-15": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-16": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-17": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-18": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-19": [
+     0.0,
+     1.0
+    ],
+    "synthetic-firm-20": [
+     0.0,
+     1.0
+    ]
+   },
+   [
+    "The capability list and its weights are not approved yet."
+   ]
+  ],
+  "M18.2/capability_gaps": [
+   {
+    "against": {
+     "synthetic-firm-02": "not separable",
+     "synthetic-firm-03": "not separable",
+     "synthetic-firm-09": "not separable",
+     "synthetic-firm-11": "not separable",
+     "synthetic-firm-20": "not separable"
+    },
+    "company": {
+     "coverage": 0.5,
+     "high": 0.7,
+     "low": 0.2
+    },
+    "evidence": [
+     {
+      "capability": "inline_inspection",
+      "firm": "synthetic-firm-03",
+      "quote": "The company uses in-line automated inspection across all its plants or main product lines.",
+      "record": "55be573169ddf1838ee5ab8298c2c1a1e65f0957",
+      "source": "Synthetic Firm 03, p. 1"
+     }
+    ],
+    "gaps": [
+     {
+      "capability": "inline_inspection",
+      "company": 1,
+      "firm": "synthetic-firm-03",
+      "leader": 3,
+      "state": "behind",
+      "weighted": 0.1
+     }
+    ],
+    "label": "unapproved list",
+    "leaders_known": true,
+    "names": {
+     "ceramic_hybrid_balls": "ceramic (hybrid) rolling elements",
+     "digital_production": "digital production control",
+     "heat_treatment": "heat treatment",
+     "inline_inspection": "in-line automated inspection",
+     "raceway_super_finishing": "raceway super-finishing",
+     "seals_and_coatings": "low-friction seals and coatings",
+     "sensor_bearings": "sensor-equipped bearings"
+    }
+   },
+   {},
+   [
+    "The capability list and its weights are not approved yet."
+   ]
+  ],
+  "M18.5/technology_efficiency": [
+   {
+    "caveat": "The map shows association only. It does not show that technology is the reason for a cost gap.",
+    "correlation": null,
+    "points": [
+     {
+      "coverage": 0.5,
+      "firm": "company",
+      "high": 0.7,
+      "low": 0.2,
+      "score": 1.121043475563578
+     },
+     {
+      "coverage": 0.4,
+      "firm": "synthetic-firm-03",
+      "high": 0.85,
+      "low": 0.25,
+      "score": 0.9999999999999976
+     }
+    ]
+   },
+   {},
+   [
+    "The map shows association only. It does not show that technology is the reason for a cost gap.",
+    "Too few firms with technology evidence for a correlation."
+   ]
+  ],
+  "M19.2/strategic_groups": [
+   {
+    "bic": {
+     "1": 313.74996345189015,
+     "2": 318.11935647322576,
+     "3": 330.46109925697243,
+     "4": 342.21057032880003
+    },
+    "company": {
+     "distance": 2.34943573074748,
+     "distance_to_next": null,
+     "group": 0,
+     "next_group": null
+    },
+    "groups": [
+     {
+      "firms": [
+       "synthetic-firm-01",
+       "synthetic-firm-02",
+       "synthetic-firm-03",
+       "synthetic-firm-04",
+       "synthetic-firm-05",
+       "synthetic-firm-06",
+       "synthetic-firm-07",
+       "synthetic-firm-08",
+       "synthetic-firm-09",
+       "synthetic-firm-10",
+       "synthetic-firm-11",
+       "synthetic-firm-12",
+       "synthetic-firm-13",
+       "synthetic-firm-14",
+       "synthetic-firm-15",
+       "synthetic-firm-16",
+       "synthetic-firm-17",
+       "synthetic-firm-18",
+       "synthetic-firm-19",
+       "synthetic-firm-20"
+      ],
+      "id": 0,
+      "label": "one group of similar firms"
+     }
+    ],
+    "stability": null
+   },
+   {},
+   [
+    "The peers form one group; no split fits the figures better."
+   ]
+  ],
+  "M19.4/exposure": [
+   {
+    "imported": {
+     "level": "unknown",
+     "share": null
+    },
+    "largest_customer": {
+     "level": "low",
+     "share": 24.0
+    },
+    "largest_supplier": {
+     "level": "medium",
+     "share": 35.0
+    },
+    "pass_through": [
+     0.3,
+     0.9
+    ],
+    "price_shock": {
+     "high": 4.356880683613787,
+     "low": -4.0210437271891895,
+     "median": 0.029757971414440254,
+     "sources": {
+      "exchange": "assumed",
+      "material": "assumed"
+     },
+     "spreads": [
+      0.1,
+      0.05
+     ]
+    }
+   },
+   {
+    "margin_change": [
+     -4.0210437271891895,
+     4.356880683613787
+    ]
+   },
+   [
+    "The share of a cost change that customers accept is an assumption, not a measured value.",
+    "The material price swing is assumed: no series is stored.",
+    "The exchange price swing is assumed: no series is stored."
+   ]
+  ],
+  "M20.1/gap_values": [
+   {
+    "capital_total": 0.7963310340324519,
+    "gaps": [
+     {
+      "figure": 1.99,
+      "interval": [
+       0.5602370932870245,
+       0.7540932245020169
+      ],
+      "kind": "cost",
+      "label": "power and fuel",
+      "line": "power_fuel",
+      "rank": 1,
+      "raw": 0.5355830388692584,
+      "slack": 0.7764595552407749,
+      "value": 0.6272984658561233
+     },
+     {
+      "figure": 4.99,
+      "interval": [
+       -0.13298468308479577,
+       0.353116872072396
+      ],
+      "kind": "cost",
+      "label": "employee cost",
+      "line": "employee_cost",
+      "rank": 2,
+      "raw": -0.19480565371024916,
+      "slack": 0.40920128935199535,
+      "value": 0.035174236070884324
+     },
+     {
+      "figure": 13.67,
+      "interval": [
+       -1.4853070627677223,
+       -0.1536420810044335
+      ],
+      "kind": "cost",
+      "label": "cost of materials consumed",
+      "line": "materials_cost",
+      "rank": 3,
+      "raw": -1.654664310954086,
+      "slack": 0.0,
+      "value": -1.0246392421548687
+     },
+     {
+      "figure": 9.12,
+      "interval": [
+       0.4889944924092461,
+       1.3774205811935323
+      ],
+      "kind": "capital",
+      "label": "net fixed assets",
+      "line": "net_fixed_assets",
+      "rank": 4,
+      "raw": 0.37600706713787524,
+      "slack": 1.4799235642776898,
+      "value": 0.7963310340324519
+     }
+    ],
+    "period": "FY2025",
+    "raw_theta": 1.121043475563578,
+    "scenario": "actual",
+    "theta": 1.0749553212988219,
+    "unit": "INR crore",
+    "yearly_total": -0.3621665402278611
+   },
+   {
+    "employee_cost": [
+     -0.13298468308479577,
+     0.353116872072396
+    ],
+    "materials_cost": [
+     -1.4853070627677223,
+     -0.1536420810044335
+    ],
+    "net_fixed_assets": [
+     0.4889944924092461,
+     1.3774205811935323
+    ],
+    "power_fuel": [
+     0.5602370932870245,
+     0.7540932245020169
+    ]
+   },
+   []
+  ],
+  "M20.2/levers": [
+   {
+    "certainty": {
+     "high": "The whole interval lies above zero",
+     "low": "Evidence is thin or unknown",
+     "medium": "The value is above zero but its interval reaches zero"
+    },
+    "levers": [
+     {
+      "certainty": "high",
+      "gap": "power_fuel",
+      "id": "energy_use",
+      "interval": [
+       0.5602370932870245,
+       0.7540932245020169
+      ],
+      "kind": "cost",
+      "rank": 1,
+      "raw": 0.5355830388692584,
+      "text": "Energy use of heat treatment, compressors and grinding",
+      "type": "cost",
+      "value": 0.6272984658561233
+     },
+     {
+      "certainty": "high",
+      "gap": "net_fixed_assets",
+      "id": "asset_use",
+      "interval": [
+       0.4889944924092461,
+       1.3774205811935323
+      ],
+      "kind": "capital",
+      "rank": 2,
+      "raw": 0.37600706713787524,
+      "text": "Machine utilisation and idle assets",
+      "type": "cost",
+      "value": 0.7963310340324519
+     },
+     {
+      "certainty": "medium",
+      "gap": "scale",
+      "id": "too_small",
+      "loss": 0.08577740867895978,
+      "rank": 3,
+      "text": "Volume: the plant works below the most productive size",
+      "type": "scale"
+     },
+     {
+      "certainty": "medium",
+      "gap": "inline_inspection",
+      "id": "inline_inspection",
+      "levels": [
+       1,
+       3
+      ],
+      "rank": 4,
+      "text": "In-line automated inspection",
+      "type": "technology",
+      "weight": 0.1
+     }
+    ],
+    "unit": "INR crore"
+   },
+   {},
+   [
+    "The capability list and its weights are not approved yet."
+   ]
+  ],
+  "M20.3/headroom": [
+   {
+    "limit": "practice",
+    "limit_label": "best practice",
+    "limits": {
+     "capacity": 61.16901408450704,
+     "market": null,
+     "practice": 36.61525987525988
+    },
+    "room": 0.0,
+    "sales": 43.43,
+    "scenario": "actual",
+    "unit": "INR crore",
+    "value": 36.61525987525988
+   },
+   {},
+   [
+    "The limit from the size of the market is unknown."
+   ]
+  ],
+  "M20.4/risks": [
+   {
+    "risks": [
+     {
+      "group": "execution",
+      "id": "plan_too_high",
+      "impact": 3,
+      "likelihood": 3,
+      "score": 9,
+      "text": "Some of the figures claim more output than any mix of peers achieves",
+      "topic": "scenarios"
+     },
+     {
+      "group": "market",
+      "id": "input_prices",
+      "impact": 3,
+      "likelihood": 2,
+      "score": 6,
+      "text": "A usual swing in input prices moves the margin noticeably",
+      "topic": "exposure"
+     },
+     {
+      "group": "market",
+      "id": "supplier_medium",
+      "impact": 2,
+      "likelihood": 2,
+      "score": 4,
+      "text": "One supplier covers a large part of purchases",
+      "topic": "exposure"
+     },
+     {
+      "group": "data",
+      "id": "thin_technology",
+      "impact": 2,
+      "likelihood": 2,
+      "score": 4,
+      "text": "Several of the company's own technology levels are unknown",
+      "topic": "capability_gaps"
+     },
+     {
+      "group": "data",
+      "id": "no_market_total",
+      "impact": 1,
+      "likelihood": 2,
+      "score": 2,
+      "text": "No sound market total was found, so the market share stays open",
+      "topic": "market_share"
+     }
+    ],
+    "tested": 13
+   },
+   {},
+   []
+  ]
+ }
+}

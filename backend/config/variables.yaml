@@ -1,0 +1,195 @@
+canonical_unit: INR crore
+base_currency: INR
+default_inputs: [materials_cost, employee_cost, net_fixed_assets, power_fuel]
+default_outputs: [net_sales]
+menu:
+  inputs: [materials_cost, employee_cost, net_fixed_assets, power_fuel, other_expenses]
+  outputs: [net_sales, operating_profit]
+variables:
+  net_sales:
+    label: Net sales
+    statement: profit_and_loss
+    synonyms: [Revenue from operations, Net sales, Sales, Income from operations, Net revenue, Turnover,
+      Revenue from contracts with customers, Sale of products]
+    xbrl: [RevenueFromContractWithCustomerExcludingAssessedTax, Revenues, SalesRevenueNet]
+  other_income:
+    label: Other income
+    statement: profit_and_loss
+    synonyms: [Other income, Non-operating income]
+    xbrl: [OtherNonoperatingIncomeExpense]
+  total_income:
+    label: Total income
+    statement: profit_and_loss
+    synonyms: [Total income, Total revenue]
+  materials_cost:
+    label: Cost of materials consumed
+    statement: profit_and_loss
+    synonyms: [Cost of materials consumed, Raw materials consumed, Materials consumed, Consumption of raw materials,
+      Raw material cost]
+  traded_goods:
+    label: Purchase of traded goods
+    statement: profit_and_loss
+    synonyms: [Purchases of stock-in-trade, Purchase of traded goods, Purchase of stock in trade]
+  inventory_change:
+    label: Change in inventories
+    statement: profit_and_loss
+    synonyms: ["Changes in inventories of finished goods, work-in-progress and stock-in-trade", Changes in inventories,
+      Increase decrease in stocks]
+  employee_cost:
+    label: Employee cost
+    statement: profit_and_loss
+    synonyms: [Employee benefits expense, Employee benefit expenses, Employee cost, Personnel expenses,
+      Salaries and wages, Staff costs]
+    xbrl: [LaborAndRelatedExpense]
+  finance_cost:
+    label: Finance cost
+    statement: profit_and_loss
+    synonyms: [Finance costs, Interest expense, Interest and finance charges]
+    xbrl: [InterestExpense, InterestExpenseNonoperating]
+  depreciation:
+    label: Depreciation
+    statement: profit_and_loss
+    synonyms: [Depreciation and amortisation expense, Depreciation and amortization, Depreciation]
+    xbrl: [DepreciationDepletionAndAmortization]
+  other_expenses:
+    label: Other expenses
+    statement: profit_and_loss
+    synonyms: [Other expenses, Other operating expenses]
+  total_expenses:
+    label: Total expenses
+    statement: profit_and_loss
+    synonyms: [Total expenses, Total expenditure]
+    xbrl: [CostsAndExpenses]
+  profit_before_tax:
+    label: Profit before tax
+    statement: profit_and_loss
+    synonyms: [Profit before tax, Profit before exceptional items and tax, Income before income taxes]
+    xbrl: [IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,
+      IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments]
+  tax:
+    label: Tax expense
+    statement: profit_and_loss
+    synonyms: [Tax expense, Total tax expense, Income tax expense, Provision for income taxes]
+    xbrl: [IncomeTaxExpenseBenefit]
+  net_profit:
+    label: Net profit
+    statement: profit_and_loss
+    synonyms: [Profit for the year, Profit after tax, Net profit, Net income]
+    xbrl: [NetIncomeLoss, ProfitLoss]
+  operating_profit:
+    label: Operating profit
+    statement: profit_and_loss
+    synonyms: [Operating profit, Operating income, Profit from operations, EBIT]
+    xbrl: [OperatingIncomeLoss]
+  net_fixed_assets:
+    label: Net fixed assets
+    statement: balance_sheet
+    synonyms: ["Property, plant and equipment", Net fixed assets, Net block, Tangible assets, "Property, plant and equipment, net"]
+    xbrl: [PropertyPlantAndEquipmentNet,
+      PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization]
+  inventories:
+    label: Inventories
+    statement: balance_sheet
+    synonyms: [Inventories, Inventory, Stock]
+    xbrl: [InventoryNet]
+  receivables:
+    label: Trade receivables
+    statement: balance_sheet
+    synonyms: [Trade receivables, Sundry debtors, Accounts receivable]
+    xbrl: [AccountsReceivableNetCurrent]
+  payables:
+    label: Trade payables
+    statement: balance_sheet
+    synonyms: [Trade payables, Sundry creditors, Accounts payable]
+    xbrl: [AccountsPayableCurrent]
+  cash:
+    label: Cash and equivalents
+    statement: balance_sheet
+    synonyms: [Cash and cash equivalents, Cash and bank balances]
+    xbrl: [CashAndCashEquivalentsAtCarryingValue]
+  borrowings:
+    label: Borrowings
+    statement: balance_sheet
+    synonyms: [Borrowings, Total borrowings, Total debt]
+    xbrl: [LongTermDebt]
+  equity:
+    label: Total equity
+    statement: balance_sheet
+    synonyms: [Total equity, Shareholders funds, Net worth, Total shareholders equity]
+    xbrl: [StockholdersEquity]
+  total_assets:
+    label: Total assets
+    statement: balance_sheet
+    synonyms: [Total assets]
+    xbrl: [Assets]
+  operating_cash_flow:
+    label: Operating cash flow
+    statement: cash_flow
+    synonyms: [Net cash generated from operating activities, Net cash flow from operating activities, Cash from operations]
+    xbrl: [NetCashProvidedByUsedInOperatingActivities]
+  capital_expenditure:
+    label: Capital expenditure
+    statement: cash_flow
+    synonyms: ["Purchase of property, plant and equipment", Capital expenditure, Payments for property plant and equipment]
+    xbrl: [PaymentsToAcquirePropertyPlantAndEquipment, PaymentsToAcquireProductiveAssets]
+  power_fuel:
+    label: Power and fuel
+    statement: notes
+    note: other_expenses
+    synonyms: [Power and fuel, Power fuel and water, Electricity and fuel, Energy costs]
+  stores_spares:
+    label: Stores and spares
+    statement: notes
+    note: other_expenses
+    synonyms: [Consumption of stores and spares, Stores and spare parts consumed, Stores spares and tools]
+  freight:
+    label: Freight
+    statement: notes
+    note: other_expenses
+    synonyms: [Freight and forwarding, Freight outward, Carriage outwards]
+  repairs:
+    label: Repairs
+    statement: notes
+    note: other_expenses
+    synonyms: [Repairs and maintenance, Repairs to machinery, Repairs to plant and machinery]
+  royalties:
+    label: Royalties
+    statement: notes
+    note: other_expenses
+    synonyms: [Royalty, Royalty expense, Technical know-how fees]
+  rnd_expense:
+    label: Research and development
+    statement: notes
+    note: other_expenses
+    synonyms: [Research and development, Research and development expenses]
+    xbrl: [ResearchAndDevelopmentExpense]
+  salaries_wages:
+    label: Salaries and wages
+    statement: notes
+    note: employee_cost
+    synonyms: [Salaries wages and bonus, Salaries and wages]
+  provident_fund:
+    label: Provident fund
+    statement: notes
+    note: employee_cost
+    synonyms: [Contribution to provident and other funds, Contribution to provident fund]
+  staff_welfare:
+    label: Staff welfare
+    statement: notes
+    note: employee_cost
+    synonyms: [Staff welfare expenses, Employee welfare]
+# Each identity is a signed sum that must be zero.
+identities:
+  total_income: {net_sales: 1, other_income: 1, total_income: -1}
+  total_expenses: {materials_cost: 1, traded_goods: 1, inventory_change: 1, employee_cost: 1, finance_cost: 1,
+    depreciation: 1, other_expenses: 1, total_expenses: -1}
+  profit_before_tax: {total_income: 1, total_expenses: -1, profit_before_tax: -1}
+  net_profit: {profit_before_tax: 1, tax: -1, net_profit: -1}
+optional_terms: [other_income, traded_goods, inventory_change]
+notes_identities:
+  employee_cost: {salaries_wages: 1, provident_fund: 1, staff_welfare: 1, employee_cost: -1}
+country_currency: {IN: INR, US: USD, SE: SEK, JP: JPY, DE: EUR, FR: EUR, AT: EUR, IT: EUR, GB: GBP}
+basis_preference: [standalone, consolidated, unknown]
+xbrl:
+  annual_forms: [10-K, 10-K/A, 20-F, 40-F]
+  year_days: [350, 380]

@@ -1,0 +1,15 @@
+# words: cheap first filter; claims: the text must support one of them.
+classes:
+  expansion: {words: [plant, expansion, expand, capacity, invest, capex, factory, facility], claims: [The company is expanding capacity or investing in a plant., The company is increasing its production capacity.]}
+  merger_alliance: {words: [acquire, acquisition, merger, merge, joint venture, alliance, stake, partnership], claims: ["The company is buying, merging or partnering with another firm.", The company is buying another firm., The company is forming a joint venture.]}
+  product_launch: {words: [launch, launches, introduce, unveil, new range, new product], claims: [The company is launching a new product.]}
+  quality_issue: {words: [recall, defect, fire, accident, shutdown, strike], claims: [The company is recalling a product., There was an accident at the company., Production at the company was stopped.]}
+  results: {words: [profit, revenue, results, quarter, earnings], claims: [The company is reporting financial results., The text reports the company's profit or sales.]}
+company_classes: [expansion, merger_alliance, product_launch]
+duplicate_similarity: 0.6
+max_quote_chars: 240
+publishers:
+  official: [sec.gov, pib.gov.in, europa.eu, worldbank.org]
+  established: [reuters.com, bloomberg.com, ft.com, thehindubusinessline.com, business-standard.com, economictimes.indiatimes.com, livemint.com]
+credibility: {official: 0.95, established: 0.8, other: 0.5, second_source: 0.15}
+max_age_years: 3

@@ -1,0 +1,6 @@
+from app.repository.m10_entity_graph.entity_resolver import EntityResolver
+from app.repository.m10_entity_graph.ownership_linker import OwnershipLinker
+from app.repository.m10_entity_graph.supply_chain_graph_builder import SupplyChainGraphBuilder
+from app.repository.m10_entity_graph.technology_graph_builder import TechnologyGraphBuilder
+
+AGENTS = [EntityResolver, OwnershipLinker, SupplyChainGraphBuilder, TechnologyGraphBuilder]

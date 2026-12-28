@@ -1,0 +1,134 @@
+[project]
+name = "foremanflow-backend"
+# The real version is in app/version.py. A change here would make every user fetch the packages again.
+version = "0"
+description = "ForemanFlow backend: production-frontier analysis with sourced evidence"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "langgraph",
+  "langgraph-checkpoint-sqlite",
+  "fastapi",
+  "uvicorn",
+  "sse-starlette",
+  "python-multipart",
+  "pydantic>=2",
+  "pydantic-settings",
+  "sqlalchemy>=2",
+  "aiosqlite",
+  "structlog",
+  "jinja2",
+  "pyyaml",
+  "diskcache",
+  "ollama",
+  "httpx",
+  "tenacity",
+  "aiolimiter",
+  "protego",
+  "url-normalize",
+  "trafilatura",
+  "crawl4ai",
+  "filetype",
+  "simhash",
+  "datasketch",
+  "pdfplumber",
+  "rapidocr",
+  "onnxruntime",
+  "openpyxl",
+  "lancedb",
+  "bm25s",
+  "rapidfuzz",
+  "splink",
+  "spacy",
+  "pint",
+  "quantulum3",
+  "numpy",
+  "scipy",
+  "pandas",
+  "pyarrow",
+  "cvxpy",
+  "scikit-learn",
+  "statsmodels",
+  "networkx",
+  "joblib",
+  "SALib",
+  "POT",
+  "ruptures",
+  "pymannkendall",
+  "altair",
+  "vl-convert-python",
+  "pillow",
+  "playwright",
+  "packaging",
+  "psutil>=7.2.2",
+  "clarabel>=0.11.1",
+]
+
+[dependency-groups]
+# The small models that read documents. Everything else works without them.
+models = ["docling", "gliner", "transformers", "sentence-transformers", "torch"]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "hypothesis",
+    "respx",
+    "ruff",
+    "mypy",
+    "types-PyYAML",
+    "pandas-stubs",
+    "types-networkx",
+    "pytest-xdist>=3.9.0",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev", "models"]
+environments = ["sys_platform == 'win32'"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "RUF012", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/analysis/engine/*" = ["E", "B", "RUF", "UP", "I", "F841"]
+"tests/engine/test_engine.py" = ["E", "B", "RUF", "UP", "I"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+plugins = ["pydantic.mypy"]
+exclude = ["^tests/", "^data/"]
+
+[[tool.mypy.overrides]]
+module = "app.analysis.engine.*"
+ignore_errors = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q -m 'not live and not models and not qwen'"
+markers = [
+  "live: calls a live outside source; needs real keys",
+  "models: loads the real small models",
+  "qwen: calls the local Ollama server",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["app"]
