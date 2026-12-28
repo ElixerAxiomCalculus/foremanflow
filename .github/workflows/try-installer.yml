@@ -46,6 +46,12 @@ jobs:
         run: |
           npx tauri build --config '{"bundle":{"createUpdaterArtifacts":false}}'
           mkdir -p ../made && cp src-tauri/target/release/bundle/nsis/*-setup.exe ../made/ForemanFlow-Setup.exe
+      # These machines run as administrator, where WebView2 follows only machine-wide settings.
+      - name: Let the test reach the window
+        run: |
+          $key = "HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+          New-Item -Force $key | Out-Null
+          Set-ItemProperty $key foremanflow.exe "--remote-debugging-port=9342"
       - run: node scripts/app/install.mjs ../made/ForemanFlow-Setup.exe "$env:RUNNER_TEMP\data"
         working-directory: frontend-software
         env:
@@ -76,5 +82,11 @@ jobs:
             frontend-software/src-tauri/target
           key: update-${{ runner.os }}-${{ hashFiles('frontend-software/src-tauri/Cargo.lock') }}
       - run: npm ci
+      # These machines run as administrator, where WebView2 follows only machine-wide settings.
+      - name: Let the test reach the window
+        run: |
+          $key = "HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+          New-Item -Force $key | Out-Null
+          Set-ItemProperty $key foremanflow.exe "--remote-debugging-port=9341"
       - run: node scripts/app/update.mjs "$env:RUNNER_TEMP\work" "$env:RUNNER_TEMP\data"
         working-directory: frontend-software

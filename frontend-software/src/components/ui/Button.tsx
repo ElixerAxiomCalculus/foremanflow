@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { Slot } from "radix-ui";
 
 const LOOKS = {
-  main: "bg-red text-on-red enabled:hover:bg-ink enabled:hover:text-ground [a&]:hover:bg-ink [a&]:hover:text-ground disabled:bg-line disabled:text-muted",
+  main: "heavy bg-red-key text-on-red enabled:hover:bg-ink enabled:hover:text-ground [a&]:hover:bg-ink [a&]:hover:text-ground disabled:bg-line disabled:text-muted",
   line: "border hover:border-ink disabled:opacity-50",
   plain: "text-muted hover:text-ink disabled:opacity-50",
 };

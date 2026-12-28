@@ -9,7 +9,8 @@
   --ink: #f5f5f2;
   --muted: #9a9a95;
   --red: #ff2b1c;
-  --on-red: #0a0a0a;
+  --red-key: #e0200f;
+  --on-red: #ffffff;
   --frost: rgb(23 23 23 / 0.55);
   color-scheme: dark;
 }
@@ -20,6 +21,7 @@
   --ink: #0a0a0a;
   --muted: #5e5e5a;
   --red: #d3130b;
+  --red-key: #d3130b;
   --on-red: #ffffff;
   --frost: rgb(255 255 255 / 0.55);
   color-scheme: light;
@@ -33,6 +35,7 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-red: var(--red);
+  --color-red-key: var(--red-key);
   --color-on-red: var(--on-red);
   --font-sans: "Scope One", Georgia, serif;
   --font-title: "Butterfly Kids", "Scope One", cursive;
@@ -78,6 +81,14 @@
 @utility frost {
   background: var(--frost);
   backdrop-filter: blur(14px);
+}
+/* The font has one weight, so the browser thickens it here. */
+@utility heavy {
+  font-synthesis: weight;
+  &,
+  & * {
+    font-weight: 700;
+  }
 }
 @utility title {
   font-family: var(--font-title);

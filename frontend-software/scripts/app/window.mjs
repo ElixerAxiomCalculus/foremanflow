@@ -8,6 +8,8 @@ export const results = { bad: 0 };
 export function check(name, good, more = "") {
   if (!good) results.bad++;
   console.log(`${good ? "ok  " : "FAIL"} ${name} ${more}`);
+  // GitHub shows this line beside the run, also to readers without an account.
+  if (!good && process.env.GITHUB_ACTIONS) console.log(`::error title=${name.replace(/[:,]/g, " ")}::${String(more || "no details").replace(/%/g, "%25").replace(/\r?\n/g, "%0A")}`);
 }
 
 /** Every process below one, as [id, parent, name]. */
@@ -32,7 +34,11 @@ export async function open(exe, data, port = 9333, env = {}) {
   const app = spawn(exe, [], { env: { ...process.env, FOREMANFLOW_DATA_DIR: data, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}`, ...env } });
   let browser;
   while (!browser && Date.now() - begun < 30_000) browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`).catch(() => wait(100).then(() => undefined));
-  if (!browser) throw new Error("the window did not open");
+  if (!browser) {
+    const below = app.exitCode === null ? tree(app.pid).map((r) => r[2]).join(", ") : "";
+    const port_ = powershell(`@(Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | ? { $_.CommandLine -match 'remote-debugging-port=${port}' }).Count`);
+    throw new Error(`the window did not open; exit code ${app.exitCode}; below it: ${below || "nothing"}; window processes with the test port: ${port_}`);
+  }
   const page = browser.contexts()[0].pages()[0] ?? (await browser.contexts()[0].waitForEvent("page"));
   const faults = [];
   page.on("console", (m) => m.type() === "error" && faults.push(m.text()));
