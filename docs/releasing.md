@@ -11,13 +11,32 @@ Every update is signed. The app accepts only updates that fit its public key in 
 - If someone else gets it, they could publish harmful updates. Keep it like the key of a house.
 - GitHub needs it to build a release: **Settings, Secrets and variables, Actions, New repository secret**, name `TAURI_SIGNING_PRIVATE_KEY`, value: the whole content of the key file. If the key has a password, add it as `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
 
+## Update the packages
+
+Do this in the working repository before each release. Dependabot proposes no regular updates for npm, cargo and uv, because a changed lock file also needs new licence notices, and the check *Windows shell and licences* fails without them. It still updates the GitHub Actions once a month, and its security alerts stay on. If it opens a pull request for a security problem, make the same update here by hand and close it.
+
+1. Look at the security alerts of this repository: **Security, Dependabot alerts**. They come first.
+2. Update within the allowed versions:
+
+   ```powershell
+   npm update
+   cd frontend-software/src-tauri ; cargo update ; cd ../..
+   cd backend ; uv lock --upgrade ; uv sync --frozen ; cd ..
+   ```
+
+   A new `uv.lock` makes every user fetch packages again. Leave it as it is when nothing in it needs an update.
+3. Take a new major version on its own, one package at a time, and read its notes first.
+4. Run `node scripts/notices.mjs`. It writes `THIRD_PARTY_NOTICES.md` and `THIRD_PARTY_LICENSES.txt` again and stops at an unknown licence. Never loosen this check.
+5. Run all tests, see [Building](building.md). `scripts/synthetic_figures.py` must say *Identical*. If a figure moves, find the package that moves it and keep its old version.
+6. Commit the lock files together with the two notice files. Then make the release.
+
 ## Make a release
 
 In the working repository:
 
 1. Set the version once: `node scripts/version.mjs 1.0.1`
 2. Write the entry in `CHANGELOG.md` with its date (`## 1.0.1 - 2027-01-15`), then run `node scripts/releases.mjs`.
-3. If a lock file changed, run `node scripts/notices.mjs`.
+3. Check the notices: `node scripts/notices.mjs --check`.
 4. Publish the code: `scripts/publish-foremanflow.ps1`. It copies an allow list, builds, tests, scans for secrets and shows the difference before it pushes.
 
 In this repository:

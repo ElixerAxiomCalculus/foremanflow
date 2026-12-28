@@ -4,20 +4,17 @@ updates:
     directory: /
     schedule: { interval: monthly }
     groups: { actions: { patterns: ["*"] } }
+  # A changed lock file also needs new licence notices, which only the maintainer's machine makes.
+  # So packages are updated by hand before each release, see docs/releasing.md. Security alerts stay on.
   - package-ecosystem: npm
     directory: /
     schedule: { interval: monthly }
-    # A new major version is a change of its own, made by hand.
-    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
-    groups: { npm: { patterns: ["*"], update-types: [minor, patch] } }
+    open-pull-requests-limit: 0
   - package-ecosystem: cargo
     directory: /frontend-software/src-tauri
     schedule: { interval: monthly }
-    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
-    groups: { cargo: { patterns: ["*"], update-types: [minor, patch] } }
-  # A new uv.lock makes every user fetch packages again, so only a few updates are proposed.
+    open-pull-requests-limit: 0
   - package-ecosystem: uv
     directory: /backend
-    schedule: { interval: quarterly }
-    open-pull-requests-limit: 2
-    groups: { python: { patterns: ["*"], update-types: [minor, patch] } }
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 0

@@ -12,6 +12,11 @@ from app.contracts import AnalysisResult, Problem, Result, Task
 from app.core.agent import BaseAgent, manifest
 from app.core.context import Context
 
+UNSETTLED = (
+    "SFA votes on the leading firms although its search did not settle on a best fit, "
+    "so its scores and its vote are less certain."
+)
+
 
 def fit_sfa(X: np.ndarray, y: np.ndarray, inputs: list[str]) -> dict[str, Any]:
     r = sfa_halfnormal(X, y, names=inputs)
@@ -25,6 +30,11 @@ def fit_sfa(X: np.ndarray, y: np.ndarray, inputs: list[str]) -> dict[str, Any]:
         "votes": ok and not r.wrong_skew,
         "coefficients": dict(zip(r.terms, map(float, r.beta), strict=True)),
     }
+
+
+def sfa_note(fit: dict[str, Any]) -> list[str]:
+    """A warning when SFA votes without a settled search."""
+    return [UNSETTLED] if fit["votes"] and not fit["converged"] else []
 
 
 def fit_stoned(X: np.ndarray, y: np.ndarray) -> dict[str, Any]:
@@ -79,6 +89,8 @@ class NoiseAwareEngine(BaseAgent):
             values[name] = {**fit, "peers": scores, "company": company}
             if fit["wrong_skew"]:
                 warnings.append(f"{name}: residuals have the wrong skew, so this model does not vote.")
+            if name == "sfa":
+                warnings += sfa_note(fit)
             if fit.get("solver", "optimal") != "optimal":
                 warnings.append(f"{name}: solved only approximately.")
         result = AnalysisResult(

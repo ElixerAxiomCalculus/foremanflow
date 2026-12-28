@@ -973,6 +973,12 @@
    null
   ],
   [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
    "evidence",
    "evidence",
    "Evidence",
@@ -1008,6 +1014,7 @@
   "c30": "The map shows association only. It does not show that technology is the reason for a cost gap.",
   "c31": "Too few firms with technology evidence for a correlation.",
   "c32": "Without Synthetic Firm 10, the raw cost score is 1.34.",
+  "c33": "SFA votes on the leading firms although its search did not settle on a best fit, so its scores and its vote are less certain.",
   "c4": "Synthetic Firm 04 carries a weight of 66.8% in the peer mix used for the comparison.",
   "c5": "Synthetic Firm 10 carries a weight of 33.2% in the peer mix used for the comparison.",
   "c6": "Synthetic Firm 09 belongs to the leading group of this panel, with 4 of 4 models in favour.",
@@ -1365,7 +1372,9 @@
     }
    },
    {},
-   []
+   [
+    "SFA votes on the leading firms although its search did not settle on a best fit, so its scores and its vote are less certain."
+   ]
   ],
   "M16.4/uncertainty": [
    {

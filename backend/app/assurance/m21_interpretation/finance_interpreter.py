@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from app.analysis.m16_frontier.noise_aware_engine import UNSETTLED
 from app.analysis.panel import from_profile
 from app.assurance.claim_maker import ClaimMaker, redo_reasons
 from app.contracts import AnalysisResult, ControlNote, CoverageReport, PanelSnapshot, Peer, Record, Result, Task
@@ -187,7 +188,7 @@ def confidence_claims(make: ClaimMaker, found: Found, peers: dict[str, Peer], co
         if topic in ("maturity", "capability_gaps", "levers", "envelopment"):
             continue
         for i, text in enumerate(found[topic].warnings):
-            if text not in seen and not text.startswith("The score moves"):
+            if text not in seen and text != UNSETTLED and not text.startswith("The score moves"):
                 seen.add(text)
                 make.add("note", {"note": (found[topic], f"warnings/{i}")}, [found[topic]], "high", 0.02)
     unc, group = found.get("uncertainty"), found.get("leading_group")
@@ -201,6 +202,10 @@ def confidence_claims(make: ClaimMaker, found: Found, peers: dict[str, Peer], co
     if coverage and coverage.firms_complete < coverage.firms_total:
         slots = {"complete": (coverage, "firms_complete"), "total": (coverage, "firms_total")}
         make.add("coverage", slots, [coverage], "high", 0.03)
+    noise = found.get("noise_aware")
+    if noise and UNSETTLED in noise.warnings:
+        # It comes last, so every other statement keeps its number.
+        make.add("note", {"note": (noise, f"warnings/{noise.warnings.index(UNSETTLED)}")}, [noise], "high", 0.02)
 
 
 class FinanceInterpreter(BaseAgent):
