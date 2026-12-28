@@ -16,6 +16,7 @@ from tests.fixtures.synthetic import company_body, plan_body
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan-only", action="store_true", help="a start-up that has only a plan")
     parser.add_argument("--no-qwen", action="store_true", help="template mode, without the language model")

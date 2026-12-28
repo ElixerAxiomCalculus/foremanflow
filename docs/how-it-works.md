@@ -58,7 +58,8 @@ The service has 26 modules with 125 agents and 375 sub-agents. An agent is a sma
 | --- | --- |
 | Two published DEA studies | The same scores, rank correlation 1.000 |
 | Published SFA and StoNED examples | The same results, apart from the last digits |
-| The same input twice | Identical figures |
+| The same input twice on one computer | Identical figures |
+| The same input on another kind of processor | The same leading firms and statements; the scores of SFA, one of the models, moved by up to 0.008 |
 | With and without Qwen | Identical figures |
 | Statements with a source, synthetic run | 77 of 77 figures |
 | Reading real annual reports | **not measured** |

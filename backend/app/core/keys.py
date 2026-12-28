@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import ctypes
 import os
 import subprocess
 import threading
 import uuid
+from ctypes import wintypes
 from functools import lru_cache
 from pathlib import Path
 
@@ -54,19 +56,37 @@ def user_sid() -> str:
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
+def set_rights(path: Path, rights: str) -> None:
+    """Replace the whole access list, so that no earlier entry stays."""
+    security = ctypes.WinDLL("advapi32", use_last_error=True)
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    convert = security.ConvertStringSecurityDescriptorToSecurityDescriptorW
+    convert.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, ctypes.POINTER(ctypes.c_void_p), ctypes.c_void_p]
+    convert.restype = wintypes.BOOL
+    security.SetFileSecurityW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, ctypes.c_void_p]
+    security.SetFileSecurityW.restype = wintypes.BOOL
+    kernel.LocalFree.argtypes = [ctypes.c_void_p]
+    kernel.LocalFree.restype = ctypes.c_void_p
+    descriptor = ctypes.c_void_p()
+    if not convert(rights, 1, ctypes.byref(descriptor), None):
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        if not security.SetFileSecurityW(str(path), ACCESS_LIST | NOT_INHERITED, descriptor):
+            raise ctypes.WinError(ctypes.get_last_error())
+    finally:
+        kernel.LocalFree(descriptor)
+
+
+ACCESS_LIST, NOT_INHERITED = 0x4, 0x80000000
+
+
 def only_for_me(path: Path) -> None:
     """Take every right away except those of the current Windows user."""
     if os.name != "nt":
         path.chmod(0o600)
         return
-    tool = Path(os.environ["SYSTEMROOT"]) / "System32" / "icacls.exe"
     try:
-        subprocess.run(
-            [tool, path, "/inheritance:r", "/grant:r", f"*{user_sid()}:F"],
-            capture_output=True,
-            check=True,
-            creationflags=HIDDEN,
-        )
+        set_rights(path, f"D:P(A;;FA;;;{user_sid()})")
     except (OSError, subprocess.CalledProcessError, IndexError) as error:
         raise Unavailable("The key file could not be protected, so nothing was saved") from error
 

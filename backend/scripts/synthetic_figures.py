@@ -19,6 +19,8 @@ from scripts.synthetic_run import STOPPED, application, import_industry, whole_r
 from tests.fixtures.synthetic import company_body
 
 STORED = BACKEND_ROOT / "config" / "baselines"
+# The SFA search ends on a flat top here, so another processor stops up to 0.008 away.
+SEARCHED, SEARCH_MARGIN = "sfa", 0.02
 RECORD_ID = re.compile(r"\b[0-9a-f]{32,64}\b")
 
 
@@ -62,6 +64,11 @@ def figures(models: bool) -> dict[str, Any]:
     return cleaned
 
 
+def close(old: float, new: float, path: str) -> bool:
+    margin = SEARCH_MARGIN if SEARCHED in path.split("/") else 1e-9
+    return math.isclose(old, new, rel_tol=1e-6, abs_tol=margin)
+
+
 def differences(old: Any, new: Any, path: str = "", near: bool = False) -> list[str]:
     if isinstance(old, dict) and isinstance(new, dict):
         keys = sorted(set(old) | set(new))
@@ -70,12 +77,7 @@ def differences(old: Any, new: Any, path: str = "", near: bool = False) -> list[
         return [
             d for i, (a, b) in enumerate(zip(old, new, strict=True)) for d in differences(a, b, f"{path}/{i}", near)
         ]
-    if (
-        near
-        and isinstance(old, float)
-        and isinstance(new, float)
-        and math.isclose(old, new, rel_tol=1e-6, abs_tol=1e-9)
-    ):
+    if near and isinstance(old, float) and isinstance(new, float) and close(old, new, path):
         return []
     return [] if old == new else [f"{path}: {str(old)[:80]} became {str(new)[:80]}"]
 
@@ -84,7 +86,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", action="store_true", help="use the small models")
     parser.add_argument("--store", action="store_true", help="replace the stored figures")
-    parser.add_argument("--near", action="store_true", help="accept the last digits of another processor")
+    parser.add_argument("--near", action="store_true", help="accept the small differences of another processor")
     options = parser.parse_args()
     path = STORED / f"synthetic_run_{'full' if options.models else 'basic'}.json"
     found = figures(options.models)
@@ -93,7 +95,9 @@ def main() -> int:
         print(f"Stored {len(found['results'])} results and {len(found['claims'])} claims in {path.name}")
         return 0
     changed = differences(without_ids(json.loads(path.read_text(encoding="utf-8"))), found, near=options.near)
-    print("\n".join(changed[:30]) or f"Identical: {len(found['results'])} results, {len(found['claims'])} claims")
+    more = [f"and {len(changed) - 30} more"] if len(changed) > 30 else []
+    word = "The same within the margin" if options.near else "Identical"
+    print("\n".join(changed[:30] + more) or f"{word}: {len(found['results'])} results, {len(found['claims'])} claims")
     return 1 if changed else 0
 
 

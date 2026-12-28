@@ -7,10 +7,13 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: monthly }
+    # A new major version is a change of its own, made by hand.
+    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
     groups: { npm: { patterns: ["*"], update-types: [minor, patch] } }
   - package-ecosystem: cargo
     directory: /frontend-software/src-tauri
     schedule: { interval: monthly }
+    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
     groups: { cargo: { patterns: ["*"], update-types: [minor, patch] } }
   # A new uv.lock makes every user fetch packages again, so only a few updates are proposed.
   - package-ecosystem: uv

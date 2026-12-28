@@ -234,11 +234,17 @@ def test_only_the_current_user_may_read_the_keys(tmp_path):
 
     path = tmp_path / ".env"
     path.touch()
+    # GitHub's machines give new files such entries of their own.
+    for other in ("*S-1-5-18:F", "*S-1-5-32-544:F", "*S-1-1-0:R"):
+        subprocess.run(["icacls", str(path), "/grant", other], capture_output=True, check=True)
     only_for_me(path)
+    path.write_text("still mine", encoding="utf-8")
     rights = subprocess.run(["icacls", str(path), "/save", str(tmp_path / "acl")], capture_output=True, check=True)
     assert rights.returncode == 0
     saved = (tmp_path / "acl").read_text("utf-16-le")
-    assert saved.count("(A;") == 1 and user_sid() in saved
+    # Windows shortens the built-in administrator to LA.
+    me = (user_sid(), "LA") if user_sid().endswith("-500") else (user_sid(),)
+    assert saved.count("(A;") == 1 and any(f"(A;;FA;;;{name})" in saved for name in me)
 
 
 @pytest.mark.parametrize("value", ["a\nB=1", "a\rb", "a\x00b", "a\u2028b", "${HOME}", "x" * 501])

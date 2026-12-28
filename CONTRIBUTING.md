@@ -20,7 +20,7 @@ The maintainer brings an accepted change into the working repository and publish
 ## Rules of the code
 
 - The list of modules, agents and methods in `backend/config/architecture.yaml` is the design. A change of a method needs a reason and a source.
-- The synthetic run must give the same figures before and after: `uv run python scripts/synthetic_figures.py`. If a change is meant to alter figures, say so and show the difference.
+- The synthetic run must give the same figures before and after: `uv run python scripts/synthetic_figures.py`. The stored figures come from an Intel Core processor; add `--near` if yours differs in the last digits. If a change is meant to alter figures, say so and show the difference.
 - No invented data. Test data is synthetic and says so in its name.
 - Never weaken a test to make it pass.
 - A fetched page never enters a prompt, and every request passes the check for company data.

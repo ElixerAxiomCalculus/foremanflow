@@ -2,6 +2,14 @@ name: Try the installer
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - backend/app/**
+      - backend/uv.lock
+      - frontend-software/src-tauri/**
+      - frontend-software/scripts/app/**
+      - .github/workflows/try-installer.yml
   workflow_call:
     inputs:
       artifact:

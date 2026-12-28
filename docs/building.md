@@ -42,7 +42,7 @@ In a second window: `npm run dev` in `frontend-software`, then open <http://loca
 # backend
 uv run ruff check . ; uv run ruff format --check . ; uv run mypy app
 uv run pytest -n 4
-uv run python scripts/synthetic_figures.py    # the same figures as before?
+uv run python scripts/synthetic_figures.py    # the same figures as before? --near on another processor
 
 # frontend-software
 npm run lint ; npm run types ; npm test
