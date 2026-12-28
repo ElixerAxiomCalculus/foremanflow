@@ -2,7 +2,7 @@
 
 All released versions of ForemanFlow, newest first. A version without a date is not released yet.
 
-## 1.0.0
+## 1.0.0 - 2026-12-30
 
 The first public version: the whole analysis on your own Windows computer.
 

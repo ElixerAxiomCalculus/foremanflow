@@ -82,6 +82,8 @@ dev = [
 
 [tool.uv]
 package = false
+# The app installs ready-built packages only, so nothing else may enter the lock file.
+no-build = true
 default-groups = ["dev", "models"]
 environments = ["sys_platform == 'win32'"]
 
