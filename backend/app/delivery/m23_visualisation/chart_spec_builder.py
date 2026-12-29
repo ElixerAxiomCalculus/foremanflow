@@ -80,9 +80,9 @@ def cost_bridge(rows: Rows, title: str, unit: str, style: Style) -> dict[str, An
 
 def gap_values(rows: Rows, title: str, unit: str, style: Style) -> dict[str, Any]:
     c, order = style["colours"], [r["label"] for r in rows]
-    scale = alt.Scale(domain=["Yearly cost", "One-time capital"], range=[c["peer"], c["company"]])
+    scale = alt.Scale(domain=["Yearly cost", "One-time capital"], range=[c["company"], c["peer"]])
     base = alt.Chart(alt.Data(values=rows)).encode(y=alt.Y("label:N", sort=order, title=None))
-    bars = base.mark_bar(size=20, cornerRadiusEnd=4).encode(
+    bars = base.mark_bar(size=20).encode(
         x=alt.X(
             "value:Q",
             title=f"Bias-corrected value of the gap ({unit}); line shows its range",

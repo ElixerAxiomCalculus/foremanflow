@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { accepted, type Peers, peerEdits, type Scope, scopeDraft, scopeEdits, undecided } from "@/console/run/gates";
+import { accepted, type Peers, peerEdits, type Scope, scopeDraft, scopeEdits, sortPeers, undecided } from "@/console/run/gates";
 import saved from "../fixtures/run.json";
 
 const C1 = saved.gates.C1 as unknown as Scope;
@@ -20,6 +20,16 @@ test("peers: a firm in review needs a decision, and only changes are sent", () =
   expect(undecided(review, { [first]: "include" })).toEqual([]);
   expect(peerEdits(review, { [first]: "include", [second]: "include", [third]: "exclude" })).toEqual({ include: [first], exclude: [third] });
   expect(peerEdits(review, {})).toEqual({});
+});
+
+test("peers are sorted and searched; an unknown value comes last", () => {
+  const firm = (name: string, sales: number | null, size: "large" | "medium" | "small" | null) => ({ ...C2.peers[0], firm_id: name, name, sales, size, sales_year: "FY2025" });
+  const all = [firm("Firm 10", 5, "medium"), firm("Firm 2", null, null), firm("Firm 1", 9, "large"), firm("Firm 3", 1, "small")];
+  const names = (by: "name" | "size" | "sales", down: boolean, text = "") => sortPeers(all, { by, down }, text).map((p) => p.name);
+  expect(names("name", false)).toEqual(["Firm 1", "Firm 2", "Firm 3", "Firm 10"]);
+  expect(names("sales", true)).toEqual(["Firm 1", "Firm 10", "Firm 3", "Firm 2"]);
+  expect(names("size", false)).toEqual(["Firm 3", "Firm 10", "Firm 1", "Firm 2"]);
+  expect(names("name", false, "firm 1")).toEqual(["Firm 1", "Firm 10"]);
 });
 
 test("the dashboard shows what was approved", () => {

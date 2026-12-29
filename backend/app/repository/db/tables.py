@@ -25,6 +25,7 @@ class SharedRecord(RecordColumns, Base):
     """Peer and public data, reusable between runs."""
 
     __tablename__ = "shared_records"
+    group_id: Mapped[str | None] = mapped_column(String(64), index=True)
 
 
 class CompanyRecord(RecordColumns, Base):

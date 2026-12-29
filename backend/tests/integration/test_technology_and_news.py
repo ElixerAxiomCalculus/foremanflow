@@ -5,7 +5,7 @@ from datetime import date
 
 import pytest
 
-from app.contracts import AnalysisResult, Fact, Firm, Peer, RunState, Taxonomy, TechObservation
+from app.contracts import AnalysisResult, Fact, Firm, IndustryScope, Peer, RunState, Taxonomy, TechObservation
 from app.core.runner import Job, Runner
 from app.nlp import hub as hub_file
 from app.nlp.hub import ModelHub
@@ -24,6 +24,7 @@ def desk(make_services):
     state = RunState(id="r1", run_id="r1", company_id="co1", synthetic=True, offline=True)
     services.store.save_run(state)
     services.store.add([make_profile(processes=["super finishing"], technology={"inline_inspection": 1})])
+    services.store.add([IndustryScope(product="ball bearings", company_id="co1", run_id="r1", synthetic=True)])
     for key, name in FIRMS.items():
         firm = f"synthetic-{key}"
         services.store.add(

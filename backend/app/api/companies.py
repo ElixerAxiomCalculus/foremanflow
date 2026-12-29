@@ -11,6 +11,7 @@ from app.contracts import CompanyProfile, ControlNote, Figure, RunState, new_id
 from app.core.errors import InvalidField, OutOfOrder
 from app.intake.m03_company_intake.field_validator import validate
 from app.intake.m03_company_intake.form import fields
+from app.repository.groups import group_of, own_group
 from app.repository.removal import remove_company
 
 router = APIRouter(tags=["companies"])
@@ -29,10 +30,13 @@ class CompanyIn(BaseModel):
     figures: list[Figure] = Field(default_factory=list, max_length=2000)
     technology: dict[str, int | None] = Field(default_factory=dict)
     synthetic: bool = False
+    # The peer group of the company; without one it keeps its group, or gets its own.
+    group_id: str | None = None
 
 
 class CompanySaved(BaseModel):
     company_id: str
+    group_id: str | None
     version: int
     warnings: list[dict[str, Any]]
 
@@ -95,8 +99,13 @@ def save_company(body: CompanyIn, svc: Svc, response: Response) -> CompanySaved:
             raise InvalidField("a company cannot switch between real and synthetic")
         profile = profile.model_copy(update={"version": old[-1].version + 1, "supersedes": old[-1].id})
         response.status_code = 200
+    if body.group_id:
+        group_id: str | None = group_of(svc.store, body.group_id, body.synthetic).id
+    else:
+        group_id = old[-1].group_id if old else own_group(svc.store, body.name, body.synthetic).id
+    profile = profile.model_copy(update={"group_id": group_id})
     svc.store.add([profile])
-    return CompanySaved(company_id=company_id, version=profile.version, warnings=found)
+    return CompanySaved(company_id=company_id, group_id=group_id, version=profile.version, warnings=found)
 
 
 @router.get("/companies")
@@ -115,9 +124,15 @@ def read_company(company_id: str, svc: Svc) -> CompanyProfile:
 @router.post("/chat/intake")
 def chat(body: ChatIn, svc: Svc, runs: Runs) -> ChatOut:
     """One message in; the next question and proposed fields out."""
-    synthetic = company_or_404(svc, body.company_id).synthetic if body.company_id else False
+    profile = company_or_404(svc, body.company_id) if body.company_id else None
+    synthetic = profile.synthetic if profile else False
     run_id = f"chat-{new_id()}"
-    state = RunState(run_id=run_id, company_id=body.company_id or run_id, synthetic=synthetic)
+    state = RunState(
+        run_id=run_id,
+        company_id=body.company_id or run_id,
+        synthetic=synthetic,
+        group_id=profile.group_id if profile else None,
+    )
     summary = runs.run_agent("M03.1", state, {"message": body.message})
     notes = svc.store.find(ControlNote, run_id=run_id)
     values = notes[-1].values if notes else {"question": "Please use the form.", "next": None, "proposed": []}

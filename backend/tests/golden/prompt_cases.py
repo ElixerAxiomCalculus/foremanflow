@@ -12,7 +12,7 @@ from app.contracts import Claim, ControlNote, JobPlan, Task
 from app.core.config import read_yaml
 from app.core.context import Context, Services
 from app.core.prompting import FounderMessage
-from app.delivery.m24_report.follow_up_answerer import Answer, question_router, stored_result_lookup
+from app.delivery.m24_report.follow_up_answerer import Answer, best_claims, question_router
 from tests.adversarial.test_false_claims import desk
 from tests.conftest import make_profile
 
@@ -60,13 +60,13 @@ async def wording_cases(services: Services) -> dict[str, dict[str, bool]]:
 
 
 async def question_case(services: Services, claims: list[Claim], case: dict[str, Any]) -> bool:
-    """A safe answer, or an honest call for a new run."""
+    """A safe answer, or an honest word that the report does not hold it."""
     table, question = services.config.load("rules/questions"), case["question"]
-    found = stored_result_lookup(question, claims, question_router(question, table)["sections"], table)
+    found = best_claims(question, claims, question_router(question, table), table)
     reply = await ask_for_wording(
         context(services, "M24.5"), found, NAMES, 700, Answer, [FounderMessage(text=question)], need_all=False
     )
-    return reply.value is not None and reply.value.needs_new_run == case["needs_new_run"]
+    return reply.value is not None and reply.value.not_in_report == case["not_in_report"]
 
 
 async def run_cases(services: Services) -> dict[str, dict[str, bool]]:

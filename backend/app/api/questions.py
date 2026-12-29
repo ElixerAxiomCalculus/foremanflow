@@ -31,6 +31,7 @@ class AnswerView(BaseModel):
     writer: str | None
     needs_new_run: bool
     proposal: dict[str, Any] | None
+    message: str | None
 
 
 def answer_view(svc: Services, run_id: str, note: ControlNote) -> AnswerView:
@@ -51,6 +52,7 @@ def answer_view(svc: Services, run_id: str, note: ControlNote) -> AnswerView:
         writer=best.writer if best else None,
         needs_new_run=note.values["new_run"] is not None,
         proposal=note.values["new_run"],
+        message=note.values.get("message"),
     )
 
 

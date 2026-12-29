@@ -85,7 +85,7 @@ class SimilarityRanker(BaseAgent):
             scores = await asyncio.to_thread(product_match, ctx.models, scope.product, [described[k] for k in named])
             close = dict(zip(named, map(float, scores), strict=True))
         except Unavailable:
-            problems.append(Problem(code="no_model", message="Similarity was not scored"))
+            problems.append(Problem(code="no_model", message="The likeness of the peers was not scored"))
         out: list[Record] = []
         for peer in peers:
             firm = peer.firm_id

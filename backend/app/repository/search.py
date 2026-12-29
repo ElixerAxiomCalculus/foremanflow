@@ -52,11 +52,17 @@ def metadata_filter(chunks: list[Chunk], firm_id: str | None = None, section: st
     return [c for c in chunks if firm_id in (None, c.firm_id) and section in (None, c.section)]
 
 
-def vector_search(ctx: Context, query: str, allowed: set[str], limit: int = 30) -> list[str]:
+def vector_search(
+    ctx: Context, query: str, allowed: set[str], limit: int = 30, documents: set[str] | None = None
+) -> list[str]:
     """Chunk ids by meaning."""
     vector = ctx.models.embed([query])[0]
     flag = "true" if ctx.synthetic else "false"
-    hits = open_table(ctx).search(vector).metric("cosine").where(f"synthetic = {flag}", prefilter=True)
+    inside = f"synthetic = {flag}"
+    if documents is not None:
+        # The files of another peer group must not take the places of the nearest passages.
+        inside += f" AND document_id IN ({', '.join(repr(d) for d in sorted(documents))})"
+    hits = open_table(ctx).search(vector).metric("cosine").where(inside, prefilter=True)
     return [h["id"] for h in hits.limit(limit * 4).to_list() if h["id"] in allowed][:limit]
 
 
@@ -95,7 +101,8 @@ def search(
     pool = {c.id: c for c in metadata_filter(chunks, firm_id, section)}
     lists = [keyword_search(list(pool.values()), query)]
     try:
-        lists.append(vector_search(ctx, query, set(pool)))
+        documents = {c.document_id for c in pool.values()}
+        lists.append(vector_search(ctx, query, set(pool), documents=documents) if pool else [])
         ids = fuse(lists)[:20]
         scores = ctx.models.rerank(query, [pool[i].text for i in ids])
     except Unavailable:

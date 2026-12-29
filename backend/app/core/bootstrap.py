@@ -34,14 +34,16 @@ def build_services(settings: Settings, **overrides: Any) -> Services:
     config = overrides.get("config") or Config(settings.config_dir)
     store = overrides.get("store") or open_store(settings)
     registry = overrides.get("registry") or Registry(settings.architecture_file).load()
+    qwen = overrides.get("qwen") or QwenGateway(
+        settings, PromptStore(settings.prompt_dir), settings.data_path / "cache" / "qwen"
+    )
     return Services(
         settings=settings,
         config=config,
         store=store,
         compute=overrides.get("compute") or Compute(settings.engine_workers, settings.engine_stall_seconds),
-        qwen=overrides.get("qwen")
-        or QwenGateway(settings, PromptStore(settings.prompt_dir), settings.data_path / "cache" / "qwen"),
-        models=overrides.get("models") or ModelHub(settings, config.load("models")),
+        qwen=qwen,
+        models=overrides.get("models") or ModelHub(settings, config.load("models"), qwen.release),
         fetcher=overrides.get("fetcher") or Fetcher(settings, config, store),
         registry=registry,
     )

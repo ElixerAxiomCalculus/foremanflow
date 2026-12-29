@@ -9,8 +9,7 @@ export type Values = Record<string, string>;
 
 /** Lists that the service keeps but its form does not ask for. */
 export const EXTRA: Field[] = [
-  { id: "markets", label: "Markets", kind: "list", unit: null, options: [], signed: false },
-  { id: "sites", label: "Sites", kind: "list", unit: null, options: [], signed: false },
+  { id: "sites", label: "Sites", kind: "list", unit: null, options: [], signed: false, only: null },
 ];
 const TOP_LISTS = ["products", "processes", "markets", "sites"] as const;
 const isList = (id: string): id is (typeof TOP_LISTS)[number] => (TOP_LISTS as readonly string[]).includes(id);
@@ -22,9 +21,13 @@ export const formFields = (form: Form): Field[] => [...form.groups.flatMap((g) =
 
 /** The newest saved version in the shape in which it is sent back. */
 export function toDraft(saved: Schemas["CompanyProfile"], companyId: string): Company {
-  const { name, stage, products, processes, markets, sites, attributes, figures, technology, synthetic } = saved;
-  return { company_id: companyId, name, stage, products, processes, markets, sites, attributes, figures, technology, synthetic };
+  const { name, stage, products, processes, markets, sites, attributes, figures, technology, synthetic, group_id } = saved;
+  return { company_id: companyId, name, stage, products, processes, markets, sites, attributes, figures, technology, synthetic, group_id };
 }
+
+/** A seller of software or services is not asked about machines, units and steel. */
+export const sellsServices = (company: Company) => company.attributes?.business === "services";
+export const fits = (field: Field, services: boolean) => !(field.only === "goods" && services);
 
 const figureOf = (company: Company, id: string, period: string) => company.figures?.find((f) => f.field_id === id && f.period === period);
 const everFigure = (company: Company, id: string) => company.figures?.some((f) => f.field_id === id) ?? false;

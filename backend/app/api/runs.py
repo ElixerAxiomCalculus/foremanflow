@@ -80,7 +80,7 @@ def start(
     idempotency_key: Annotated[str | None, Header(max_length=128)] = None,
 ) -> RunAccepted:
     profile = company_or_404(svc, body.company_id)
-    state = RunState(**body.model_dump(), synthetic=profile.synthetic)
+    state = RunState(**body.model_dump(), synthetic=profile.synthetic, group_id=profile.group_id)
     state = runs.create(state, idempotency_key)
     return RunAccepted(run_id=str(state.run_id), status=state.status)
 

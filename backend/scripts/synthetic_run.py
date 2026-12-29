@@ -18,6 +18,7 @@ from app.core.context import Services
 from app.core.registry import Registry
 from app.core.settings import Settings
 from app.main import create_app
+from app.repository.db.peer_groups import EXAMPLE
 from tests.doubles import fill_with_doubles
 from tests.fixtures.pdf import Sheet, pdf
 from tests.fixtures.synthetic import panel_csv
@@ -54,12 +55,20 @@ def leaflet() -> bytes:
     return pdf([sheet])
 
 
+def example_group(client: TestClient) -> str:
+    """The peer group of the synthetic example, made on first use."""
+    answer = client.post("/peer-groups", json={"name": EXAMPLE, "synthetic": True})
+    answer.raise_for_status()
+    return str(answer.json()["group_id"])
+
+
 def import_industry(client: TestClient) -> None:
+    group = example_group(client)
     files: dict[str, Any] = {"file": ("synthetic-panel.csv", panel_csv(), "text/csv")}
-    kept = client.post("/imports", files=files, data={"kind": "panel_template", "synthetic": "true"})
+    kept = client.post("/imports", files=files, data={"kind": "panel_template", "group_id": group, "synthetic": "true"})
     kept.raise_for_status()
     files = {"file": ("synthetic-leaflet.pdf", leaflet(), "application/pdf")}
-    data = {"kind": "investor_presentation", "firm": "Synthetic Firm 03", "synthetic": "true"}
+    data = {"kind": "investor_presentation", "firm": "Synthetic Firm 03", "group_id": group, "synthetic": "true"}
     client.post("/imports", files=files, data=data).raise_for_status()
 
 
@@ -97,7 +106,7 @@ def approve_all(client: TestClient, run_id: str, seconds: int = 600) -> list[str
 
 def whole_run(client: TestClient, body: dict[str, Any]) -> tuple[str, str, list[str]]:
     """Company, run and the gates passed."""
-    company = client.post("/companies", json=body)
+    company = client.post("/companies", json={"group_id": example_group(client)} | body)
     company.raise_for_status()
     company_id = str(company.json()["company_id"])
     run_id = start(client, company_id)

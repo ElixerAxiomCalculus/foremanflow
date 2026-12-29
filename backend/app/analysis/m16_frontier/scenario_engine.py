@@ -92,11 +92,9 @@ class ScenarioEngine(BaseAgent):
         warnings = []
         for name, row in rows.items():
             if row["state"] == "above best practice":
-                warnings.append(f"{SCENARIO[name]} figures: they claim more than any mix of peers achieves (rule R2).")
+                warnings.append(f"{SCENARIO[name]} figures: they claim more than any mix of peers achieves.")
             elif row["state"] != "within":
-                warnings.append(
-                    f"{SCENARIO[name]} figures: sales lie outside the peers' range, so no score is given (rule R2)."
-                )
+                warnings.append(f"{SCENARIO[name]} figures: sales lie outside the peers' range, so no score is given.")
         main = panel.main()
         values = {
             "scenarios": rows,

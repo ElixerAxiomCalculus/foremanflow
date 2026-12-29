@@ -51,6 +51,7 @@ class Context:
     synthetic: bool = False
     offline: bool = False
     seed: int = 7
+    group_id: str | None = None
 
     @property
     def config(self) -> Config:
@@ -63,6 +64,22 @@ class Context:
     @property
     def clock(self) -> Clock:
         return self.services.clock
+
+    def without_models(self) -> dict[str, list[str]]:
+        """Parts of this run that did their work without a model, by reason."""
+        out: dict[str, list[str]] = {}
+        for row in self.services.store.traces(self.run_id, kinds=("agent",)) if self.run_id else []:
+            for p in row["payload"].get("problems", []):
+                if p["code"] not in ("no_model", "qwen_fallback") or "reason" not in p.get("details", {}):
+                    continue
+                part = p["message"]
+                if p["code"] == "qwen_fallback":
+                    parts = self.config.load("report")["model_parts"]
+                    part = parts.get(p["subject"]) or parts.get(row["agent_id"])
+                known = out.setdefault(p["details"]["reason"], [])
+                if part and part not in known:
+                    known.append(part)
+        return {k: v for k, v in out.items() if v}
 
     @property
     def models(self) -> ModelHub:
@@ -100,12 +117,15 @@ class Context:
             firm_id=firm_id,
             synthetic=self.synthetic if kind is not CompanyProfile else None,
             history=history,
+            group_id=self.group_id,
         )
 
     def resolve(self, record_id: str) -> Record | None:
         """One declared record by id, never from another company."""
         record = self.services.store.get(record_id)
         if record is None or record.company_id not in (None, self.company_id):
+            return None
+        if record.record_type in SHARED and record.company_id is None and record.group_id != self.group_id:
             return None
         self.check(record.record_type, "read")
         return record
@@ -127,7 +147,7 @@ class Context:
         shared = self.services.store.table_for(record).__tablename__ == "shared_records"
         changes: dict[str, Any] = {"synthetic": self.synthetic}
         if shared and record.company_id is None:
-            changes["run_id"] = self.run_id
+            changes |= {"run_id": self.run_id, "group_id": self.group_id}
         else:
             changes |= {"company_id": self.company_id, "run_id": self.run_id}
         adopted = record.model_copy(update=changes)
@@ -153,6 +173,8 @@ def content_id(record: Record) -> str:
     """Same content gives the same id, so nothing is stored twice."""
     volatile = {"id", "created_at", "run_id", "fetched_at"}
     data = record.model_dump(mode="json", exclude=volatile)
+    if data.get("group_id") is None:
+        data.pop("group_id", None)
     if isinstance(data.get("provenance"), dict):
         data["provenance"].pop("extracted_at", None)
     return stable_hash([record.record_type, data])[:40]

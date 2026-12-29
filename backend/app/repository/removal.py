@@ -8,13 +8,15 @@ from typing import Any
 
 from sqlalchemy import text
 
-from app.contracts import PanelSnapshot, RawDocument
+from app.contracts import CompanyProfile, PanelSnapshot, RawDocument
 from app.core.context import Services
 from app.core.settings import home
 from app.repository.db.migrations import backups, make_backup, remove
 from app.repository.db.tables import CompanyRecord, RunRecord, SharedRecord
 from app.repository.vault import raw_path
 
+# Names of all peer groups; one of them may hold the name of the company.
+NAMED = "SELECT id, json_extract(payload, '$.name') FROM shared_records WHERE type = 'PeerGroup'"
 KEPT = [t.__tablename__ for t in (SharedRecord, CompanyRecord, RunRecord)]
 
 
@@ -24,6 +26,7 @@ def remove_company(services: Services, company_id: str) -> dict[str, int]:
     documents = store.find(RawDocument, company_id=company_id, history=True)
     private = [d for d in documents if d.company_id == company_id]
     # Snapshots are named after their content, so two companies may share one.
+    names = {p.name for p in store.find(CompanyProfile, company_id=company_id, history=True)}
     shots = {s.file for s in store.find(PanelSnapshot, company_id=company_id, history=True) if s.file}
     with store.engine.begin() as db:
         runs = [str(r[0]) for r in db.execute(text("SELECT id FROM runs WHERE company_id = :c"), {"c": company_id})]
@@ -46,6 +49,12 @@ def remove_company(services: Services, company_id: str) -> dict[str, int]:
         db.execute(text(f"DELETE FROM shared_records WHERE {made_from}"))
         for table, column in (("traces", "run_id"), ("done_tasks", "run_id"), ("runs", "id")):
             db.execute(text(f"DELETE FROM {table} WHERE {column} IN (SELECT id FROM gone_runs)"))
+        for group, name in list(db.execute(text(NAMED))):
+            if any(own.casefold() in str(name).casefold() for own in names):
+                plain = {"g": group, "n": f"Peer files {group[:6]}"}
+                db.execute(
+                    text("UPDATE shared_records SET payload = json_set(payload, '$.name', :n) WHERE id = :g"), plain
+                )
         for _, sql in guards:
             db.execute(text(sql))
     remove_states(settings.resolve(settings.checkpoint_db), runs)

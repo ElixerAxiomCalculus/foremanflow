@@ -13,6 +13,8 @@ import { type Code, type Scope, scopeDraft, scopeEdits } from "./gates";
 const INPUTS = ["materials_cost", "employee_cost", "net_fixed_assets", "power_fuel", "other_expenses"];
 const OUTPUTS = ["net_sales", "operating_profit"];
 const SYSTEMS = ["NIC", "HS", "NAICS", "CPC"];
+/** What the program can do for an industry; the report says the same. */
+export const SUPPORTED = "The cost comparison works for any industry with a good peer file. The technology part and the industry codes exist only for bearings and some manufacturers, so the technology part will stay empty here.";
 const wordsOf = (id: string) => id.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
 
 export function useLabels() {
@@ -88,9 +90,18 @@ interface PickProps {
   onChange: (ids: string[]) => void;
 }
 
+/** How many of the stored years of the firms have a figure, in words. */
+function known(share?: number) {
+  if (share == null) return "It is not known how many firms have this figure";
+  if (share >= 1) return "All firms have this figure";
+  if (share <= 0) return "No firm has this figure";
+  return `About ${Math.max(1, Math.min(99, Math.round(share * 100)))} percent of the yearly figures are there`;
+}
+
 function Pick({ title, usual, chosen, other, facts, onChange }: PickProps) {
   const label = useLabels();
   const [all] = useState(() => [...new Set([...usual, ...chosen])]);
+  const [details, setDetails] = useState(false);
   return (
     <fieldset>
       <legend className="text-lg">{title}</legend>
@@ -106,15 +117,21 @@ function Pick({ title, usual, chosen, other, facts, onChange }: PickProps) {
                 disabled={other.includes(id)}
                 onCheckedChange={(on) => onChange(on ? [...chosen, id] : chosen.filter((c) => c !== id))}
               />
-              <p className="figures pl-9 text-muted">
-                {share == null ? "availability unknown" : `available ${plain(share)}`}
-                {vif != null && `, overlap ${plain(vif)}`}
-              </p>
+              <p className="figures pl-9 text-muted">{known(share)}</p>
+              {details && (
+                <p className="figures pl-9 text-muted">
+                  Share of firm-years with this figure: {share == null ? "unknown" : plain(share)}
+                  {vif != null && `. Overlap with the other inputs (variance inflation factor): ${plain(vif)}`}
+                </p>
+              )}
               {facts?.dropped[id] && <p className="pl-9 text-muted">Left out by the agent: {facts.dropped[id]}</p>}
             </li>
           );
         })}
       </ul>
+      <Button look="plain" fit="tight" className="-ml-2.5 underline underline-offset-4" aria-expanded={details} onClick={() => setDetails(!details)}>
+        {details ? "Hide details" : "Details"}
+      </Button>
     </fieldset>
   );
 }
@@ -126,12 +143,15 @@ export function ScopeGate({ runId, pending, onDone }: { runId: string; pending: 
   const stop = !draft.product.trim() ? "Name the product first." : !draft.inputs.length ? "Choose an input first." : !draft.outputs.length ? "Choose an output first." : undefined;
   return (
     <GateFrame runId={runId} gate="C1" edits={{ ...scopeEdits(pending, draft) }} stop={stop} yes="Approve" onDone={onDone}>
-      {scope?.decision === "review" && (
+      {(pending.code_note ?? (scope?.decision === "review" ? "review" : null)) && (
         <p className="flex gap-2.5">
           <CircleAlert size={18} className="mt-1 shrink-0 text-red" aria-hidden />
-          Please check: the agent is not sure about the industry codes.
+          <span>
+            {pending.code_note ?? "The agent is not sure about these codes."} {draft.codes.length ? "Please check them." : "You can add one, or go on without it."}
+          </span>
         </p>
       )}
+      {pending.technology_covered === false && <Hint>{SUPPORTED}</Hint>}
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Product">{(p) => <Input {...p} value={draft.product} onChange={(e) => put({ product: e.target.value })} />}</Field>
         <dl className="grid content-end gap-1">
@@ -155,7 +175,6 @@ export function ScopeGate({ runId, pending, onDone }: { runId: string; pending: 
         <Pick title="Outputs" usual={OUTPUTS} chosen={draft.outputs} other={draft.inputs} facts={variables} onChange={(outputs) => put({ outputs })} />
       </div>
       <div className="grid gap-2">
-        <Hint>Available is the share of firm-years that have the figure; 1 means all. Overlap is the variance inflation factor.</Hint>
         {variables?.warnings.map((w) => <Hint key={w}>{w}</Hint>)}
         {(!pending.codes_reviewed || !pending.thresholds_calibrated) && <Hint>Code tables and limits are starting values that nobody has reviewed for your industry yet.</Hint>}
       </div>

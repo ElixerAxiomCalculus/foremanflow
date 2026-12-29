@@ -93,7 +93,7 @@ def support(parts: Any, pairs: list[tuple[str, str]]) -> list[float]:
 class ModelHub:
     """Loads each pinned small model on first use and lets go of idle ones when memory is short."""
 
-    def __init__(self, settings: Settings, pins: dict[str, Any]) -> None:
+    def __init__(self, settings: Settings, pins: dict[str, Any], spare: Callable[[], bool] | None = None) -> None:
         self.settings = settings
         self.pins = pins
         self.installed = installed()
@@ -104,6 +104,9 @@ class ModelHub:
         self._thread = ThreadPoolExecutor(1, thread_name_prefix="models")
         self._vectors: dict[str, np.ndarray] = {}
         self._used: dict[str, float] = {}
+        # Frees the memory of the language model; it answers whether there was something to free.
+        self.spare = spare
+        self.reason = "the model did not run"
         self.memory = {"reserve_gb": 0.0, "least_gb": 0.0, "keep_s": 0.0, "retry_s": 0.0} | pins.get("memory", {})
 
     def _pin(self, task: str) -> tuple[str, str]:
@@ -132,8 +135,10 @@ class ModelHub:
 
     def _ready(self, task: str) -> Any:
         if not self.settings.small_models_enabled:
+            self.reason = "the small models are switched off"
             raise Unavailable("small models are switched off", model=task)
         if not self.installed:
+            self.reason = "the installed size has no small models"
             raise Unavailable("small models are not installed", model=task)
         if task in self._failed and time.monotonic() - self._used[task] < self.memory["retry_s"]:
             raise Unavailable(f"{task} model is not available", reason=self._failed[task])
@@ -145,6 +150,7 @@ class ModelHub:
             except Exception as error:
                 self._used[task] = time.monotonic()
                 self._failed[task] = f"{type(error).__name__}: {error}"[:300]
+                self.reason = f"the model could not be loaded ({type(error).__name__})"
                 log.warning("model_load_failed", model=task, error=self._failed[task])
                 raise Unavailable(f"{task} model is not available") from error
         self._used[task] = time.monotonic()
@@ -182,8 +188,14 @@ class ModelHub:
             gc.collect()
             log.info("model_released", model=task)
         # Windows ends a process that loads beyond the free memory, without any message.
-        if need and (free := free_memory()) < need + self.memory["least_gb"]:
+        least = need + self.memory["least_gb"]
+        if need and free_memory() < least and self.spare and self.spare():
+            end = time.monotonic() + 10
+            while free_memory() < least and time.monotonic() < end:
+                time.sleep(0.25)
+        if need and (free := free_memory()) < least:
             log.warning("model_not_loaded", free_gb=round(free, 1), need_gb=need)
+            self.reason = f"only {free:.1f} GB of memory was free and the model needs {least:.1f} GB"
             raise Unavailable("not enough free memory for this model", free_gb=round(free, 1), need_gb=need)
 
     def trim(self) -> None:

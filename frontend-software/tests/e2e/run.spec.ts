@@ -34,24 +34,37 @@ test("a synthetic run passes all gates, with a reload in the middle", async ({ p
   for (const firm of ["03", "05", "09"]) await peers.getByRole("radiogroup", { name: `Synthetic Firm ${firm}` }).getByRole("radio", { name: "Include" }).click();
   await peers.getByRole("radio", { name: "Leave out" }).last().click();
   await expect(peers.getByText("19 of 20 firms are included.")).toBeVisible();
-  const [, figure] = (await peers.getByText(/“.+ INR crore”/).first().innerText()).match(/([\d.]+) INR crore/)!;
+  await expect(peers.getByText("Synthetic bearing example")).toBeVisible();
+  // Sorting and the search change only what is shown.
+  await peers.getByRole("button", { name: "Firm", exact: true }).click();
+  await expect(peers.getByRole("row").nth(1)).toContainText("Synthetic Firm 01");
+  await expect(peers.getByRole("row").nth(1)).toContainText(/(large|medium|small).*FY20\d\d/);
+  await peers.getByLabel("Find a firm").fill("firm 07");
+  await expect(peers.getByRole("row")).toHaveCount(2);
+  await peers.getByLabel("Find a firm").fill("");
+  await expect(peers.getByText("19 of 20 firms are included.")).toBeVisible();
   await peers.getByRole("button", { name: /synthetic-report\.pdf/ }).first().click();
-  await expect(page.getByRole("dialog").getByText(`“${figure}”`)).toBeVisible();
+  await expect(page.getByRole("dialog").getByText(/“[\d.]+”/).first()).toBeVisible();
   await page.keyboard.press("Escape");
   await peers.getByRole("button", { name: "Save changes and go on" }).click();
 
   const final = gate(page, "Final report");
   await expect(final).toBeVisible({ timeout: LONG });
-  await expect(page.getByLabel("Peers", { exact: true })).toContainText("19 firms");
-  await page.getByLabel("Your message").fill("Why is our power cost high?");
-  await page.keyboard.press("Enter");
-  await page.getByLabel("Your message").fill("A question to take back");
-  await page.keyboard.press("Enter");
-  await expect(page.getByText("Waiting for the report")).toHaveCount(2);
-  await page.getByRole("button", { name: "Remove" }).last().click();
-  await expect(page.getByText("A question to take back")).toHaveCount(0);
+  // The whole draft can be read before the decision; export and questions are still closed.
+  await expect(page.getByText("Draft", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Cost score", exact: true })).toBeVisible();
+  await expect(page.locator("figure svg[data-chart]").first()).toBeVisible();
+  await page.getByRole("region", { name: "Cost score", exact: true }).getByRole("button").click();
+  await expect(page.getByRole("dialog").getByRole("button", { name: "Result 1" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Export" })).toHaveCount(0);
+  await expect(page.getByLabel("Your message")).toHaveCount(0);
+  await expect(page.getByText("You can ask questions here when the report is released.")).toBeVisible();
   await final.getByRole("button", { name: "Release the report" }).click();
   await expect(page.getByText("Run finished")).toBeVisible({ timeout: LONG });
+  await expect(page.getByText("Draft", { exact: true })).toHaveCount(0);
+  await page.getByLabel("Your message").fill("Why is our power cost high?");
+  await page.keyboard.press("Enter");
 
   await expect(page.getByRole("heading", { name: "Cost score", exact: true })).toBeVisible();
   await expect(page.locator("figure svg[data-chart]").first()).toBeVisible();

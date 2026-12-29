@@ -23,7 +23,9 @@ from app.repository.db.tables import (
 R = TypeVar("R", bound=Record)
 Table = type[SharedRecord] | type[CompanyRecord] | type[RunRecord]
 
+EVERY = "*"
 SHARED = {
+    "PeerGroup",
     "Firm",
     "RawDocument",
     "DocumentLabel",
@@ -64,7 +66,8 @@ class Store:
     def _insert(self, records: list[Record], session: Session) -> None:
         rows: dict[Table, list[dict[str, Any]]] = {}
         for record in records:
-            rows.setdefault(self.table_for(record), []).append(
+            table = self.table_for(record)
+            rows.setdefault(table, []).append(
                 {
                     "id": record.id,
                     "type": record.record_type,
@@ -76,6 +79,7 @@ class Store:
                     "created_at": record.created_at.isoformat(),
                     "payload": record.model_dump_json(),
                 }
+                | ({"group_id": record.group_id} if table is SharedRecord else {})
             )
         for table, values in rows.items():
             session.execute(sqlite_insert(table).on_conflict_do_nothing(index_elements=["id"]), values)
@@ -89,8 +93,9 @@ class Store:
         firm_id: str | None = None,
         synthetic: bool | None = None,
         history: bool = False,
+        group_id: str | None = EVERY,
     ) -> list[R]:
-        """Current rows in insertion order; superseded rows only with history."""
+        """Current rows in insertion order; superseded rows only with history, shared ones only of the asked group."""
         name = kind.__name__
         tables: list[Table] = []
         if name in SHARED:
@@ -110,6 +115,8 @@ class Store:
                         query = query.where(table.run_id == run_id)
                     if company_id is not None:
                         query = query.where(table.company_id == company_id)
+                if table is SharedRecord and group_id != EVERY:
+                    query = query.where(SharedRecord.group_id.is_not_distinct_from(group_id))
                 if firm_id is not None:
                     query = query.where(table.firm_id == firm_id)
                 if synthetic is not None:
@@ -178,8 +185,22 @@ class Store:
             rows = session.scalars(query.order_by(CompanyRecord.seq.desc()).limit(limit).offset(offset))
             return [CompanyProfile.model_validate_json(r.payload) for r in rows], total
 
+    def companies_by_group(self) -> dict[str, list[str]]:
+        """Names of the companies that use each peer group now."""
+        out: dict[str, list[str]] = {}
+        for profile in self.company_page(100_000, 0)[0]:
+            if profile.group_id:
+                out.setdefault(profile.group_id, []).append(profile.name)
+        return out
+
     def import_page(
-        self, company_id: str | None, synthetic: bool | None, kind: str | None, limit: int, offset: int
+        self,
+        company_id: str | None,
+        synthetic: bool | None,
+        kind: str | None,
+        limit: int,
+        offset: int,
+        group_id: str | None = EVERY,
     ) -> tuple[list[RawDocument], int]:
         """Files people brought in, newest first; private ones only for their own company."""
 
@@ -193,6 +214,8 @@ class Store:
             )
             if synthetic is not None:
                 query = query.where(table.synthetic == int(synthetic))
+            if table is SharedRecord and group_id != EVERY:
+                query = query.where(SharedRecord.group_id.is_not_distinct_from(group_id))
             if kind:
                 query = query.where(func.json_extract(table.payload, "$.doc_type") == kind)
             return query

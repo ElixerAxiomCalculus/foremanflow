@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import json
 import shutil
+import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any, TypeVar
@@ -54,6 +55,7 @@ class QwenGateway:
         self.lock = asyncio.Lock()
         self.clock = Clock()
         self._up: tuple[float, bool] | None = None
+        self.held = False
 
     async def available(self) -> bool:
         """Server answers and has the model; result kept for 15 seconds."""
@@ -69,6 +71,33 @@ class QwenGateway:
             up = False
         self._up = (now, up)
         return up
+
+    def release(self, wait_s: float = 60.0) -> bool:
+        """Give the memory of Qwen back to the small models; called from their thread, never during an answer."""
+        end = time.monotonic() + wait_s
+        while self.held and self.lock.locked() and time.monotonic() < end:
+            time.sleep(0.2)
+        if not self.held or self.lock.locked():
+            return False
+        try:
+            # An empty prompt with keep_alive 0 is the documented way to unload a model.
+            ollama.Client(host=self.settings.ollama_host, timeout=15).generate(
+                model=self.settings.ollama_model, prompt="", keep_alive=0
+            )
+        except (httpx.HTTPError, ConnectionError, TimeoutError, ollama.ResponseError) as error:
+            log.warning("qwen_not_released", error=type(error).__name__)
+            return False
+        self.held = False
+        log.info("qwen_released")
+        return True
+
+    def reason(self, outcome: str) -> str:
+        """Why a text has no wording of Qwen, in plain words."""
+        if "model_unavailable" in outcome:
+            return "Qwen did not answer" if self.settings.ollama_enabled else "Qwen is switched off"
+        if "rejected" in outcome or "token_cap" in outcome:
+            return "the wording of Qwen did not pass the safety checks"
+        return "Qwen stopped with an error"
 
     def fit(self, system: str, parts: list[PromptPart], num_predict: int) -> tuple[str, int]:
         """Drop trailing parts until the prompt fits the context."""
@@ -131,6 +160,7 @@ class QwenGateway:
             started = self.clock.ticks()
             try:
                 async with self.lock:
+                    self.held = True
                     raw = await self.client.chat(
                         model=self.settings.ollama_model,
                         messages=messages,

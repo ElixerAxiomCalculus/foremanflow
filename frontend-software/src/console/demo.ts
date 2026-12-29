@@ -5,6 +5,7 @@ import leaflet5 from "./synthetic/synthetic-leaflet-05.pdf?url";
 import leaflet9 from "./synthetic/synthetic-leaflet-09.pdf?url";
 import panel from "./synthetic/synthetic-panel.csv?url";
 
+const GROUP = "Synthetic bearing example";
 const NAME = "Testbed Synthetic Bearings Pvt Ltd";
 const FILES = [
   { url: panel, name: "synthetic-panel.csv", type: "text/csv", kind: "panel_template", firm: "" },
@@ -15,14 +16,15 @@ const FILES = [
 
 /** Puts the synthetic company and its files into the service, once. */
 export async function loadDemo(): Promise<string> {
+  const { group_id } = await ask(api.POST("/peer-groups", { body: { name: GROUP, synthetic: true } }));
   const { imports } = await ask(api.GET("/imports", { params: { query: { limit: 200 } } }));
   for (const { url, name, type, kind, firm } of FILES) {
-    if (imports.some((i) => i.synthetic && i.kind === kind && (i.firm ?? "") === firm && i.status !== "failed")) continue;
+    if (imports.some((i) => i.group_id === group_id && i.kind === kind && (i.firm ?? "") === firm && i.status !== "failed")) continue;
     const body = await (await fetch(url)).blob();
-    await sendFile(new File([body], name, { type }), { kind, firm, synthetic: "true" });
+    await sendFile(new File([body], name, { type }), { kind, firm, group_id });
   }
   const { companies } = await ask(api.GET("/companies", { params: { query: { limit: 200 } } }));
   const old = companies.find((c) => c.synthetic && c.name === NAME);
   if (old) return old.company_id;
-  return (await ask(api.POST("/companies", { body: { ...company, stage: "operating", synthetic: true } as never }))).company_id;
+  return (await ask(api.POST("/companies", { body: { ...company, stage: "operating", synthetic: true, group_id } as never }))).company_id;
 }

@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 from app.contracts import AnalysisResult, PanelSnapshot
 from app.core.registry import Registry
 from app.main import create_app
+from scripts.synthetic_run import example_group
 from tests.api.test_runs_api import drive
 from tests.doubles import fill_with_doubles
 from tests.fixtures.synthetic import company_body, panel_csv
@@ -19,10 +20,13 @@ def test_synthetic_panel_reaches_a_json_report(make_services, tmp_path):
     services = make_services(registry=fill_with_doubles(registry))
     services.config.load("analysis").update(report_bootstrap_draws=40, bootstrap_draws=40, rts_draws=4, error_draws=8)
     with TestClient(create_app(services=services), base_url="http://127.0.0.1") as client:
+        group = example_group(client)
         files = {"file": ("panel.csv", panel_csv(), "text/csv")}
-        saved = client.post("/imports", files=files, data={"kind": "panel_template", "synthetic": "true"}).json()
+        saved = client.post(
+            "/imports", files=files, data={"kind": "panel_template", "group_id": group, "synthetic": "true"}
+        ).json()
         assert saved["status"] == "ok" and saved["records"] > 1000 and not saved["problems"]
-        company = client.post("/companies", json=company_body()).json()
+        company = client.post("/companies", json=company_body(group_id=group)).json()
         assert company["warnings"] == []
         run = client.post("/runs", json={"company_id": company["company_id"], "offline": True}).json()
         assert client.get(f"/runs/{run['run_id']}/report").status_code == 409

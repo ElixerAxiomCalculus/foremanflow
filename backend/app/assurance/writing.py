@@ -41,8 +41,10 @@ def complete(sentences: list[Sentence], claims: list[Claim]) -> str | None:
             if (claim.key, name) not in used:
                 return f"slot {{{claim.key}.{name}}} is missing"
         # Two swapped figures would keep every slot and still say something false.
-        if [n for k, n in order if k == claim.key] != [n for _, n in SLOT.findall(claim.text)]:
-            return f"slots of {claim.key} are not in the order of its template"
+        wanted = [n for _, n in SLOT.findall(claim.text)]
+        if [n for k, n in order if k == claim.key] != wanted:
+            shown = ", ".join(f"{{{claim.key}.{n}}}" for n in wanted)
+            return f"slots of {claim.key} are not in the order of its template, which is {shown}"
     return None
 
 
@@ -61,10 +63,22 @@ async def ask_for_wording(
     parts = [*(extra or []), *(claim_part(c, templates) for c in claims)]
 
     def check(draft: Any) -> str | None:
-        if not need_all and draft.needs_new_run:
+        if not need_all and draft.not_in_report:
             return None
         return check_sentences(draft.sentences, claims, lexicon, names) or (
             complete(draft.sentences, claims) if need_all else None
         )
 
-    return await ctx.qwen.ask(ctx.manifest, schema, parts, check, num_predict=num_predict)
+    reply = await ctx.qwen.ask(ctx.manifest, schema, parts, check, num_predict=num_predict)
+    draft: Any = reply.value
+    if draft is not None:
+        draft.sentences = once(draft.sentences)
+    return reply
+
+
+def once(sentences: list[Sentence]) -> list[Sentence]:
+    """A small model sometimes writes the same sentence again."""
+    seen: dict[str, Sentence] = {}
+    for s in sentences:
+        seen.setdefault(" ".join(s.text.lower().split()), s)
+    return list(seen.values())

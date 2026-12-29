@@ -37,6 +37,9 @@ templates:
   scale_large:
     {type: position, section: position, subject: scale, text: "The scale score is {scale}; the company is larger than the best-sized peers.",
      slots: {scale: [ratio, envelopment, company/*/scale]}}
+  dominant_peer:
+    {type: caveat, section: position, subject: dominant, text: "The score rests mostly on {firm}, which has {weight} of the weight in the peer mix; without this firm the raw score is {theta}.",
+     slots: {firm: [text, Peer, name], weight: [share, envelopment, company/*/peers/*], theta: [ratio, uncertainty, company/without_each_firm/*]}}
   plan_range:
     {type: position, section: position, subject: plan, text: "Across the plan scenarios the raw cost score runs from {low} to {high}.",
      slots: {low: [ratio, scenarios, ranges/theta/0], high: [ratio, scenarios, ranges/theta/1]}}
@@ -44,14 +47,35 @@ templates:
     {type: peer, section: peers, subject: weight, text: "{firm} carries a weight of {weight} in the peer mix used for the comparison.",
      slots: {firm: [text, Peer, name], weight: [share, envelopment, company/*/peers/*]}}
   peer_leading:
-    {type: peer, section: peers, subject: peer_group, text: "{firm} belongs to the leading group of this panel, with {votes} of {voters} models in favour.",
-     slots: {firm: [text, Peer, name], votes: [integer, leading_group, votes/*], voters: [integer, leading_group, voter_count]}}
+    {type: peer, section: peers, subject: peer_group, text: "These firms form the leading group of this panel, by the votes of {voters} models: {firms}.",
+     slots: {voters: [integer, leading_group, voter_count], firms: [text, leading_group, leading_names]}}
   bridge_more:
     {type: gap, section: gaps, subject: bridge, text: "Running costs for each rupee of sales are {gap} above the peer mix.",
      slots: {gap: [number, cost_bridge, running_cost_gap]}}
   bridge_less:
     {type: gap, section: gaps, subject: bridge, text: "Running costs for each rupee of sales are not above the peer mix; the difference is {gap}.",
      slots: {gap: [number, cost_bridge, running_cost_gap]}}
+  main_difference:
+    {type: gap, section: gaps, subject: main, text: "{label} is the main difference from the peers: the peer mix uses {own} less of it, while the general reduction of all inputs is {general}.",
+     slots: {label: [text, gap_values, gaps/*/name], own: [share, gap_values, gaps/*/cut], general: [share, gap_values, general_cut]}}
+  main_difference_only:
+    {type: gap, section: gaps, subject: main, text: "{label} is the main difference from the peers: the peer mix uses {own} less of it for the same sales.",
+     slots: {label: [text, gap_values, gaps/*/name], own: [share, gap_values, gaps/*/cut]}}
+  main_difference_none:
+    {type: gap, section: gaps, subject: main, text: "No running cost stands out: the gaps come from a general reduction of {general} that applies to all inputs.",
+     slots: {general: [share, gap_values, general_cut]}}
+  also_different:
+    {type: gap, section: gaps, subject: line_cut, text: "The peer mix also uses {own} less of {label} for the same sales.",
+     slots: {label: [text, gap_values, gaps/*/label], own: [share, gap_values, gaps/*/cut]}}
+  general_reduction:
+    {type: gap, section: gaps, subject: general, text: "The method lowers all inputs by the same {general}, so the other gaps are part of this general reduction and no finding about those costs.",
+     slots: {general: [share, gap_values, general_cut]}}
+  fine_percent:
+    {type: position, section: gaps, subject: ratio, text: "{label} is {value} against a peer median of {median}, which is as good as or better than the middle of the peers.",
+     slots: {label: [text, percentiles, labels/*], value: [percent, percentiles, ratios/*/value], median: [percent, percentiles, ratios/*/median]}}
+  fine_times:
+    {type: position, section: gaps, subject: ratio, text: "{label} is {value} times against a peer median of {median} times, which is as good as or better than the middle of the peers.",
+     slots: {label: [text, percentiles, labels/*], value: [ratio, percentiles, ratios/*/value], median: [ratio, percentiles, ratios/*/median]}}
   value_sure:
     {type: gap, section: gaps, subject: line, text: "At the peers' practice, {label} is lower by {value} after bias correction, in a range of {low} to {high}; the raw value is {raw}.",
      slots: {label: [text, gap_values, gaps/*/label], value: [money, gap_values, gaps/*/value], low: [money, gap_values, gaps/*/interval/0], high: [money, gap_values, gaps/*/interval/1], raw: [money, gap_values, gaps/*/raw]}}
@@ -115,8 +139,8 @@ templates:
     {type: caveat, section: potential, subject: plan_claim, text: "The {scenario} plan claims sales of {sales}, above the best observed practice of {ceiling} for these inputs.",
      slots: {scenario: [text, scenarios, ranges/above_best_practice/*], sales: [money, scenarios, scenarios/*/sales], ceiling: [money, scenarios, scenarios/*/ceiling]}}
   lever_value:
-    {type: gap, section: potential, subject: lever, text: "A place to look: {lever}. The matching gap is {value}, and {raw} before bias correction.",
-     slots: {lever: [text, levers, levers/*/text], value: [money, levers, levers/*/value], raw: [money, levers, levers/*/raw]}}
+    {type: gap, section: potential, subject: lever, text: "Places to look for {label}, with a gap of {value}: {lever}.",
+     slots: {label: [text, levers, levers/*/label], value: [money, levers, levers/*/value], lever: [text, levers, levers/*/text]}}
   lever_scale:
     {type: gap, section: potential, subject: lever, text: "A place to look: {lever}. The scale loss is {loss}.",
      slots: {lever: [text, levers, levers/*/text], loss: [share, levers, levers/*/loss]}}
@@ -164,6 +188,7 @@ excludes:
   - [scale_small, scale_large]
   - [bridge_more, bridge_less]
   - [value_sure, value_unsure, value_plain, largest_sure, largest_unsure, largest_plain]
+  - [main_difference, main_difference_only, main_difference_none]
   - [ratio_worse_percent, ratio_better_percent]
   - [ratio_worse_days, ratio_better_days]
   - [ratio_worse_times, ratio_better_times]

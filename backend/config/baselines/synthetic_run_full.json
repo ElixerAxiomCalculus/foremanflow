@@ -14,6 +14,12 @@
   ],
   [
    "position",
+   "text",
+   "Position",
+   null
+  ],
+  [
+   "position",
    "metric",
    "Cost score",
    [
@@ -280,296 +286,6 @@
    ]
   ],
   [
-   "peers",
-   "text",
-   "Peers",
-   null
-  ],
-  [
-   "peers",
-   "table",
-   "Peers in the panel",
-   [
-    {
-     "Evidence": "net sales 56.59 INR crore",
-     "Firm": "Synthetic Firm 04",
-     "Leading group": "no",
-     "Role": "small",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "66.8%"
-    },
-    {
-     "Evidence": "net sales 16.97 INR crore",
-     "Firm": "Synthetic Firm 10",
-     "Leading group": "no",
-     "Role": "small",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "33.2%"
-    },
-    {
-     "Evidence": "net sales 59.18 INR crore",
-     "Firm": "Synthetic Firm 01",
-     "Leading group": "no",
-     "Role": "mid tier",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 141.65 INR crore",
-     "Firm": "Synthetic Firm 02",
-     "Leading group": "no",
-     "Role": "leader",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 125.04 INR crore",
-     "Firm": "Synthetic Firm 03",
-     "Leading group": "no",
-     "Role": "leader",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 69.53 INR crore",
-     "Firm": "Synthetic Firm 05",
-     "Leading group": "no",
-     "Role": "mid tier",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 41.29 INR crore",
-     "Firm": "Synthetic Firm 06",
-     "Leading group": "no",
-     "Role": "small",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 81.42 INR crore",
-     "Firm": "Synthetic Firm 07",
-     "Leading group": "yes",
-     "Role": "mid tier",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 62.15 INR crore",
-     "Firm": "Synthetic Firm 08",
-     "Leading group": "no",
-     "Role": "mid tier",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 135.45 INR crore",
-     "Firm": "Synthetic Firm 09",
-     "Leading group": "yes",
-     "Role": "leader",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 144.11 INR crore",
-     "Firm": "Synthetic Firm 11",
-     "Leading group": "no",
-     "Role": "leader",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 71.37 INR crore",
-     "Firm": "Synthetic Firm 12",
-     "Leading group": "yes",
-     "Role": "mid tier",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 75.52 INR crore",
-     "Firm": "Synthetic Firm 13",
-     "Leading group": "no",
-     "Role": "mid tier",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 81.6 INR crore",
-     "Firm": "Synthetic Firm 14",
-     "Leading group": "yes",
-     "Role": "mid tier",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 46.85 INR crore",
-     "Firm": "Synthetic Firm 15",
-     "Leading group": "no",
-     "Role": "small",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 60.86 INR crore",
-     "Firm": "Synthetic Firm 16",
-     "Leading group": "no",
-     "Role": "mid tier",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 99.41 INR crore",
-     "Firm": "Synthetic Firm 17",
-     "Leading group": "no",
-     "Role": "mid tier",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 38.39 INR crore",
-     "Firm": "Synthetic Firm 18",
-     "Leading group": "no",
-     "Role": "small",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 63.25 INR crore",
-     "Firm": "Synthetic Firm 19",
-     "Leading group": "no",
-     "Role": "small",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    },
-    {
-     "Evidence": "net sales 98.91 INR crore",
-     "Firm": "Synthetic Firm 20",
-     "Leading group": "no",
-     "Role": "leader",
-     "Source": "synthetic-report.pdf, p. 80",
-     "Weight in mix": "0.0%"
-    }
-   ]
-  ],
-  [
-   "potential",
-   "text",
-   "Potential",
-   null
-  ],
-  [
-   "potential",
-   "chart",
-   "Raw cost score at different sales levels",
-   [
-    {
-     "sales": 21.969155925127104,
-     "score": 0.7398557695320668
-    },
-    {
-     "sales": 23.7999189188877,
-     "score": 0.772373798340452
-    },
-    {
-     "sales": 25.63068191264829,
-     "score": 0.8048918271488396
-    },
-    {
-     "sales": 27.461444906408882,
-     "score": 0.8374098559572254
-    },
-    {
-     "sales": 29.292207900169473,
-     "score": 0.8699278847656101
-    },
-    {
-     "sales": 31.122970893930066,
-     "score": 0.9024459135739956
-    },
-    {
-     "sales": 32.95373388769066,
-     "score": 0.9349639423823805
-    },
-    {
-     "sales": 34.78449688145125,
-     "score": 0.9674819711907654
-    },
-    {
-     "sales": 36.61525987521184,
-     "score": 0.9999999999991507
-    },
-    {
-     "sales": 38.446022868972435,
-     "score": 1.0325180288075357
-    }
-   ]
-  ],
-  [
-   "potential",
-   "metric",
-   "Sales ceiling",
-   [
-    {
-     "label": "Sales best practice reaches with these inputs",
-     "value": "₹36.6 crore"
-    }
-   ]
-  ],
-  [
-   "potential",
-   "table",
-   "Places to look first",
-   [
-    {
-     "Certainty": "high",
-     "Gap": "₹0.6 crore a year (raw ₹0.5 crore)",
-     "Place to look": "Energy use of heat treatment, compressors and grinding",
-     "Rank": 1,
-     "Type": "cost"
-    },
-    {
-     "Certainty": "high",
-     "Gap": "₹0.8 crore of capital, once (raw ₹0.4 crore)",
-     "Place to look": "Machine utilisation and idle assets",
-     "Rank": 2,
-     "Type": "cost"
-    },
-    {
-     "Certainty": "medium",
-     "Gap": "8.6% scale loss",
-     "Place to look": "Volume: the plant works below the most productive size",
-     "Rank": 3,
-     "Type": "scale"
-    },
-    {
-     "Certainty": "medium",
-     "Gap": "level 1 against 3",
-     "Place to look": "In-line automated inspection",
-     "Rank": 4,
-     "Type": "technology"
-    }
-   ]
-  ],
-  [
-   "potential",
-   "caveat",
-   "Please note",
-   null
-  ],
-  [
-   "potential",
-   "caveat",
-   "Please note",
-   null
-  ],
-  [
-   "potential",
-   "caveat",
-   "Please note",
-   null
-  ],
-  [
    "gaps",
    "text",
    "Cost gaps",
@@ -700,7 +416,7 @@
    "Ratios against peers",
    [
     {
-     "Better": "low",
+     "Better when": "lower",
      "Company": "31.5%",
      "Peer median": "44.7%",
      "Percentile": "0",
@@ -708,7 +424,7 @@
      "Ratio": "Material cost to sales"
     },
     {
-     "Better": "low",
+     "Better when": "lower",
      "Company": "11.5%",
      "Peer median": "13.7%",
      "Percentile": "28",
@@ -716,7 +432,7 @@
      "Ratio": "Employee cost to sales"
     },
     {
-     "Better": "low",
+     "Better when": "lower",
      "Company": "4.6%",
      "Peer median": "4.3%",
      "Percentile": "62",
@@ -724,7 +440,7 @@
      "Ratio": "Power and fuel to sales"
     },
     {
-     "Better": "low",
+     "Better when": "lower",
      "Company": "12.1%",
      "Peer median": "11.8%",
      "Percentile": "62",
@@ -732,7 +448,7 @@
      "Ratio": "Other expenses to sales"
     },
     {
-     "Better": "high",
+     "Better when": "higher",
      "Company": "42.3%",
      "Peer median": "26.9%",
      "Percentile": "100",
@@ -740,7 +456,7 @@
      "Ratio": "Operating margin"
     },
     {
-     "Better": "high",
+     "Better when": "higher",
      "Company": "31.3%",
      "Peer median": "19.3%",
      "Percentile": "100",
@@ -748,7 +464,7 @@
      "Ratio": "Net margin"
     },
     {
-     "Better": "high",
+     "Better when": "higher",
      "Company": "82.1%",
      "Peer median": "43.0%",
      "Percentile": "92",
@@ -756,7 +472,7 @@
      "Ratio": "Return on capital employed"
     },
     {
-     "Better": "high",
+     "Better when": "higher",
      "Company": "4.76 times",
      "Peer median": "4.29 times",
      "Percentile": "68",
@@ -764,7 +480,7 @@
      "Ratio": "Sales to net fixed assets"
     },
     {
-     "Better": "low",
+     "Better when": "lower",
      "Company": "58 days",
      "Peer median": "58 days",
      "Percentile": "62",
@@ -772,7 +488,7 @@
      "Ratio": "Inventory days"
     },
     {
-     "Better": "low",
+     "Better when": "lower",
      "Company": "69 days",
      "Peer median": "69 days",
      "Percentile": "22",
@@ -780,12 +496,306 @@
      "Ratio": "Receivable days"
     },
     {
-     "Better": "none",
+     "Better when": "neither",
      "Company": "162 days",
      "Peer median": "114 days",
      "Percentile": "100",
      "Percentile in size band": "100",
      "Ratio": "Payable days"
+    }
+   ]
+  ],
+  [
+   "potential",
+   "text",
+   "Potential",
+   null
+  ],
+  [
+   "potential",
+   "chart",
+   "Raw cost score at different sales levels",
+   [
+    {
+     "sales": 21.969155925127104,
+     "score": 0.7398557695320668
+    },
+    {
+     "sales": 23.7999189188877,
+     "score": 0.772373798340452
+    },
+    {
+     "sales": 25.63068191264829,
+     "score": 0.8048918271488396
+    },
+    {
+     "sales": 27.461444906408882,
+     "score": 0.8374098559572254
+    },
+    {
+     "sales": 29.292207900169473,
+     "score": 0.8699278847656101
+    },
+    {
+     "sales": 31.122970893930066,
+     "score": 0.9024459135739956
+    },
+    {
+     "sales": 32.95373388769066,
+     "score": 0.9349639423823805
+    },
+    {
+     "sales": 34.78449688145125,
+     "score": 0.9674819711907654
+    },
+    {
+     "sales": 36.61525987521184,
+     "score": 0.9999999999991507
+    },
+    {
+     "sales": 38.446022868972435,
+     "score": 1.0325180288075357
+    }
+   ]
+  ],
+  [
+   "potential",
+   "metric",
+   "Sales ceiling",
+   [
+    {
+     "label": "Sales best practice reaches with these inputs",
+     "value": "₹36.6 crore"
+    }
+   ]
+  ],
+  [
+   "potential",
+   "table",
+   "Places to look first",
+   [
+    {
+     "Certainty of the gap": "high",
+     "Gap": "Power and fuel",
+     "Places to look": "energy use of heat treatment, compressors and grinding",
+     "Rank": 1,
+     "Ratio against the peer median": "weaker: 4.6% against 4.3%",
+     "Size": "₹0.6 crore a year (raw ₹0.5 crore)"
+    },
+    {
+     "Certainty of the gap": "high",
+     "Gap": "Net fixed assets",
+     "Places to look": "machine utilisation and idle assets",
+     "Rank": 2,
+     "Ratio against the peer median": "as good or better: 4.76 against 4.29",
+     "Size": "₹0.8 crore of capital, once (raw ₹0.4 crore)"
+    },
+    {
+     "Certainty of the gap": "medium",
+     "Gap": "Scale",
+     "Places to look": "volume: the company works below the most productive size",
+     "Rank": 3,
+     "Ratio against the peer median": "no ratio",
+     "Size": "8.6% scale loss"
+    },
+    {
+     "Certainty of the gap": "medium",
+     "Gap": "Technology",
+     "Places to look": "In-line automated inspection",
+     "Rank": 4,
+     "Ratio against the peer median": "no ratio",
+     "Size": "level 1 against 3"
+    }
+   ]
+  ],
+  [
+   "potential",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "potential",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "potential",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "peers",
+   "text",
+   "Peers",
+   null
+  ],
+  [
+   "peers",
+   "table",
+   "Peers in the panel",
+   [
+    {
+     "Evidence": "net sales 53.98 INR crore, FY2025",
+     "Firm": "Synthetic Firm 04",
+     "Leading group": "no",
+     "Size": "small",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "66.8%"
+    },
+    {
+     "Evidence": "net sales 18.62 INR crore, FY2025",
+     "Firm": "Synthetic Firm 10",
+     "Leading group": "no",
+     "Size": "small",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "33.2%"
+    },
+    {
+     "Evidence": "net sales 57.07 INR crore, FY2025",
+     "Firm": "Synthetic Firm 01",
+     "Leading group": "no",
+     "Size": "medium",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 138.76 INR crore, FY2025",
+     "Firm": "Synthetic Firm 02",
+     "Leading group": "no",
+     "Size": "large",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 145.07 INR crore, FY2025",
+     "Firm": "Synthetic Firm 03",
+     "Leading group": "no",
+     "Size": "large",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 70.77 INR crore, FY2025",
+     "Firm": "Synthetic Firm 05",
+     "Leading group": "no",
+     "Size": "medium",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 44.64 INR crore, FY2025",
+     "Firm": "Synthetic Firm 06",
+     "Leading group": "no",
+     "Size": "small",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 92.54 INR crore, FY2025",
+     "Firm": "Synthetic Firm 07",
+     "Leading group": "yes",
+     "Size": "medium",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 63.34 INR crore, FY2025",
+     "Firm": "Synthetic Firm 08",
+     "Leading group": "no",
+     "Size": "medium",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 137.29 INR crore, FY2025",
+     "Firm": "Synthetic Firm 09",
+     "Leading group": "yes",
+     "Size": "large",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 172.62 INR crore, FY2025",
+     "Firm": "Synthetic Firm 11",
+     "Leading group": "no",
+     "Size": "large",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 79.46 INR crore, FY2025",
+     "Firm": "Synthetic Firm 12",
+     "Leading group": "yes",
+     "Size": "medium",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 84.25 INR crore, FY2025",
+     "Firm": "Synthetic Firm 13",
+     "Leading group": "no",
+     "Size": "medium",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 88.13 INR crore, FY2025",
+     "Firm": "Synthetic Firm 14",
+     "Leading group": "yes",
+     "Size": "medium",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 50.55 INR crore, FY2025",
+     "Firm": "Synthetic Firm 15",
+     "Leading group": "no",
+     "Size": "small",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 72.11 INR crore, FY2025",
+     "Firm": "Synthetic Firm 16",
+     "Leading group": "no",
+     "Size": "medium",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 106.9 INR crore, FY2025",
+     "Firm": "Synthetic Firm 17",
+     "Leading group": "no",
+     "Size": "medium",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 45.08 INR crore, FY2025",
+     "Firm": "Synthetic Firm 18",
+     "Leading group": "no",
+     "Size": "small",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 54.93 INR crore, FY2025",
+     "Firm": "Synthetic Firm 19",
+     "Leading group": "no",
+     "Size": "small",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
+    },
+    {
+     "Evidence": "net sales 112.25 INR crore, FY2025",
+     "Firm": "Synthetic Firm 20",
+     "Leading group": "no",
+     "Size": "large",
+     "Source": "synthetic-report.pdf, p. 80",
+     "Weight in mix": "0.0%"
     }
    ]
   ],
@@ -1025,13 +1035,7 @@
   [
    "confidence",
    "caveat",
-   "Please note",
-   null
-  ],
-  [
-   "confidence",
-   "caveat",
-   "Please note",
+   "Parts without a model",
    null
   ],
   [
@@ -1043,43 +1047,43 @@
  ],
  "claims": {
   "c1": "The figures claim more than any observed mix of peers achieves; the bias-corrected cost score is 1.07, in a range of 1.01 to 1.11, and the raw score is 1.12.",
-  "c10": "Running costs for each rupee of sales are not above the peer mix; the difference is -0.03.",
-  "c11": "The largest unfavourable cost gap: at the peers' practice, power and fuel is lower by ₹0.6 crore after bias correction, in a range of ₹0.6 crore to ₹0.8 crore; the raw value is ₹0.5 crore.",
-  "c12": "At the peers' practice, net fixed assets is lower by ₹0.8 crore after bias correction, in a range of ₹0.5 crore to ₹1.4 crore; the raw value is ₹0.4 crore.",
+  "c10": "The largest unfavourable cost gap: at the peers' practice, power and fuel is lower by ₹0.6 crore after bias correction, in a range of ₹0.6 crore to ₹0.8 crore; the raw value is ₹0.5 crore.",
+  "c11": "At the peers' practice, net fixed assets is lower by ₹0.8 crore after bias correction, in a range of ₹0.5 crore to ₹1.4 crore; the raw value is ₹0.4 crore.",
+  "c12": "Sales to net fixed assets is 4.76 times against a peer median of 4.29 times, which is as good as or better than the middle of the peers.",
   "c13": "Power and fuel to sales is 4.6% against a peer median of 4.3%, on the weaker side.",
   "c14": "Operating margin is 42.3% against a peer median of 26.9%, on the stronger side.",
   "c15": "Risk to check: Some of the figures claim more output than any mix of peers achieves.",
   "c16": "Risk to check: A usual swing in input prices moves the margin noticeably.",
   "c17": "Risk to check: One supplier covers a large part of purchases.",
-  "c18": "A place to look: Energy use of heat treatment, compressors and grinding. The matching gap is ₹0.6 crore, and ₹0.5 crore before bias correction.",
-  "c19": "A place to look: Machine utilisation and idle assets. The matching gap is ₹0.8 crore, and ₹0.4 crore before bias correction.",
+  "c18": "Places to look for power and fuel, with a gap of ₹0.6 crore: energy use of heat treatment, compressors and grinding.",
+  "c19": "Places to look for net fixed assets, with a gap of ₹0.8 crore: machine utilisation and idle assets.",
   "c2": "The scale score is 0.91; the company is smaller than the best-sized peers.",
-  "c20": "A place to look: Volume: the plant works below the most productive size. The scale loss is 8.6%.",
+  "c20": "A place to look: volume: the company works below the most productive size. The scale loss is 8.6%.",
   "c200": "The documented technology maturity lies between 0.20 and 0.70, with evidence for 50.0% of the capability weight.",
   "c201": "On in-line automated inspection, Synthetic Firm 03 shows level 3 and the company level 1 of the maturity scale.",
   "c202": "A source without a date documents in-line automated inspection at Synthetic Firm 03.",
   "c203": "The capability list and its weights are not approved yet.",
   "c21": "A place to look: In-line automated inspection, where the company shows level 1 and the leader level 3.",
   "c22": "The share of a cost change that customers accept is an assumption, not a measured value.",
-  "c23": "The material price swing is assumed: no series is stored.",
-  "c24": "The exchange price swing is assumed: no series is stored.",
-  "c25": "Margin volatility is left out: a figure is missing.",
+  "c23": "The material price swing is an assumption, because no price history is stored.",
+  "c24": "The exchange price swing is an assumption, because no price history is stored.",
+  "c25": "Margin volatility is left out: it needs the net sales and operating profit of at least three years.",
   "c26": "The limit from the size of the market is unknown.",
-  "c27": "No path over time: it needs one output, three years and a panel of moderate size.",
+  "c27": "No comparison over time: it needs one output, three years of figures and a group of moderate size.",
   "c28": "The company's own change needs its figures for two years.",
-  "c29": "Actual figures: they claim more than any mix of peers achieves (rule R2).",
+  "c29": "Actual figures: they claim more than any mix of peers achieves.",
   "c3": "The company is not in the leading group: 1 of 3 models place it at the top.",
   "c30": "The peers form one group; no split fits the figures better.",
   "c31": "The map shows association only. It does not show that technology is the reason for a cost gap.",
   "c32": "Too few firms with technology evidence for a correlation.",
   "c33": "Without Synthetic Firm 10, the raw cost score is 1.34.",
   "c34": "SFA votes on the leading firms although its search did not settle on a best fit, so its scores and its vote are less certain.",
-  "c4": "Synthetic Firm 04 carries a weight of 66.8% in the peer mix used for the comparison.",
+  "c4": "The score rests mostly on Synthetic Firm 04, which has 66.8% of the weight in the peer mix; without this firm the raw score is 1.16.",
   "c5": "Synthetic Firm 10 carries a weight of 33.2% in the peer mix used for the comparison.",
-  "c6": "Synthetic Firm 09 belongs to the leading group of this panel, with 4 of 4 models in favour.",
-  "c7": "Synthetic Firm 12 belongs to the leading group of this panel, with 4 of 4 models in favour.",
-  "c8": "Synthetic Firm 14 belongs to the leading group of this panel, with 4 of 4 models in favour.",
-  "c9": "Synthetic Firm 07 belongs to the leading group of this panel, with 3 of 4 models in favour."
+  "c6": "These firms form the leading group of this panel, by the votes of 4 models: Synthetic Firm 07, Synthetic Firm 09, Synthetic Firm 12 and Synthetic Firm 14.",
+  "c7": "Running costs for each rupee of sales are not above the peer mix; the difference is -0.03.",
+  "c8": "Power and fuel is the main difference from the peers: the peer mix uses 26.9% less of it for the same sales.",
+  "c9": "The peer mix also uses 4.1% less of net fixed assets for the same sales."
  },
  "results": {
   "M16.1/model": [
@@ -1876,7 +1880,7 @@
    },
    {},
    [
-    "Actual figures: they claim more than any mix of peers achieves (rule R2)."
+    "Actual figures: they claim more than any mix of peers achieves."
    ]
   ],
   "M16.6/leading_group": [
@@ -1931,6 +1935,7 @@
      "synthetic-firm-12",
      "synthetic-firm-14"
     ],
+    "leading_names": "Synthetic Firm 07, Synthetic Firm 09, Synthetic Firm 12 and Synthetic Firm 14",
     "needed": 3,
     "silent": {},
     "split": [
@@ -2115,7 +2120,7 @@
    },
    {},
    [
-    "No path over time: it needs one output, three years and a panel of moderate size.",
+    "No comparison over time: it needs one output, three years of figures and a group of moderate size.",
     "The company's own change needs its figures for two years."
    ]
   ],
@@ -2971,6 +2976,9 @@
      "interest_cover": "Interest cover",
      "margin_volatility": "Margin volatility"
     },
+    "missing": {
+     "0": []
+    },
     "peer_count": {
      "cash_conversion": 18,
      "debt_to_ebitda": 18,
@@ -3133,7 +3141,7 @@
    },
    {},
    [
-    "Margin volatility is left out: a figure is missing."
+    "Margin volatility is left out: it needs the net sales and operating profit of at least three years."
    ]
   ],
   "M18.1/maturity": [
@@ -3143,9 +3151,9 @@
      "company": {
       "coverage": 0.5,
       "evidence": {
-       "heat_treatment": "116129b534736ee8dd82b50a347c1a5cc9bf205d",
-       "inline_inspection": "1ba5a036587f4ee2e58b700c7f81af385a19d514",
-       "raceway_super_finishing": "866729326ccbf6a429d6ed5187a0cd8ff3761fe1"
+       "heat_treatment": "id",
+       "inline_inspection": "id",
+       "raceway_super_finishing": "id"
       },
       "high": 0.7,
       "levels": {
@@ -3192,8 +3200,8 @@
      "synthetic-firm-03": {
       "coverage": 0.4,
       "evidence": {
-       "inline_inspection": "55be573169ddf1838ee5ab8298c2c1a1e65f0957",
-       "raceway_super_finishing": "4b7cdc21cff30f38be0ea3be65e7f00f8a97df7f"
+       "inline_inspection": "id",
+       "raceway_super_finishing": "id"
       },
       "high": 0.85,
       "levels": {
@@ -3592,7 +3600,7 @@
       "capability": "inline_inspection",
       "firm": "synthetic-firm-03",
       "quote": "The company uses in-line automated inspection across all its plants or main product lines.",
-      "record": "55be573169ddf1838ee5ab8298c2c1a1e65f0957",
+      "record": "id",
       "source": "Synthetic Firm 03, p. 1"
      }
     ],
@@ -3739,8 +3747,8 @@
    },
    [
     "The share of a cost change that customers accept is an assumption, not a measured value.",
-    "The material price swing is assumed: no series is stored.",
-    "The exchange price swing is assumed: no series is stored."
+    "The material price swing is an assumption, because no price history is stored.",
+    "The exchange price swing is an assumption, because no price history is stored."
    ]
   ],
   "M20.1/gap_values": [
@@ -3748,6 +3756,7 @@
     "capital_total": 0.7963310340324519,
     "gaps": [
      {
+      "cut": 0.2691372054619389,
       "figure": 1.99,
       "interval": [
        0.5602370932870245,
@@ -3756,12 +3765,15 @@
       "kind": "cost",
       "label": "power and fuel",
       "line": "power_fuel",
+      "name": "Power and fuel",
       "rank": 1,
       "raw": 0.5355830388692584,
       "slack": 0.7764595552407749,
+      "stands_out": true,
       "value": 0.6272984658561233
      },
      {
+      "cut": -0.03903920916037057,
       "figure": 4.99,
       "interval": [
        -0.13298468308479577,
@@ -3770,12 +3782,15 @@
       "kind": "cost",
       "label": "employee cost",
       "line": "employee_cost",
+      "name": "Employee cost",
       "rank": 2,
       "raw": -0.19480565371024916,
       "slack": 0.40920128935199535,
+      "stands_out": false,
       "value": 0.035174236070884324
      },
      {
+      "cut": -0.12104347556357616,
       "figure": 13.67,
       "interval": [
        -1.4853070627677223,
@@ -3784,12 +3799,15 @@
       "kind": "cost",
       "label": "cost of materials consumed",
       "line": "materials_cost",
+      "name": "Cost of materials consumed",
       "rank": 3,
       "raw": -1.654664310954086,
       "slack": 0.0,
+      "stands_out": false,
       "value": -1.0246392421548687
      },
      {
+      "cut": 0.04122884508090738,
       "figure": 9.12,
       "interval": [
        0.4889944924092461,
@@ -3798,12 +3816,15 @@
       "kind": "capital",
       "label": "net fixed assets",
       "line": "net_fixed_assets",
+      "name": "Net fixed assets",
       "rank": 4,
       "raw": 0.37600706713787524,
       "slack": 1.4799235642776898,
+      "stands_out": true,
       "value": 0.7963310340324519
      }
     ],
+    "general_cut": -0.12104347556357808,
     "period": "FY2025",
     "raw_theta": 1.121043475563578,
     "scenario": "actual",
@@ -3842,30 +3863,32 @@
      {
       "certainty": "high",
       "gap": "power_fuel",
-      "id": "energy_use",
+      "id": "power_fuel",
       "interval": [
        0.5602370932870245,
        0.7540932245020169
       ],
       "kind": "cost",
+      "label": "power and fuel",
       "rank": 1,
       "raw": 0.5355830388692584,
-      "text": "Energy use of heat treatment, compressors and grinding",
+      "text": "energy use of heat treatment, compressors and grinding",
       "type": "cost",
       "value": 0.6272984658561233
      },
      {
       "certainty": "high",
       "gap": "net_fixed_assets",
-      "id": "asset_use",
+      "id": "net_fixed_assets",
       "interval": [
        0.4889944924092461,
        1.3774205811935323
       ],
       "kind": "capital",
+      "label": "net fixed assets",
       "rank": 2,
       "raw": 0.37600706713787524,
-      "text": "Machine utilisation and idle assets",
+      "text": "machine utilisation and idle assets",
       "type": "cost",
       "value": 0.7963310340324519
      },
@@ -3875,7 +3898,7 @@
       "id": "too_small",
       "loss": 0.08577740867895978,
       "rank": 3,
-      "text": "Volume: the plant works below the most productive size",
+      "text": "volume: the company works below the most productive size",
       "type": "scale"
      },
      {

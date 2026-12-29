@@ -9,6 +9,8 @@ const ANSWERS: [string, string][] = [
   ["My company uses a proxy", "The downloads use the proxy of Windows. The data services are asked directly, with a fixed address, so a network that only allows a proxy blocks them. The calculations and your own files work without them."],
   ["The internet was away during a run", "The run goes on with what it has and marks the missing parts. Start it again later for a full report."],
   ["The computer slept during a run", "The run goes on after waking up. If the service stopped, it starts again and the run continues from its last saved step."],
+  ["Does it fit my industry?", "The cost comparison works for any industry with a good peer file. The technology part and the industry codes exist only for bearings and some manufacturers."],
+  ["Which firms is my company compared with?", "Only those of its peer group. A file that you add for a company goes to its group. You can choose another group on the start card."],
   ["It is slow, or parts are left out", "The computer may be short of memory. Close other programs, or choose a smaller size in the settings."],
   ["Sentences look plain", "Then the language model is off or not installed. The figures are the same with and without it."],
   ["Something is missing or damaged", "Settings, Size of the installation, Repair checks every part and fetches the damaged ones again. Your data is not touched."],

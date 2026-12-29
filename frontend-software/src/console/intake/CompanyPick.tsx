@@ -24,10 +24,11 @@ export function CompanyPick({ stage: first, onPick }: Props) {
   const [fresh, setFresh] = useState(false);
   const [name, setName] = useState("");
   const [stage, setStage] = useState(first);
+  const [business, setBusiness] = useState("");
   const [invented, setInvented] = useState(false);
   const store = useQueryClient();
   const save = useMutation({
-    mutationFn: () => ask(api.POST("/companies", { body: { name: name.trim(), stage, synthetic: invented } })),
+    mutationFn: () => ask(api.POST("/companies", { body: { name: name.trim(), stage, synthetic: invented, attributes: { business } } })),
     onSuccess: ({ company_id }) => {
       void store.invalidateQueries({ queryKey: ["companies"] });
       onPick(company_id, name.trim());
@@ -60,10 +61,19 @@ export function CompanyPick({ stage: first, onPick }: Props) {
           className="mt-4 grid gap-4 border-t pt-5"
           onSubmit={(e) => {
             e.preventDefault();
-            if (name.trim()) save.mutate();
+            if (name.trim() && business) save.mutate();
           }}
         >
           <Field label="Name of the company">{(p) => <Input {...p} value={name} onChange={(e) => setName(e.target.value)} maxLength={200} />}</Field>
+          <Field label="What does it sell?" hint="The form then asks only for figures that fit">
+            {(p) => (
+              <Select {...p} value={business} onChange={(e) => setBusiness(e.target.value)}>
+                <option value="">Choose one</option>
+                <option value="goods">Goods that it makes or trades</option>
+                <option value="services">Software or services</option>
+              </Select>
+            )}
+          </Field>
           <Field label="Where does it stand?">
             {(p) => (
               <Select {...p} value={stage} onChange={(e) => setStage(e.target.value as Stage)}>
@@ -77,7 +87,7 @@ export function CompanyPick({ stage: first, onPick }: Props) {
           </Field>
           <Tick label="This is invented test data. It cannot be changed later." checked={invented} onCheckedChange={(v) => setInvented(v === true)} />
           {save.error && <Trouble error={save.error} />}
-          <Button type="submit" disabled={!name.trim() || save.isPending} className="justify-self-start">
+          <Button type="submit" disabled={!name.trim() || !business || save.isPending} className="justify-self-start">
             {save.isPending ? "Saving" : "Save and go on"}
           </Button>
         </form>

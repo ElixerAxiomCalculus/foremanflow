@@ -92,10 +92,11 @@ interface FinishedProps {
   chat: RunChat;
   blocks: ReportBlock[];
   wanted: { claim: string; turn: number } | null;
+  draft: boolean;
 }
 
 /** The report, with the record of the run one click away. */
-export function Finished({ run, runId, chat, blocks, wanted }: FinishedProps) {
+export function Finished({ run, runId, chat, blocks, wanted, draft }: FinishedProps) {
   // A claim that is clicked later brings the report back.
   const [record, setRecord] = useState<number | null>(null);
   const turn = wanted?.turn ?? 0;
@@ -115,6 +116,8 @@ export function Finished({ run, runId, chat, blocks, wanted }: FinishedProps) {
       name={data?.name ?? "Report"}
       blocks={blocks}
       wanted={wanted}
+      draft={draft}
+      companyId={run.state.data?.company_id}
       extra={
         <Button look="plain" onClick={() => setRecord(turn)}>
           Record of the run

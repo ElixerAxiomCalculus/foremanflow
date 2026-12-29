@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -70,6 +71,20 @@ def make_services(tmp_path: Path) -> Iterator[Callable[..., Services]]:
         services.compute.close()
         services.qwen.cache.close()
         services.store.engine.dispose()
+
+
+@contextmanager
+def basic_services(root: Path) -> Iterator[Services]:
+    """All real agents with two engine workers, without small models and without Qwen."""
+    settings = make_settings(root, engine_workers=2)
+    registry = Registry(settings.architecture_file)
+    registry.load()
+    made = build_services(settings, registry=registry)
+    made.qwen.client = FakeOllama(up=False)
+    yield made
+    made.compute.close()
+    made.qwen.cache.close()
+    made.store.engine.dispose()
 
 
 @pytest.fixture

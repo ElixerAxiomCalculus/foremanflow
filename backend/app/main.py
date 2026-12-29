@@ -8,7 +8,7 @@ import uvicorn
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import companies, errors, evidence, imports, intake, questions, report, runs, system
+from app.api import companies, errors, evidence, groups, imports, intake, questions, report, runs, system
 from app.api import settings as key_settings
 from app.api.deps import require_token
 from app.api.guard import refusal
@@ -63,6 +63,7 @@ def create_app(settings: Settings | None = None, services: Services | None = Non
         system.router,
         companies.router,
         intake.router,
+        groups.router,
         imports.router,
         runs.router,
         report.router,

@@ -3,9 +3,9 @@ import { Check, Minus, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { api, ask, Fault } from "@/api/client";
-import { imports } from "@/api/queries";
+import { imports, peerGroups } from "@/api/queries";
 import { Button } from "@/components/ui/Button";
-import { Toggle } from "@/components/ui/Field";
+import { Field, Select, Toggle } from "@/components/ui/Field";
 import { Stamp, Trouble } from "@/components/ui/States";
 import { Card } from "../Bubble";
 import { saveChat, useDraft } from "../chats";
@@ -47,6 +47,13 @@ export function Ready({ company, form, offlineAtFirst, onForm }: Props) {
       void go(`/console/run/${run_id}`);
     },
   });
+  const groups = useQuery(peerGroups);
+  const change = useMutation({
+    mutationFn: (group_id: string) => ask(api.POST("/companies", { body: { ...company, group_id } })),
+    onSuccess: () => {
+      for (const key of ["companies", "groups", "imports"]) void store.invalidateQueries({ queryKey: [key] });
+    },
+  });
   const needed = form.stages.find((s) => s.id === company.stage)?.required ?? [];
   const missing = missingFields(company, form);
   const labels = Object.fromEntries(formFields(form).map((f) => [f.id, f.label]));
@@ -69,6 +76,25 @@ export function Ready({ company, form, offlineAtFirst, onForm }: Props) {
           );
         })}
       </ul>
+      {groups.data && (
+        <div className="mt-5 border-t pt-4">
+          <Field label="Peer group" hint="The company is compared only with the firms of this group">
+            {(p) => (
+              <Select {...p} value={company.group_id ?? ""} disabled={change.isPending || start.isPending} onChange={(e) => change.mutate(e.target.value)}>
+                {!company.group_id && <option value="">Not chosen</option>}
+                {groups.data.groups
+                  .filter((g) => g.synthetic === !!company.synthetic)
+                  .map((g) => (
+                    <option key={g.group_id} value={g.group_id}>
+                      {g.name} ({g.files} {g.files === 1 ? "file" : "files"})
+                    </option>
+                  ))}
+              </Select>
+            )}
+          </Field>
+          {change.error && <Trouble error={change.error} />}
+        </div>
+      )}
       {empty.length > 0 && (
         <div className="mt-5 border-t pt-4">
           <h3>These parts will probably stay empty</h3>
@@ -101,7 +127,7 @@ export function Ready({ company, form, offlineAtFirst, onForm }: Props) {
         </div>
       )}
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <Button look="main" onClick={() => start.mutate()} disabled={start.isPending}>
+        <Button look="main" onClick={() => start.mutate()} disabled={start.isPending || change.isPending}>
           {start.isPending ? "Starting" : "Start analysis"}
         </Button>
         <Button onClick={onForm}>Open the full form</Button>

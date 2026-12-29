@@ -8,11 +8,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from app.core.logging import get_logger
+from app.repository.db.peer_groups import add_peer_groups
 
 log = get_logger("migrations")
 Step = Callable[[sqlite3.Connection], None]
 # The number of a step is the version that the database has after it. Version 1 is the schema of the first release.
-STEPS: dict[int, Step] = {}
+STEPS: dict[int, Step] = {2: add_peer_groups}
 KEEP = 3
 NAME = re.compile(r"^(update|daily)-\d{8}-\d{6}-\d{6}$")
 

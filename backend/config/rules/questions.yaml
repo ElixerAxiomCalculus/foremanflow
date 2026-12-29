@@ -1,25 +1,74 @@
 # Words that route a follow-up question to parts of the stored report. Words are matched at the start of a word.
-limits: {claims: 6, sentences_tokens: 700}
+limits: {claims: 3, sentences_tokens: 500}
 # Words found in most claims; they do not decide which claim fits best.
-common: [cost, costs, sales, company, peer, peers, high, low, gap, level, our, we]
-# Questions with one right answer: the claims that hold it.
-direct:
-  largest_gap:
-    pattern: '^(?!.*\b(?:technolog|capabilit|patent|scale|size|capital|inventor|asset|price|market))(?:.*\b(?:largest|biggest|greatest|highest|worst|main|top)\b(?:\W+\w+){0,4}\W+(?:gaps?|overspend\w*|excess)\b|.*\boverspend\w*\b.*\bmost\b)'
-    templates: [largest_sure, largest_unsure, largest_plain, gap_none]
-topics:
-  position: {sections: [position], words: [score, efficien, position, stand, rank, leading, behind, overall]}
-  peers: {sections: [peers], words: [peer, competitor, compar, rival, benchmark, who]}
-  costs: {sections: [gaps], words: [cost, spend, expens, material, employee, labour, labor, staff, power, fuel, energy, asset, ratio, margin, inventor, working capital, gap]}
-  technology: {sections: [technology], words: [technolog, capabilit, patent, process, automat, machine, coating, inspection, matur]}
-  market: {sections: [market], words: [market, demand, share, price, news, event, trade, import, export, tariff]}
-  potential: {sections: [potential], words: [potential, grow, ceiling, headroom, capacity, improve, first, priorit, lever, risk, plan, should]}
-  confidence: {sections: [confidence], words: [sure, certain, confiden, reliab, trust, missing, caveat, limit, accura]}
+common: [cost, costs, sales, company, peer, peers, high, low, gap, level, our, we, fix, first, should, which, what, how, much, firm, firms]
+# Only a new run can answer these, because they change the inputs or the peers.
 new_run:
-  - \bwhat if\b
-  - \bif (?:we|i|our)\b
-  - \bsuppose\b
-  - \bassum(?:e|ing)\b
-  - \b(?:add|remove|exclude|include|replace) (?:\w+ ){0,3}(?:peer|peers|firm|firms|company|companies|competitor|competitors)\b
-  - \b(?:re-?run|recalculate|recompute|refresh|update)\b
-  - \b(?:different|another|other) (?:year|period|product|industry|model|scenario)\b
+  - \bwhat if (?:we|i|our)\b
+  - \b(?:what happens|how would .*) if (?:we|i|our)\b
+  - \b(?:suppose|assum(?:e|ing)) (?:we|i|our|that we)\b
+  - \b(?:add|adds|remove|exclude|include|replace) (?:\w+ ){0,3}(?:peer|peers|firm|firms|company|companies|competitor|competitors)\b
+  - \b(?:re-?run|recalculate|recompute)\b
+  - \b(?:compare|run|repeat)\b.*\b(?:different|another|other) (?:year|period|peers|scenario|group)\b
+# Questions that ForemanFlow does not answer, in any run. claims: shown beside the message when the words of only_if occur.
+declined:
+  advice:
+    pattern: '\b(?:invest(?:ing|ment|or|ors)?|shares?|stocks?|valuation|worth buying|(?:should|shall|can) (?:we|i) (?:buy|sell|acquire|merge|borrow|raise|take a loan|hire|fire|lay off))\b(?!.*\bmarket share)'
+    except: '\bmarket shares?\b'
+    message: "ForemanFlow does not advise on investing, borrowing, hiring or buying firms. This report only shows how the figures compare with observed peers."
+    only_if: '$^'
+    claims: []
+  forecast:
+    pattern: '\b(?:forecasts?|predict\w*|projections?|outlook|future|next (?:year|quarter|month|\w+ years)|(?:in|over|within) (?:the )?(?:next|coming|\w+ years)|coming years?|by 20\d\d|will (?:our|we|the|my|sales|profits?|costs?|margins?))\b'
+    except: '$^'
+    message: "ForemanFlow does not forecast. It compares the figures with observed peers of the same time."
+    only_if: '\b(?:sales|revenue|turnover|grow\w*|sell|big)\b'
+    claims: [ceiling_room]
+closest: "The report does not answer this directly. These are its closest statements."
+no_gap: "The report confirms no gap for that cost. Its figures stand in the tables under Cost gaps."
+not_covered: "This report has no verified statement about that. It covers the position, the costs, the peers, the potential and how certain the figures are."
+# A question that compares a named cost with the peers starts with the ratio, and any other one with the gap.
+compares: '\b(?:higher|lower|bigger|smaller|compare[ds]?|against|than)\b'
+# A cost named in the question leads to the claims about that cost.
+lines:
+  employee_cost: {words: [employee, staff, labour, labor, salar, wage, payroll, people, team], labels: [employee cost]}
+  materials_cost: {words: [material, purchas], labels: [cost of materials, material cost]}
+  power_fuel: {words: [power, fuel, energy, electric], labels: [power and fuel]}
+  net_fixed_assets: {words: [asset, equipment], labels: [net fixed assets]}
+  other_expenses: {words: [overhead, other expense], labels: [other expenses]}
+# Questions with one right answer: the claims that hold it, in the order in which they are given.
+direct:
+  risk:
+    pattern: '\brisks?\b'
+    templates: [risk]
+  sure:
+    pattern: '\b(?:sure|certain|confident|reliable|trust|believe|accurate)\b'
+    templates: [dominant_peer, influence, position_behind_range, position_level_range, position_above_range, note]
+  largest_technology_gap:
+    pattern: '\b(?:technolog\w*|capabilit\w*|patents?)\b'
+    templates: [capability_behind, maturity, capability_unknown, lever_technology]
+    # Without such a claim the answer is that this part is empty, and no other claim takes its place.
+    only: technology
+  largest_gap:
+    pattern: '^(?!.*\b(?:scale|size|capital|inventor|asset|price|market))(?:.*\b(?:largest|biggest|greatest|highest|worst|main|top)\b(?:\W+\w+){0,4}\W+(?:gaps?|overspend\w*|excess|difference|problem|issue|weakness)\b|.*\boverspend\w*\b.*\bmost\b|.*\bspend\w* too much\b)'
+    templates: [main_difference, main_difference_only, main_difference_none, largest_sure, largest_unsure, largest_plain, gap_none]
+  priority:
+    pattern: '\b(?:first|priorit\w*|start|begin|focus|urgent|most important|fix|tackle|improve|reduce|lower|cut|save|what should (?:we|i)|where should (?:we|i)|what (?:can|do) (?:we|i) (?:do|change))\b'
+    templates: [main_difference, main_difference_only, main_difference_none, main_lever, largest_sure, largest_unsure, largest_plain, gap_none]
+  leaders:
+    pattern: '\b(?:who (?:is|are|does|do)\b.*\b(?:best|better|ahead|leading|most efficient|top|good)|which (?:firms?|compan\w+|peers?|competitors?)|best|leaders?|leading)\b'
+    templates: [peer_leading, group_out, group_in, peer_weight]
+  ceiling:
+    pattern: '\b(?:how much (?:more )?(?:could|can) we (?:sell|grow|make)|ceiling|headroom|potential|grow\w*|capacity)\b'
+    templates: [ceiling_room, headroom, plan_above]
+  score:
+    pattern: '\b(?:score|where do we stand|how (?:good|efficient|well)|position|efficien\w*|overall)\b'
+    templates: [position_behind_range, position_behind, position_level_range, position_level, position_above_range, position_above, position_range_model, position_outside, main_difference, main_difference_only, group_out, group_in]
+topics:
+  position: {sections: [position], words: [score, efficien, position, stand, rank, behind, overall, scale, size, small, large]}
+  peers: {sections: [peers], words: [peer, competitor, compar, rival, benchmark, leading, leader]}
+  costs: {sections: [gaps], words: [cost, spend, expens, ratio, margin, profit, inventor, working capital, gap, receivable, cash, asset]}
+  technology: {sections: [technology], words: [technolog, capabilit, patent, automat, coating, inspection, matur]}
+  market: {sections: [market], words: [market, demand, share, price, news, event, trade, import, export, tariff]}
+  potential: {sections: [potential], words: [potential, grow, ceiling, headroom, capacity, improve, lever]}
+  confidence: {sections: [confidence], words: [missing, caveat, limit, accura, data, left out, range]}

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { problemsOf } from "@/api/client";
-import { type Company, faultOf, type Form, formFields, lastYear, likelyEmpty, missingFields, valuesOf, withValues } from "@/console/intake/profile";
+import { type Company, faultOf, fits, type Form, formFields, lastYear, likelyEmpty, missingFields, valuesOf, withValues } from "@/console/intake/profile";
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const form: Form = read("../fixtures/form.json");
@@ -40,6 +40,12 @@ describe("company form", () => {
     const panel = { kind: "panel_template", status: "ok", records: 1300 };
     expect(likelyEmpty(demo, form, [panel], true).map((s) => s.section)).toEqual(["Technology", "Market"]);
     expect(likelyEmpty(demo, form, [{ ...panel, records: 0, status: "partial" }], false).map((s) => s.section)).toEqual(["Peers"]);
+  });
+  it("hides factory fields from a seller of services", () => {
+    const hidden = fields.filter((f) => !fits(f, true)).map((f) => f.id);
+    for (const id of ["steel_share", "machine_age", "shifts", "units_sold", "rejection_rate"]) expect(hidden).toContain(id);
+    expect(hidden).not.toContain("headcount");
+    expect(fields.every((f) => fits(f, false))).toBe(true);
   });
   it("knows the last financial year", () => {
     expect(lastYear(new Date(2026, 1, 1))).toBe("FY2025");

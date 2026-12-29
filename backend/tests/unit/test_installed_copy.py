@@ -141,14 +141,15 @@ def test_a_database_from_before_the_versions_is_upgraded_with_a_backup(settings)
 
 def test_a_failed_step_leaves_the_database_as_it_was(settings):
     store, *others = old_store(settings, "r1")
+    now = version_of(store)
 
     def broken(db):
         db.execute("DROP TABLE traces")
         raise RuntimeError("synthetic fault")
 
     with pytest.raises(MigrationFailed):
-        upgrade(store, others, settings.backup_dir, {2: add_column, 3: broken})
-    assert version_of(store) == 1 and "colour" not in columns(store)
+        upgrade(store, others, settings.backup_dir, {now + 1: add_column, now + 2: broken})
+    assert version_of(store) == now and "colour" not in columns(store)
     again = Store(make_engine(settings.store_url))
     assert again.run("r1") and again.traces(None) == []
     again.engine.dispose()

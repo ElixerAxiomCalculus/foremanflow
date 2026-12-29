@@ -6,11 +6,12 @@ from collections import defaultdict
 from itertools import permutations
 from typing import Any
 
-from app.contracts import Edge, Firm, Peer, Problem, Record, Result, Task
+from app.contracts import Edge, Firm, IndustryScope, Peer, Problem, Record, Result, Task
 from app.core.agent import BaseAgent, manifest
 from app.core.context import Context
 from app.core.errors import Unavailable
 from app.core.ids import slug
+from app.domain.industry import is_bearings
 from app.nlp.hub import ModelHub
 from app.nlp.names import normalise_name
 from app.nlp.passages import Passage, passages
@@ -62,7 +63,7 @@ class SupplyChainGraphBuilder(BaseAgent):
         "M10.3",
         "Supply-chain Graph Builder",
         "small_model",
-        "Chunk RawDocument Firm Peer Edge",
+        "Chunk RawDocument Firm Peer Edge IndustryScope",
         "Edge",
         "small",
         timeout_s=1800,
@@ -76,7 +77,8 @@ class SupplyChainGraphBuilder(BaseAgent):
         old = {(e.source, e.target, e.relation) for e in ctx.read(Edge)}
         cue = re.compile(rf"\b(?:{'|'.join(rules['cues'])})\b", re.IGNORECASE)
         rows = [p for p in passages(ctx, firms=False) if cue.search(p.text)]
-        found = [e for e in skeleton(rules, ctx.read(Peer)) if (e.source, e.target, e.relation) not in old]
+        chain = skeleton(rules, ctx.read(Peer)) if is_bearings(ctx.latest(IndustryScope)) else []
+        found = [e for e in chain if (e.source, e.target, e.relation) not in old]
         problems = []
         try:
             for p in rows:

@@ -23,6 +23,11 @@ def value_interval(figure: float, slack: float, score: tuple[float, float]) -> t
     return (1 - score[1]) * figure + slack, (1 - score[0]) * figure + slack
 
 
+def stands_out(raw: float, slack: float, figure: float) -> bool:
+    """More than the general reduction, by at least a hundredth of the figure."""
+    return raw > 1e-6 and slack > 0.01 * figure
+
+
 def ranking(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Yearly costs first, then capital; larger values first."""
     ordered = sorted(rows, key=lambda r: (r["kind"] == "capital", -r["value"], r["line"]))
@@ -62,11 +67,14 @@ class GapValuer(BaseAgent):
                     "line": line,
                     "kind": kind,
                     "label": labels[line]["label"].lower(),
+                    "name": labels[line]["label"],
                     "figure": figures[line],
                     "value": value,
                     "raw": raw[line],
                     "interval": limits,
                     "slack": slack,
+                    "stands_out": stands_out(raw[line], slack, figures[line]),
+                    "cut": raw[line] / figures[line] if figures[line] else 0.0,
                 }
             )
             if limits:
@@ -75,6 +83,7 @@ class GapValuer(BaseAgent):
             "gaps": ranking(rows),
             "theta": corrected,
             "raw_theta": row["theta"],
+            "general_cut": 1 - row["theta"],
             "scenario": main,
             "unit": panel.snapshot.unit,
             "period": row["period"],

@@ -92,7 +92,7 @@ export function FirstStart({ prefs }: { prefs: Prefs }) {
     >
       {step === 1 && (
         <>
-          <p className="text-xl">ForemanFlow compares the costs of your manufacturing company with the best observed peers. It shows where you stand and what each gap is worth. Every figure opens its source.</p>
+          <p className="text-xl">ForemanFlow compares the costs of your company with the best observed peers. It shows where you stand and what each gap is worth. Every figure opens its source.</p>
           <p className="border-l-2 border-ink pl-4 text-muted">It makes no forecasts and gives no advice. It has not been checked against real companies yet.</p>
         </>
       )}

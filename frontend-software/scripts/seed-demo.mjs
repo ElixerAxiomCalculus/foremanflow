@@ -28,11 +28,12 @@ async function upload(name, type, fields) {
   return (await call("/imports", { method: "POST", body: form })).json();
 }
 
-const panel = await upload("synthetic-panel.csv", "text/csv", { kind: "panel_template", synthetic: "true" });
+const { group_id } = await post("/peer-groups", { name: "Synthetic bearing example", synthetic: true });
+const panel = await upload("synthetic-panel.csv", "text/csv", { kind: "panel_template", group_id });
 console.log(`panel: ${panel.status}, ${panel.records} records`);
 for (const [file, firm] of [["", "03"], ["-05", "05"], ["-09", "09"]])
-  await upload(`synthetic-leaflet${file}.pdf`, "application/pdf", { kind: "investor_presentation", firm: `Synthetic Firm ${firm}`, synthetic: "true" });
-const { company_id } = await post("/companies", { ...JSON.parse(demo("company.json")), synthetic: true });
+  await upload(`synthetic-leaflet${file}.pdf`, "application/pdf", { kind: "investor_presentation", firm: `Synthetic Firm ${firm}`, group_id });
+const { company_id } = await post("/companies", { ...JSON.parse(demo("company.json")), synthetic: true, group_id });
 console.log(`company: ${company_id}`);
 
 if (process.argv.includes("--run") || process.argv.includes("--record")) {

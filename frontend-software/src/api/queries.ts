@@ -35,6 +35,8 @@ export const imports = (companyId?: string) =>
     queryFn: () => ask(api.GET("/imports", { params: { query: { limit: 200, ...(companyId ? { company_id: companyId } : {}) } } })),
   });
 
+export const peerGroups = queryOptions({ queryKey: ["groups"], queryFn: () => ask(api.GET("/peer-groups")) });
+
 export type Answer = Schemas["AnswerView"];
 export interface Report {
   synthetic: boolean;

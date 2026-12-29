@@ -2,7 +2,7 @@
 
 ## The question
 
-A production frontier is the best that observed firms achieve: the highest sales for given costs. ForemanFlow estimates this frontier for one industry and measures how far a company is from it. The five figures are net sales on one side, and materials, employees, net fixed assets, and power and fuel on the other.
+A production frontier is the best that observed firms achieve: the highest sales for given costs. ForemanFlow estimates this frontier for one industry and measures how far a company is from it. The method is the same for every industry; only the technology part and the industry codes are limited to bearings and some manufacturers. The five figures are net sales on one side, and materials, employees, net fixed assets, and power and fuel on the other.
 
 ## The run
 
@@ -62,6 +62,7 @@ The service has 26 modules with 125 agents and 375 sub-agents. An agent is a sma
 | The same input on another kind of processor | The same leading firms and statements; the scores of SFA, one of the models, moved by up to 0.008 |
 | With and without Qwen | Identical figures |
 | Statements with a source, synthetic run | 77 of 77 figures |
+| An invented software company with 30 invented peers | Runs to the report; the figures are the same with or without the bearing example beside it |
 | Reading real annual reports | **not measured** |
 | Finding the right peers | **not measured** |
 | Judging technology | **not measured** |

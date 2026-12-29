@@ -56,6 +56,23 @@ def firm_years(panel: Panel) -> dict[str, dict[str, Values]]:
     return dict(out)
 
 
+def missing_fields(years: Mapping[str, Values], table: Mapping[str, Any]) -> dict[str, list[str]]:
+    """The figures that each measure still needs from the company's last year."""
+    last = with_ebitda(years[max(years)]) if years else {}
+    out = {}
+    for name, spec in table["health"].items():
+        out[name] = [k for k in (*spec["over"], *spec["under"]) if last.get(k) is None]
+    return out
+
+
+def reason(fields: list[str], labels: Mapping[str, str]) -> str:
+    """Names what is missing, so the reader can fill it in."""
+    if not fields:
+        return "its figures cannot be divided"
+    names = [labels[f] + (" (or depreciation)" if f == "ebitda" else "") for f in fields]
+    return f"{' and '.join(names)} {'is' if len(names) == 1 else 'are'} missing"
+
+
 class FinancialHealthEngine(BaseAgent):
     manifest = manifest("M17.4", "Financial Health Engine", "engine", PANEL_READS, "AnalysisResult")
     sub_agents = {
@@ -84,7 +101,14 @@ class FinancialHealthEngine(BaseAgent):
             "labels": labels,
             "skipped": skipped,
         }
-        warnings = [f"{labels[k]} is left out: a figure is missing." for k in skipped]
+        absent = missing_fields(history(ctx.profile(), panel.snapshot.unit), table)
+        groups = ctx.config.load("intake")["groups"].values()
+        names = {k: f["label"] for g in groups for k, f in g["fields"].items()}
+        if skipped:
+            values["missing"] = {str(i): absent.get(k, []) for i, k in enumerate(skipped)}
+        notes = {k: reason(v, names) for k, v in absent.items()}
+        notes["margin_volatility"] = "it needs the net sales and operating profit of at least three years"
+        warnings = [f"{labels[k]} is left out: {notes[k]}." for k in skipped]
         return Result.of(
             [
                 AnalysisResult(

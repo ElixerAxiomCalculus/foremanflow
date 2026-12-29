@@ -4,12 +4,15 @@ from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
+from app.analysis.panel_cells import last_sales
 from app.contracts import (
     ApprovalRecord,
     Claim,
     CodeMatch,
     IndustryScope,
+    Observation,
     Peer,
+    PeerGroup,
     Record,
     ReportBlock,
     Result,
@@ -20,6 +23,10 @@ from app.contracts import (
 from app.core.agent import BaseAgent, manifest
 from app.core.context import Context
 from app.core.errors import InvalidField
+from app.domain.industry import is_bearings
+
+# The role tells the size within the panel; it says nothing about efficiency.
+SIZES = {"leader": "large", "mid_tier": "medium", "small": "small"}
 
 
 class ScopeEdits(BaseModel):
@@ -43,6 +50,22 @@ def check_shape(edits: dict[str, Any], shape: type[BaseModel]) -> None:
         raise InvalidField("some edits have the wrong shape", findings=findings) from error
 
 
+def code_note(scope: IndustryScope | None, gaps: dict[str, list[str]]) -> str | None:
+    """Why the industry code is missing or not sure, in plain words."""
+    if scope is None or (scope.codes and scope.decision == "accepted"):
+        return None
+    reason = next((r for r, parts in gaps.items() if any("industry code" in p for p in parts)), None)
+    if scope.codes:
+        return (
+            f"These codes come from a word search only, because {reason}."
+            if reason
+            else "The agent is not sure about these codes."
+        )
+    if reason:
+        return f"No industry code was suggested, because {reason}."
+    return "No code of the list fits this product. The list covers only some manufacturers."
+
+
 def c1_view(ctx: Context) -> dict[str, Any]:
     """Scope and variables for approval."""
     scope, variables = ctx.latest(IndustryScope), ctx.latest(VariableSet)
@@ -52,15 +75,27 @@ def c1_view(ctx: Context) -> dict[str, Any]:
         "variables": variables.model_dump(mode="json") if variables else None,
         "thresholds_calibrated": bool(ctx.config.load("thresholds")["calibrated"]),
         "codes_reviewed": bool(ctx.config.load("scope/codes")["reviewed"]),
+        "code_note": code_note(scope, ctx.without_models()),
+        "technology_covered": is_bearings(scope),
+        "without_models": ctx.without_models(),
         "editable": ["product", "codes", "inputs", "outputs"],
     }
 
 
 def c2_view(ctx: Context) -> dict[str, Any]:
     """Peer list with evidence for approval."""
-    peers = [p.model_dump(mode="json") for p in ctx.read(Peer)]
+    unit = ctx.config.get("variables", "canonical_unit")
+    sales = last_sales([o for o in ctx.read(Observation) if o.company_id is None], unit)
+    peers = []
+    for p in ctx.read(Peer):
+        value, year = sales.get(p.firm_id, (None, None))
+        peers.append(p.model_dump(mode="json") | {"size": SIZES.get(p.role), "sales": value, "sales_year": year})
+    group = ctx.services.store.get(ctx.group_id) if ctx.group_id else None
     return {
         "gate": "C2",
+        "group": {"id": group.id, "name": group.name} if isinstance(group, PeerGroup) else None,
+        "sales_unit": unit,
+        "without_models": ctx.without_models(),
         "peers": peers,
         "without_evidence": [p["firm_id"] for p in peers if p["decision"] == "include" and not p["evidence"]],
         "thresholds_calibrated": bool(ctx.config.load("thresholds")["calibrated"]),
@@ -69,12 +104,12 @@ def c2_view(ctx: Context) -> dict[str, Any]:
 
 
 def c3_view(ctx: Context) -> dict[str, Any]:
-    """Report blocks and flagged claims for approval."""
+    """The complete draft report and its flagged claims."""
     blocks = sorted(ctx.read(ReportBlock), key=lambda b: b.order)
     flagged = [v.model_dump(mode="json") for v in ctx.read(Verdict) if v.decision != "pass"]
     return {
         "gate": "C3",
-        "blocks": [{"order": b.order, "section": b.section, "title": b.title} for b in blocks],
+        "blocks": [b.model_dump(mode="json", exclude={"company_id", "run_id", "supersedes"}) for b in blocks],
         "claims": len(ctx.read(Claim)),
         "flagged": flagged[:50],
         "editable": ["note"],
@@ -124,7 +159,7 @@ class ApprovalGatekeeper(BaseAgent):
         "M01.4",
         "Approval Gatekeeper",
         "human",
-        "IndustryScope VariableSet Peer ReportBlock Claim Verdict",
+        "IndustryScope VariableSet Peer Observation ReportBlock Claim Verdict",
         "ApprovalRecord IndustryScope VariableSet Peer",
     )
     sub_agents = {"C1 scope and variables": c1_view, "C2 peer list": c2_view, "C3 final report": c3_view}

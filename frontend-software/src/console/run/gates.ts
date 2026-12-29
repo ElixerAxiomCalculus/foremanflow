@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, ask, Fault } from "@/api/client";
+import type { ReportBlock } from "@/api/events";
 import type { Gate, GateNote } from "../chats";
 
 export interface Code {
@@ -21,6 +22,8 @@ export interface Scope {
   } | null;
   thresholds_calibrated: boolean;
   codes_reviewed: boolean;
+  code_note?: string | null;
+  technology_covered?: boolean;
 }
 export interface Peer {
   firm_id: string;
@@ -30,16 +33,21 @@ export interface Peer {
   reason: string;
   found_by: string[];
   evidence: { record_id: string; quote: string | null; source_ref: string | null }[];
+  size?: "large" | "medium" | "small" | null;
+  sales?: number | null;
+  sales_year?: string | null;
 }
 export interface Peers {
   gate: "C2";
+  group?: { id: string; name: string } | null;
+  sales_unit?: string;
   peers: Peer[];
   without_evidence: string[];
   thresholds_calibrated: boolean;
 }
 export interface Final {
   gate: "C3";
-  blocks: { order: number; section: string; title: string }[];
+  blocks: ReportBlock[];
   claims: number;
   flagged: { claim_key: string; checker: string; decision: string; reason: string }[];
 }
@@ -48,7 +56,7 @@ export type Pending = Scope | Peers | Final;
 export const GATES: Record<Gate, { title: string; ask: string; done: string }> = {
   C1: { title: "Scope and variables", ask: "Is this the right product, and are these the right inputs and outputs?", done: "Scope and variables" },
   C2: { title: "Peers", ask: "Are these the firms to compare with?", done: "Peers" },
-  C3: { title: "Final report", ask: "May the report be released?", done: "Final report" },
+  C3: { title: "Final report", ask: "Read the draft below. May the report be released?", done: "Final report" },
 };
 
 const NONE = { inputs: [], outputs: [] };
@@ -81,6 +89,26 @@ export function peerEdits({ peers }: Peers, choices: Choices): { include?: strin
   const include = changed("include");
   const exclude = changed("exclude");
   return { ...(include.length ? { include } : {}), ...(exclude.length ? { exclude } : {}) };
+}
+
+export interface Order {
+  by: "name" | "size" | "sales" | "year";
+  down: boolean;
+}
+const SIZES = ["small", "medium", "large"];
+
+/** The firms that fit the search, sorted; an unknown value always comes last. */
+export function sortPeers(peers: Peer[], { by, down }: Order, search: string): Peer[] {
+  const value = (p: Peer) => (by === "name" ? p.name : by === "size" ? (p.size ? SIZES.indexOf(p.size) : null) : by === "sales" ? p.sales : p.sales_year) ?? null;
+  const words = search.trim().toLowerCase();
+  return peers
+    .filter((p) => p.name.toLowerCase().includes(words))
+    .sort((a, b) => {
+      const [x, y] = [value(a), value(b)];
+      if (x === null || y === null) return Number(x === null) - Number(y === null);
+      const step = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "en", { numeric: true });
+      return (down ? -step : step) || a.name.localeCompare(b.name, "en", { numeric: true });
+    });
 }
 
 /** What was approved: the proposal with the changes of the user. */

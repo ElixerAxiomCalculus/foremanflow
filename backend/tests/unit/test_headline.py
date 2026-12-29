@@ -8,7 +8,7 @@ from app.assurance.claim_maker import ClaimMaker
 from app.assurance.m21_interpretation.finance_interpreter import gap_claims, position_claims
 from app.contracts import AnalysisResult
 from app.delivery.m23_visualisation.table_card_builder import metric_card
-from app.delivery.m24_report.follow_up_answerer import question_router
+from app.delivery.m24_report.follow_up_answerer import best_claims, question_router
 
 
 def result(topic, values, **more):
@@ -20,7 +20,7 @@ def maker(services):
 
 
 def line(label, kind, value, raw, low, high):
-    return {"label": label, "kind": kind, "value": value, "raw": raw, "interval": [low, high]}
+    return {"line": label, "label": label, "kind": kind, "value": value, "raw": raw, "interval": [low, high]}
 
 
 LINES = [
@@ -100,3 +100,19 @@ def test_question_on_the_largest_gap_is_routed(services, question, direct):
 def test_card_shows_the_raw_value():
     row = metric_card("Cost score", 0.83, "ratio", "", 0.80, 0.86, raw=0.87)[0]
     assert (row["value"], row["low"], row["high"], row["raw"]) == ("0.83", "0.80", "0.86", "0.87")
+
+
+@pytest.mark.parametrize(
+    ("question", "first"),
+    [
+        ("Are our power costs higher than those of our peers?", "ratio_worse_percent"),
+        ("Why is our power cost a problem?", "largest_sure"),
+        ("What is the gap in materials cost worth?", None),
+    ],
+)
+def test_a_named_cost_is_answered_with_that_cost(services, question, first):
+    gap = gaps(services, [line("power and fuel", "cost", 4.0, 3.0, 3.5, 4.5)])["largest_sure"]
+    ratio = gap.model_copy(update={"key": "c90", "template_id": "ratio_worse_percent"})
+    table = services.config.load("rules/questions")
+    found = best_claims(question, [gap, ratio], question_router(question, table), table)
+    assert (found[0].template_id if found else None) == first

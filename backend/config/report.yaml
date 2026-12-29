@@ -12,6 +12,19 @@ column_names: {name: Firm, firm: Firm, score: Raw cost score, low: Range from, h
 brief_sections: [position, gaps, confidence]
 brief_claims: 8
 technology_stake: 0.1
+model_parts:
+  M01.1: The plan of the run is the standard plan
+  brief: The brief uses the fixed wording
+  position: The section Position uses the fixed wording
+  peers: The section Peers uses the fixed wording
+  gaps: The section Cost gaps uses the fixed wording
+  technology: The section Technology uses the fixed wording
+  market: The section Market uses the fixed wording
+  potential: The section Potential uses the fixed wording
+table_notes:
+  lever_table: The places to look are only suggestions. The certainty describes the gap, not the suggestion.
+  gap_values: Every bar holds the general reduction that applies to all inputs. Only a cost that is named above stands out on its own.
 standing_notes:
+  supported: The cost comparison works for any industry with a good peer file. The technology part does not cover this industry, so this report has none.
   thresholds: The cut-off values of the small models are starting values. They are not yet calibrated on labelled examples.
 disclaimer: Benchmarks against observed peers. Not a forecast, and no statement about cause.

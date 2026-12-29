@@ -4,7 +4,7 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
-from app.contracts import RawDocument, SourceTier, utc_now
+from app.contracts import PeerGroup, RawDocument, SourceTier, utc_now
 from app.core.settings import BACKEND_ROOT
 from app.intake.m03_company_intake.form import fields
 from app.main import create_app
@@ -14,9 +14,10 @@ from tests.fixtures.synthetic import panel_csv
 
 @pytest.fixture
 def client(services):
-    second = make_profile("co2").model_copy(update={"id": "p2", "name": "Second Synthetic Company"})
+    shared = PeerGroup(id="g1", name="Synthetic shared files", synthetic=True)
+    second = make_profile("co2", group_id="g1").model_copy(update={"id": "p2", "name": "Second Synthetic Company"})
     real = make_profile("co3", synthetic=False).model_copy(update={"id": "p3"})
-    services.store.add([make_profile(), second, real])
+    services.store.add([shared, make_profile(group_id="g1"), second, real])
     with TestClient(create_app(services=services), base_url="http://127.0.0.1", raise_server_exceptions=False) as c:
         c.services = services
         yield c
@@ -24,7 +25,7 @@ def client(services):
 
 def put(client, kind, text="synthetic text", **form):
     files = {"file": ("synthetic.csv", text, "text/csv")}
-    answer = client.post("/imports", files=files, data={"kind": kind, "synthetic": "true", **form})
+    answer = client.post("/imports", files=files, data={"kind": kind, "synthetic": "true", "group_id": "g1", **form})
     assert answer.status_code == 201, answer.text
     return answer.json()
 
@@ -102,3 +103,16 @@ def test_withdrawn_file_leaves_the_list(client):
     client.services.store.add([client.services.store.get(gone).revise(doc_type="withdrawn")])
     ids, body = listed(client)
     assert ids == [kept] and body["total"] == 1
+
+
+def test_the_group_decides_whether_a_file_is_synthetic(client):
+    group = client.post("/peer-groups", json={"name": "Invented group", "synthetic": True}).json()["group_id"]
+
+    def send(**fields):
+        file = {"file": ("news.txt", b"Synthetic news, invented for a test.", "text/plain")}
+        return client.post("/imports", data={"kind": "news", "group_id": group, **fields}, files=file)
+
+    assert send().status_code == 201
+    [saved] = client.get("/imports").json()["imports"]
+    assert saved["synthetic"] and saved["group_id"] == group
+    assert send(synthetic="false").status_code == 422

@@ -8,7 +8,7 @@ from typing import Any
 from scipy.stats import kendalltau
 
 from app.analysis.leading import TIE, Scores, vote
-from app.contracts import AnalysisResult, PanelSnapshot, Result, Task
+from app.contracts import AnalysisResult, PanelSnapshot, Peer, Result, Task
 from app.core.agent import BaseAgent, manifest
 from app.core.context import Context
 
@@ -65,8 +65,14 @@ def sample_warning(model: Mapping[str, Any] | None) -> str | None:
     return f"Only {model['firm_years']} firm-years; rule R7 asks for {model['needed']}."
 
 
+def listed(names: list[str], most: int = 12) -> str:
+    """Names in one line; a long list says how many follow."""
+    shown = names if len(names) <= most else [*names[:most], f"{len(names) - most} more"]
+    return " and ".join([", ".join(shown[:-1]), shown[-1]]) if len(shown) > 1 else "".join(shown)
+
+
 class Adjudicator(BaseAgent):
-    manifest = manifest("M16.6", "Adjudicator", "engine", "AnalysisResult PanelSnapshot", "AnalysisResult")
+    manifest = manifest("M16.6", "Adjudicator", "engine", "AnalysisResult PanelSnapshot Peer", "AnalysisResult")
     sub_agents = {"3-of-4 model vote": vote, "Disagreement flag": disagreements, "Sample-size warning": sample_warning}
 
     async def run(self, task: Task, ctx: Context) -> Result:
@@ -104,9 +110,12 @@ class Adjudicator(BaseAgent):
         for name, (firm, year) in years.items():
             last[firm] = max(last.get(firm, ("", "")), (year, name))
         leading = set(ballot["leading"])
+        known = {p.firm_id: p.name for p in ctx.read(Peer)}
+        firms = sorted(f for f, (_, n) in last.items() if n in leading)
         values = {
             **ballot,
-            "leading_firms": sorted(f for f, (_, n) in last.items() if n in leading),
+            "leading_firms": firms,
+            "leading_names": listed([known.get(f, f) for f in firms]),
             "voter_count": len(voters),
             "silent": silent,
             "agreement": agreement(voters),

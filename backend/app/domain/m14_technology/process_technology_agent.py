@@ -7,6 +7,7 @@ from typing import Any
 from app.contracts import (
     CompanyProfile,
     Fact,
+    IndustryScope,
     Problem,
     Record,
     Result,
@@ -17,6 +18,7 @@ from app.contracts import (
 from app.core.agent import BaseAgent, manifest
 from app.core.context import Context
 from app.core.errors import Unavailable
+from app.domain.industry import is_bearings
 from app.nlp.hub import ModelHub
 from app.nlp.passages import Passage, passages
 from app.nlp.text import short_quote
@@ -79,7 +81,7 @@ class ProcessTechnologyAgent(BaseAgent):
         "M14.5",
         "Process Technology Agent",
         "small_model",
-        "Chunk RawDocument Peer Fact CompanyProfile TechObservation",
+        "Chunk RawDocument Peer Fact CompanyProfile IndustryScope TechObservation",
         "TechObservation",
         "small",
         timeout_s=1800,
@@ -91,6 +93,8 @@ class ProcessTechnologyAgent(BaseAgent):
     }
 
     async def run(self, task: Task, ctx: Context) -> Result:
+        if not is_bearings(ctx.latest(IndustryScope)):
+            return Result.missing("capability list for this industry")
         rules, capabilities = ctx.config.load("rules/technology"), ctx.config.load("taxonomy/bearings")["capabilities"]
         cut = band(ctx.config.load("thresholds"), "capability")
         known = {(o.firm_id, o.capability, o.document_id, o.level) for o in ctx.read(TechObservation)}

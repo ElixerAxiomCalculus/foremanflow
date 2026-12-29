@@ -4,11 +4,12 @@
     "date": "2026-12-30",
     "summary": "The first public version: the whole analysis on your own Windows computer.",
     "added": [
-      "Comparison of a manufacturing company with the best observed peers: cost score with its range, cost gaps, ratios, technology and market position.",
-      "Three approvals that belong to you: the scope, the peers and the final report.",
+      "Comparison of a company with the best observed peers: cost score with its range, the cost that stands out, ratios and market position. The cost comparison works for any industry with a good peer file; the technology part and the industry codes exist only for bearings and some manufacturers.",
+      "Named peer groups: a company is compared only with the firms of its own group.",
+      "Three approvals that belong to you: the scope, the peers and the complete draft of the report.",
       "A source behind every figure, with page and quote or the calculation it comes from.",
       "Reports on screen, as PDF and as HTML, in a brief and a full form.",
-      "Questions about a finished report, answered from its checked findings only.",
+      "Questions about a finished report, answered from its checked findings only, without forecasts or advice.",
       "Three sizes of installation: Basic, Full, and Full with Qwen.",
       "Your own free data keys for SEC EDGAR, OpenAlex, EPO Open Patent Services and UN Comtrade, all optional.",
       "Automatic updates that keep your companies, runs and keys."

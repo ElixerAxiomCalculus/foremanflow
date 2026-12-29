@@ -1,16 +1,17 @@
-# line: input with a computed gap. Levers are places to look at first, never promised savings.
+# line: input with a computed gap. Places to look at, never promised savings. bearings: used only when the approved scope is bearings.
 cost:
-  materials_cost:
-    - {id: material_yield, text: "Material yield, scrap and grinding allowance", when: always}
-    - {id: purchase_terms, text: "Purchase price and supplier terms for steel and rings", when: always}
-  employee_cost:
-    - {id: labour_hours, text: "Labour hours per bearing and line balance", when: always}
-  power_fuel:
-    - {id: energy_use, text: "Energy use of heat treatment, compressors and grinding", when: always}
-  net_fixed_assets:
-    - {id: asset_use, text: "Machine utilisation and idle assets", when: always}
-  other_expenses:
-    - {id: overheads, text: "Freight, stores, repairs and other overheads", when: always}
+  neutral:
+    materials_cost: ["quantities used and waste", "purchase prices and supplier terms"]
+    employee_cost: ["team size, pay and output per person"]
+    power_fuel: ["energy use, tariffs and idle hours"]
+    net_fixed_assets: ["use of equipment and offices, and assets that stand idle"]
+    other_expenses: ["rent, travel, outside services and other overheads"]
+  bearings:
+    materials_cost: ["material yield, scrap and grinding allowance", "purchase price and supplier terms for steel and rings"]
+    employee_cost: ["labour hours per bearing and line balance"]
+    power_fuel: ["energy use of heat treatment, compressors and grinding"]
+    net_fixed_assets: ["machine utilisation and idle assets"]
+    other_expenses: ["freight, stores, repairs and other overheads"]
 technology:
   raceway_super_finishing: "Raceway super-finishing capability"
   ceramic_hybrid_balls: "Ceramic (hybrid) rolling elements"
@@ -20,8 +21,8 @@ technology:
   heat_treatment: "Heat treatment"
   digital_production: "Digital production control"
 scale:
-  too_small: "Volume: the plant works below the most productive size"
-  too_large: "Structure: the firm works above the most productive size"
+  too_small: "volume: the company works below the most productive size"
+  too_large: "structure: the company works above the most productive size"
   tolerance: 0.02
 certainty:
   high: "The whole interval lies above zero"

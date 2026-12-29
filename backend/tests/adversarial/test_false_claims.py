@@ -64,6 +64,7 @@ def desk(make_services):
         {
             "votes": {"synthetic-alpha FY2025": 4, "synthetic-beta FY2025": 1},
             "voter_count": 4,
+            "leading_names": "Synthetic Alpha Bearings",
             "company": {"votes": 1, "voter_count": 4},
         },
     )
@@ -134,11 +135,7 @@ def desk(make_services):
     )
     make.add(
         "peer_leading",
-        {
-            "firm": (r["alpha"], "name"),
-            "votes": (r["group"], "votes/synthetic-alpha FY2025"),
-            "voters": (r["group"], "voter_count"),
-        },
+        {"voters": (r["group"], "voter_count"), "firms": (r["group"], "leading_names")},
         [r["group"]],
     )
 
@@ -237,7 +234,7 @@ FALSE = {
     ),
     "name swapped without its record": (WEIGHT, lambda c, r: slot(c, "firm", value=r["beta"].name)),
     "votes of another firm": (
-        LEAD,
+        "group_out",
         lambda c, r: slot(c, "votes", path="values/votes/synthetic-beta FY2025", value="1"),
     ),
     "level given to another firm": (CAP, lambda c, r: slot(c, "firm", record_id=r["beta"].id, value=r["beta"].name)),

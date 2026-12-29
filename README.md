@@ -1,8 +1,8 @@
 # ForemanFlow
 
-ForemanFlow shows the founder of a manufacturing company where its costs stand against the best observed peers, and opens the source of every figure. It runs completely on your own Windows computer, without an account.
+ForemanFlow shows a founder where the costs of the company stand against the best observed peers, and opens the source of every figure. It runs completely on your own Windows computer, without an account.
 
-*ForemanFlow estimates how efficient a manufacturer is against the best observed peers. It is not related to The Foreman (server management) or the Procfile tool named Foreman.*
+*ForemanFlow estimates how efficient a company is against the best observed peers. It is not related to The Foreman (server management) or the Procfile tool named Foreman.*
 
 ![A finished report about an invented company: the cost score with its range beside a chart of sales against inputs](docs/images/report.png)
 
@@ -63,7 +63,8 @@ The figures come from published methods (data envelopment analysis, stochastic f
 - It was tested on synthetic companies and on published examples. On two published studies it gives the same ranking, with a rank correlation of 1.000.
 - It has **not** been measured on real annual reports yet. How well it reads them, finds peers and judges technology is unknown.
 - In synthetic tests, about four in ten firms that it names as leading are not truly leading. The usual simple method does worse, with about five in ten. Treat the leading group as a list to examine.
-- The first industry is ball bearings. The list of technologies and their weights is a draft.
+- The cost comparison works for any industry with a good peer file. The technology part and the industry codes exist only for bearings and some manufacturers; for every other industry the technology part stays empty and says so.
+- The list of technologies and their weights is a draft.
 - Results are benchmarks against observed firms. They are not forecasts and not advice.
 
 ## Build it from source

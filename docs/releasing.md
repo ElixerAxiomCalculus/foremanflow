@@ -42,7 +42,7 @@ In the working repository:
 In this repository:
 
 5. When all checks are green, set the tag: `git tag v1.0.1`, then `git push origin v1.0.1`.
-6. The workflow *Release* tests, builds, tries the installer on a clean Windows machine and makes a **draft**.
+6. The workflow *Release* tests, builds, tries the installer on a clean Windows machine and makes a **draft**. As long as nothing is published, you can delete the tag, set it on a newer commit and push it: the new draft replaces the old one. A published version is never replaced; it needs a new version number.
 7. Install the draft on a second computer. Then press **Publish**. From this moment on the apps offer the update.
 
 After publishing, `node scripts/installer.mjs <installer> <version>` in the working repository puts size and SHA-256 on the website.

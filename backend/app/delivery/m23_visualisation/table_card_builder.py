@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from app.analysis.m16_frontier.adjudicator import LABELS
+from app.assurance.m21_interpretation.finance_interpreter import as_good
 from app.contracts import AnalysisResult, ChartSpec, ControlNote, PanelSnapshot, Peer, Record, Result, Task
 from app.core.agent import BaseAgent, manifest
 from app.core.context import Context
@@ -24,7 +25,7 @@ def peer_table(group: AnalysisResult, peers: dict[str, Peer], mix: dict[str, flo
         rows.append(
             {
                 "Firm": peer.name if peer else firm,
-                "Role": peer.role.replace("_", " ") if peer else "unknown",
+                "Size": {"leader": "large", "mid_tier": "medium"}.get(peer.role, peer.role) if peer else "unknown",
                 "Leading group": "yes" if firm in leading else "no",
                 "Weight in mix": render(weights.get(firm, 0.0), "share"),
                 "Evidence": proof.quote[:160] if proof else "",
@@ -63,7 +64,7 @@ def ratio_rows(result: AnalysisResult) -> Rows:
                 "Peer median": render(r["median"], style) + tail,
                 "Percentile": render(r["percentile"], "integer"),
                 "Percentile in size band": render(band["percentile"], "integer") if band else "too few firms",
-                "Better": r["better"],
+                "Better when": {"low": "lower", "high": "higher"}.get(r["better"], "neither"),
             }
         )
     return out
@@ -82,7 +83,19 @@ def target_rows(result: AnalysisResult, labels: dict[str, Any], unit: str) -> Ro
     ]
 
 
-def lever_rows(result: AnalysisResult, unit: str) -> Rows:
+def against_median(ranks: AnalysisResult | None, lines: dict[str, str], line: str | None) -> str:
+    """The ratio of a cost beside its gap, and whether it is as good as the middle of the peers."""
+    ratio = ranks.values["ratios"].get(lines.get(line or "", "")) if ranks else None
+    if ranks is None or ratio is None:
+        return "no ratio"
+    key = lines[line or ""]
+    style = {"%": "percent", "days": "integer"}.get(ranks.values["units"][key], "ratio")
+    word = "as good or better" if as_good(ratio) else "weaker"
+    return f"{word}: {render(ratio['value'], style)} against {render(ratio['median'], style)}"
+
+
+def lever_rows(result: AnalysisResult, unit: str, ranks: AnalysisResult | None, lines: dict[str, str]) -> Rows:
+    """One row for each gap; the certainty belongs to the gap, not to the places."""
     out = []
     for r in result.values["levers"]:
         if r["type"] == "cost":
@@ -92,8 +105,16 @@ def lever_rows(result: AnalysisResult, unit: str) -> Rows:
             size = render(r["loss"], "share") + " scale loss"
         else:
             size = f"level {r['levels'][0]} against {r['levels'][1]}"
+        name = {"cost": r.get("label", "")[:1].upper() + r.get("label", "")[1:], "scale": "Scale"}.get(r["type"])
         out.append(
-            {"Rank": r["rank"], "Place to look": r["text"], "Type": r["type"], "Gap": size, "Certainty": r["certainty"]}
+            {
+                "Rank": r["rank"],
+                "Gap": name or "Technology",
+                "Size": size,
+                "Ratio against the peer median": against_median(ranks, lines, r.get("gap")),
+                "Certainty of the gap": r["certainty"],
+                "Places to look": r["text"],
+            }
         )
     return out
 
@@ -137,6 +158,8 @@ class TableCardBuilder(BaseAgent):
         row = env.values["company"].get(main, {}) if env and main else {}
         plan = scen.values["scenarios"].get(scen.values["main"], {}) if scen and scen.values["main"] else {}
         bounds = unc.intervals.get("company", (None, None)) if unc else (None, None)
+        ratios = ctx.config.load("ratios")["ratios"]
+        lines = {r["line"]: k for k, r in ratios.items() if r.get("line")}
         rows: dict[str, Rows] = {}
         if row.get("theta") is not None:
             if unc and bounds[0] is not None:
@@ -156,7 +179,7 @@ class TableCardBuilder(BaseAgent):
         if ranks := found.get("percentiles"):
             rows["ratio_table"] = ratio_rows(ranks)
         if levers := found.get("levers"):
-            rows["lever_table"] = lever_rows(levers, unit)
+            rows["lever_table"] = lever_rows(levers, unit, ranks, lines)
         out: list[Record] = []
         for item in [i for i in plans[-1].values["charts"] if i["kind"] != "chart" and rows.get(i["id"])]:
             out.append(

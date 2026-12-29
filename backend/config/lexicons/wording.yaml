@@ -7,6 +7,11 @@ forecast: ["forecasts?", "predicts?", "predicted", "projections?", "is going to"
   "by the end of", "shall grow", "in future"]
 certainty: ["definitely", "certainly", "undoubtedly", "clearly", "proves?", "proven", "always", "never", "no doubt",
   "without question", "obviously"]
+# A draft may use these words only when the template of its claim has them.
+meaning: ["fewer than", "less than", "more than", "at least", "at most", "up to", "only", "just", "almost", "nearly",
+  "roughly", "approximately", "over", "under", "above", "below", "higher", "lower", "highest", "lowest", "larger",
+  "smaller", "largest", "smallest", "better", "worse", "best", "worst", "stronger", "weaker", "ahead", "behind"]
+negation: ["not", "no", "never", "none", "neither", "nor", "without", "cannot", "[a-z]+n't"]
 number_words: [zero, one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen,
   fifteen, sixteen, seventeen, eighteen, nineteen, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety,
   hundred, thousand, lakh, lakhs, crore, crores, million, billion, half, third, quarter, double, triple, twice, thrice,

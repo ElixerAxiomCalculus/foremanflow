@@ -75,7 +75,9 @@ class EvidenceVerifier(BaseAgent):
         chosen_by_hand: dict[str, Observation] = {}
         for o in ctx.read(Observation):
             if o.provenance.method == "manual" and o.company_id is None:
-                chosen_by_hand.setdefault(o.firm_id, o)
+                known = chosen_by_hand.setdefault(o.firm_id, o)
+                if (o.variable == "net_sales", o.fiscal_year) > (known.variable == "net_sales", known.fiscal_year):
+                    chosen_by_hand[o.firm_id] = o
         out: list[Record] = []
         problems = []
         for peer in [p for p in peers if p.decision == "review" and not p.approved]:
@@ -101,7 +103,7 @@ class EvidenceVerifier(BaseAgent):
             hand = chosen_by_hand.get(peer.firm_id)
             if hand and not passages:
                 source = f"{hand.provenance.source_ref}, {hand.provenance.locator}"
-                line = f"{hand.variable.replace('_', ' ')} {hand.value} {hand.unit}"
+                line = f"{hand.variable.replace('_', ' ')} {hand.value} {hand.unit}, {hand.fiscal_year}"
                 evidence = [bind(hand.id, line, source, int(hand.provenance.tier))]
                 decision, reason = (
                     "include",

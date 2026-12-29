@@ -6,7 +6,8 @@ import pytest
 
 from app.contracts import CompletenessReport, ControlNote, Figure, RawDocument, StageDecision, Task, utc_now
 from app.intake.m03_company_intake.field_validator import validate
-from app.intake.m03_company_intake.intake_interviewer import next_step
+from app.intake.m03_company_intake.form import open_fields
+from app.intake.m03_company_intake.intake_interviewer import next_step, question_for, read_quote
 from app.nlp.quantities import convert_money, parse_number, parse_quantity, unit_in_header
 from app.repository.vault import save_raw
 from tests.conftest import make_profile
@@ -150,3 +151,61 @@ async def test_statement_file_is_mapped_for_confirmation(services, context):
         ("employee_cost", "FY2025"): ("3370", "INR lakh"),
         ("employee_cost", "FY2024"): ("3100", "INR lakh"),
     }
+
+
+@pytest.mark.parametrize(
+    ("field", "quote", "value"),
+    [
+        ("products", "We make flight software", ["flight software"]),
+        ("products", "flight software and satellite ground control software",
+         ["flight software", "satellite ground control software"]),
+        ("products", "Our main products are ball bearings, housings", ["ball bearings", "housings"]),
+        ("products", "design software", ["design software"]),
+        ("location", "in Bengaluru", "Bengaluru"),
+        ("location", "We are based in Navi Mumbai.", "Navi Mumbai"),
+        ("markets", "for the aerospace market", ["aerospace"]),
+        ("name", "We are called OrbiLekh", "OrbiLekh"),
+        ("name", "The Software Company", "The Software Company"),
+        ("business", "We write software", "services"),
+        ("business", "we manufacture pumps", "goods"),
+        ("listed", "we are not listed", "no"),
+        ("stage", "no such word", None),
+    ],
+)  # fmt: skip
+def test_chat_values_are_clean(services, field, quote, value):
+    found = read_quote(field, quote, services.config.load("intake"), "INR crore")
+    assert (found["value"] if found else None) == value
+
+
+@pytest.mark.parametrize(
+    ("message", "period"),
+    [
+        ("Net sales in FY2026 were 48 crore rupees", "FY2026"),
+        ("For 2025-26 we had sales of Rs 48 crore", "FY2026"),
+        ("Sales were 48 crore, against 40 crore in FY2025, for FY2026", None),
+        ("Sales are 48 crore", None),
+    ],
+)
+def test_chat_figure_carries_its_year(services, message, period):
+    found = read_quote("net_sales", "48 crore", services.config.load("intake"), "INR crore", message)
+    assert (found["value"], found["period"]) == ("48", period)
+
+
+def test_services_are_not_asked_about_factories(services):
+    form = services.config.load("intake")
+    goods, sells = make_profile(), make_profile(attributes={"business": "services"})
+    hidden = set(open_fields(goods, form)) - set(open_fields(sells, form)) - {"business"}
+    assert {"steel_share", "machine_age", "shifts", "units_sold", "rejection_rate"} <= hidden
+    assert "headcount" in open_fields(sells, form)
+
+
+@pytest.mark.parametrize(
+    ("step", "question"),
+    [
+        ({"label": "Net sales", "unit": "INR crore"}, "What are your net sales (in INR crore)?"),
+        ({"label": "Main location", "unit": None}, "What is your main location?"),
+        ({"label": "What the company sells", "unit": None, "ask": "Goods or services?"}, "Goods or services?"),
+    ],
+)
+def test_chat_questions_are_good_english(step, question):
+    assert question_for(step) == question

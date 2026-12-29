@@ -42,6 +42,8 @@ class Record(Strict):
     run_id: str | None = None
     supersedes: str | None = None
     synthetic: bool = False
+    # The peer group that a shared record belongs to, or that a company or a run uses.
+    group_id: str | None = None
 
     @property
     def record_type(self) -> str:

@@ -90,7 +90,9 @@ class ProductivityEngine(BaseAgent):
             years_run = [int(y[-4:]) for y in panel.years]
             values["dynamic"] = await ctx.compute(dynamic_stoned, panel.X, panel.Y[:, 0], panel.firms, years_run)
         else:
-            warnings.append("No path over time: it needs one output, three years and a panel of moderate size.")
+            warnings.append(
+                "No comparison over time: it needs one output, three years of figures and a group of moderate size."
+            )
         if "company" not in {n for s in steps for n in s["firms"]}:
             warnings.append("The company's own change needs its figures for two years.")
         return Result.of(

@@ -96,7 +96,7 @@ export function Choice<T extends string>({ label, value, options, onChange }: Ch
         <RadioGroup.Item
           key={o.value}
           value={o.value}
-          className="min-h-10 rounded-full px-4 text-muted transition-colors duration-200 hover:text-ink data-[state=checked]:bg-ink data-[state=checked]:text-ground"
+          className="min-h-10 rounded-full px-4 whitespace-nowrap text-muted transition-colors duration-200 hover:text-ink data-[state=checked]:bg-ink data-[state=checked]:text-ground"
         >
           {o.label}
         </RadioGroup.Item>

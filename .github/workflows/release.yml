@@ -108,5 +108,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           pre=""; case "$GITHUB_REF_NAME" in *-*) pre="--prerelease" ;; esac
+          # A draft of an earlier try is replaced; a published release is never touched, and the next command then fails.
+          if [ "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft 2>/dev/null)" = "true" ]; then
+            gh release delete "$GITHUB_REF_NAME" --yes
+          fi
           gh release create "$GITHUB_REF_NAME" --draft --verify-tag $pre --title "ForemanFlow ${GITHUB_REF_NAME#v}" --notes-file made/notes.md \
             made/ForemanFlow-Setup.exe made/latest.json made/SHA256SUMS.txt made/components.json

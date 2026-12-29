@@ -1,9 +1,11 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { type Schemas, sendFile } from "@/api/client";
+import { company as companyQuery, peerGroups } from "@/api/queries";
 import { Button } from "@/components/ui/Button";
-import { Field, Input, Select, Tick } from "@/components/ui/Field";
+import { Field, Input, Select } from "@/components/ui/Field";
 import { Trouble } from "@/components/ui/States";
+import { chosen, groupId, GroupPick, NO_GROUP } from "./GroupPick";
 import { FILE_KINDS } from "./kinds";
 
 export type Sent = Schemas["ImportSaved"] & { name: string; private: boolean };
@@ -18,17 +20,21 @@ export function FileForm({ companyId, onSent }: Props) {
   const [kind, setKind] = useState("");
   const [firm, setFirm] = useState("");
   const [period, setPeriod] = useState("");
-  const [invented, setInvented] = useState(false);
+  const [group, setGroup] = useState(NO_GROUP);
+  const company = useQuery(companyQuery(companyId ?? ""));
+  const groups = useQuery(peerGroups);
+  const groupName = groups.data?.groups.find((g) => g.group_id === company.data?.group_id)?.name;
   const store = useQueryClient();
   const own = !!FILE_KINDS[kind]?.own;
   const send = useMutation({
-    mutationFn: () => sendFile(file!, { kind, firm, period, company_id: companyId ?? "", synthetic: !companyId && invented ? "true" : "" }),
+    mutationFn: async () => sendFile(file!, { kind, firm, period, ...(companyId ? { company_id: companyId } : { group_id: await groupId(group) }) }),
     onSuccess: (saved) => {
       void store.invalidateQueries({ queryKey: ["imports"] });
+      void store.invalidateQueries({ queryKey: ["groups"] });
       onSent({ ...saved, name: file!.name, private: own });
     },
   });
-  const ready = file && kind && (!FILE_KINDS[kind].firm || firm.trim());
+  const ready = file && kind && (!FILE_KINDS[kind].firm || firm.trim()) && (companyId || chosen(group));
   return (
     <form
       className="grid gap-5"
@@ -59,7 +65,7 @@ export function FileForm({ companyId, onSent }: Props) {
                 </option>
               ))}
             </optgroup>
-            <optgroup label="Shared with every company here">
+            <optgroup label="For the peer group">
               {Object.entries(FILE_KINDS).filter(([, k]) => !k.own).map(([id, k]) => (
                 <option key={id} value={id}>
                   {k.label}
@@ -72,15 +78,17 @@ export function FileForm({ companyId, onSent }: Props) {
       <p className="rounded-xl border px-4 py-3">
         {own
           ? "Private: only this company sees this file."
-          : "Only company statements and product lines are private. Annual reports and all other files are shared with every company in this installation."}
+          : companyId
+            ? `This file goes to the peer group${groupName ? ` “${groupName}”` : ""} of this company. Another company sees it only when you choose the same group for it.`
+            : "This file goes to one peer group. Private files, such as company statements, are added after you choose a company."}
       </p>
+      {!companyId && <GroupPick value={group} onChange={setGroup} />}
       <Field label="Firm the file is about" required={FILE_KINDS[kind]?.firm} hint={FILE_KINDS[kind]?.firm ? undefined : "Leave empty if it is about several firms"}>
         {(p) => <Input {...p} value={firm} onChange={(e) => setFirm(e.target.value)} />}
       </Field>
       <Field label="Year" hint="For example FY2025, if the file is about one year">
         {(p) => <Input {...p} value={period} onChange={(e) => setPeriod(e.target.value)} />}
       </Field>
-      {!companyId && <Tick label="This is invented test data" checked={invented} onCheckedChange={(v) => setInvented(v === true)} />}
       {send.error && <Trouble error={send.error} />}
       <Button look="main" type="submit" disabled={!ready || send.isPending} className="justify-self-start">
         {send.isPending ? "Sending" : "Send the file"}

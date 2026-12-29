@@ -2,9 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.contracts import AnalysisResult, Result, Task
+from app.contracts import AnalysisResult, IndustryScope, Result, Task
 from app.core.agent import BaseAgent, manifest
 from app.core.context import Context
+from app.domain.industry import is_bearings
 
 
 def certainty(value: float, interval: list[float] | tuple[float, float] | None) -> str:
@@ -13,17 +14,18 @@ def certainty(value: float, interval: list[float] | tuple[float, float] | None) 
     return "high" if interval[0] > 0 else "medium"
 
 
-def cost_levers(gaps: list[dict[str, Any]], table: dict[str, Any]) -> list[dict[str, Any]]:
-    """Levers for lines whose computed gap is above zero."""
+def cost_levers(gaps: list[dict[str, Any]], table: dict[str, Any], texts: str = "neutral") -> list[dict[str, Any]]:
+    """One row for each line whose computed gap is above zero, with all its places to look."""
     out = []
     for gap in gaps:
         if gap["raw"] <= 1e-9:
             continue
-        for lever in table["cost"].get(gap["line"], []):
+        if places := table["cost"][texts].get(gap["line"], []):
             out.append(
                 {
-                    "id": lever["id"],
-                    "text": lever["text"],
+                    "id": gap["line"],
+                    "label": gap["label"],
+                    "text": "; ".join(places),
                     "type": "cost",
                     "gap": gap["line"],
                     "kind": gap["kind"],
@@ -71,7 +73,7 @@ def scale_levers(row: dict[str, Any], table: dict[str, Any]) -> list[dict[str, A
 
 
 class LeverMapper(BaseAgent):
-    manifest = manifest("M20.2", "Lever Mapper", "worker", "AnalysisResult", "AnalysisResult")
+    manifest = manifest("M20.2", "Lever Mapper", "worker", "AnalysisResult IndustryScope", "AnalysisResult")
     sub_agents = {"Cost levers": cost_levers, "Technology levers": technology_levers, "Scale levers": scale_levers}
 
     async def run(self, task: Task, ctx: Context) -> Result:
@@ -81,7 +83,8 @@ class LeverMapper(BaseAgent):
             return Result.missing("computed gaps")
         table = ctx.config.load("rules/levers")
         order = {"high": 0, "medium": 1, "low": 2}
-        cost = cost_levers(values.values["gaps"], table) if values else []
+        texts = "bearings" if is_bearings(ctx.latest(IndustryScope)) else "neutral"
+        cost = cost_levers(values.values["gaps"], table, texts) if values else []
         cost.sort(key=lambda r: (r["kind"] == "capital", order[r["certainty"]], -r["value"], r["id"]))
         technology = technology_levers(capability.values["gaps"], table) if capability else []
         technology.sort(key=lambda r: (-r["weight"], r["id"]))

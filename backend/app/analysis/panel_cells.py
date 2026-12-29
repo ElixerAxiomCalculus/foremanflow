@@ -29,3 +29,12 @@ def latest_sales(cells: dict[tuple[str, str], dict[str, float]]) -> dict[str, fl
         if values.get("net_sales", 0) > 0:
             out[firm] = values["net_sales"]
     return out
+
+
+def last_sales(rows: list[Observation], unit: str) -> dict[str, tuple[float, str]]:
+    """Sales of each firm's last year, with that year."""
+    out = {}
+    for (firm, year), values in sorted(cells_of(rows, unit).items()):
+        if values.get("net_sales", 0) > 0:
+            out[firm] = (values["net_sales"], year)
+    return out

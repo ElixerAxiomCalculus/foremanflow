@@ -12,6 +12,8 @@ export interface Slip {
   unit: string | null;
   unit_missing: boolean;
   quote: string;
+  /** The financial year that the words name. */
+  period?: string | null;
   state: "open" | "saved" | "dropped";
 }
 export type Message =

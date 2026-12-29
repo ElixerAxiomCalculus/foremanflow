@@ -3,6 +3,7 @@ import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { saveReport } from "@/api/client";
 import type { ReportBlock } from "@/api/events";
+import { transport } from "@/api/transport";
 import { ChartBlock } from "@/charts/ChartBlock";
 import { DataTable } from "@/charts/DataTable";
 import type { ChartContent } from "@/charts/shared";
@@ -10,11 +11,12 @@ import { Button } from "@/components/ui/Button";
 import { Choice } from "@/components/ui/Field";
 import { Pop } from "@/components/ui/Layer";
 import { Stamp, Trouble } from "@/components/ui/States";
+import { FieldLinks } from "../intake/FieldLinks";
 import { useSource } from "../run/SourceSheet";
 import { SECTIONS } from "../words";
 import { Certainty } from "./ClaimSlip";
 import { Metric } from "./Metric";
-import { claimsOf, FILLS, isLabel, placeOf, type Section, sectionsOf, sentencesOf } from "./model";
+import { claimsOf, FILLS, isLabel, placeOf, PLAIN_NOTE, type Section, sectionsOf, sentencesOf } from "./model";
 import { Focus, Sentences } from "./Sentences";
 
 const card = "rounded-card border bg-surface p-5 md:p-7";
@@ -31,16 +33,20 @@ function SourceButton({ block }: { block: ReportBlock }) {
   );
 }
 
+/** What a reader must know about a table or drawing, in one or two sentences. */
+const NoteLine = ({ block }: { block: ReportBlock }) => (block.content.note ? <p className="mt-4 text-muted">{String(block.content.note)}</p> : null);
+
 function Block({ block }: { block: ReportBlock }) {
   const { content, title } = block;
   if (block.block_type === "metric") return <Metric block={block} />;
   if (block.block_type === "chart")
-    return <ChartBlock title={title} content={content as unknown as ChartContent} synthetic={block.synthetic} foot={<SourceButton block={block} />} />;
+    return <ChartBlock title={title} content={content as unknown as ChartContent} synthetic={block.synthetic} foot={<><NoteLine block={block} /><SourceButton block={block} /></>} />;
   if (Array.isArray(content.rows))
     return (
       <section className={card} aria-label={title}>
         <h3 className="mb-4 text-xl">{title}</h3>
         <DataTable rows={content.rows as Record<string, unknown>[]} label={`${title}, table`} own="Company" />
+        <NoteLine block={block} />
         <SourceButton block={block} />
       </section>
     );
@@ -53,7 +59,7 @@ function Block({ block }: { block: ReportBlock }) {
   );
 }
 
-function Notes({ part, notes, focus }: { part: string; notes: ReportBlock[]; focus?: string }) {
+function Notes({ part, notes, focus, companyId }: { part: string; notes: ReportBlock[]; focus?: string; companyId?: string }) {
   const [open, setOpen] = useState(false);
   const wanted = notes.findIndex((n) => focus?.startsWith(`${n.id}:`)) > 2;
   const shown = open || wanted ? notes : notes.slice(0, 3);
@@ -64,9 +70,13 @@ function Notes({ part, notes, focus }: { part: string; notes: ReportBlock[]; foc
         {shown.map((n) => (
           <li key={n.id} className="flex gap-3 border-t py-3">
             <CircleAlert size={18} strokeWidth={1.5} className="mt-1 shrink-0" aria-hidden />
-            <p>
-              <Sentences id={n.id} sentences={sentencesOf(n)} />
-            </p>
+            <div>
+              <p>
+                {n.title !== PLAIN_NOTE && `${n.title}: `}
+                <Sentences id={n.id} sentences={sentencesOf(n)} />
+              </p>
+              {companyId && transport().mode === "live" && <FieldLinks companyId={companyId} ids={(n.content.fields ?? []) as string[]} />}
+            </div>
           </li>
         ))}
       </ul>
@@ -80,16 +90,20 @@ function Notes({ part, notes, focus }: { part: string; notes: ReportBlock[]; foc
 }
 
 function Missing({ section, block }: { section: string; block: ReportBlock }) {
+  // No file can fill a part that does not cover the industry.
+  const fillable = block.content.fillable !== false;
   return (
     <div className="rounded-card border border-dashed border-muted p-5 md:p-7">
       <p>{String(block.content.text)}</p>
-      {FILLS[section] && <p className="mt-1 text-muted">{FILLS[section]} would fill this part in a new run.</p>}
-      <Button asChild className="mt-4">
-        <Link to="/console/files">
-          <FilePlus size={17} strokeWidth={1.5} aria-hidden />
-          Add a file
-        </Link>
-      </Button>
+      {fillable && FILLS[section] && <p className="mt-1 text-muted">{FILLS[section]} would fill this part in a new run.</p>}
+      {fillable && (
+        <Button asChild className="mt-4">
+          <Link to="/console/files">
+            <FilePlus size={17} strokeWidth={1.5} aria-hidden />
+            Add a file
+          </Link>
+        </Button>
+      )}
     </div>
   );
 }
@@ -136,7 +150,7 @@ function span(block: ReportBlock, all: ReportBlock[]): string {
 /** The metric comes before the drawing that it stands beside. */
 const rank = (b: ReportBlock) => (b.block_type === "text" ? 0 : b.block_type === "metric" ? 1 : b.block_type === "chart" ? 2 : 3);
 
-function Part({ section, focus }: { section: Section; focus?: string }) {
+function Part({ section, focus, companyId }: { section: Section; focus?: string; companyId?: string }) {
   const lead = section.id === "position";
   // The first section leads with score, range and main drawing.
   const blocks = [...section.blocks].sort((a, b) => (lead ? (rank(a) || 9) - (rank(b) || 9) : rank(a) - rank(b)));
@@ -158,7 +172,7 @@ function Part({ section, focus }: { section: Section; focus?: string }) {
         ))}
         {section.notes.length > 0 && (
           <div className="@3xl:col-span-12">
-            <Notes part={SECTIONS[section.id] ?? section.id} notes={section.notes} focus={focus} />
+            <Notes part={SECTIONS[section.id] ?? section.id} notes={section.notes} focus={focus} companyId={companyId} />
           </div>
         )}
       </div>
@@ -209,9 +223,12 @@ interface Props {
   /** A claim that was clicked in the chat. */
   wanted: { claim: string; turn: number } | null;
   extra?: ReactNode;
+  /** Shown before the last approval; it cannot be saved as a file. */
+  draft?: boolean;
+  companyId?: string;
 }
 
-export function Report({ runId, name, blocks, wanted, extra }: Props) {
+export function Report({ runId, name, blocks, wanted, extra, draft, companyId }: Props) {
   const [chosen, setChosen] = useState<Depth>("full");
   const place = wanted ? placeOf(blocks, wanted.claim) : null;
   // The brief report grows when the pen has to reach the full one.
@@ -235,7 +252,10 @@ export function Report({ runId, name, blocks, wanted, extra }: Props) {
         <header className="grid gap-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <h2 className="text-3xl [overflow-wrap:anywhere]">{name}</h2>
-            {blocks.some((b) => b.synthetic) && <Stamp />}
+            <div className="flex flex-wrap gap-3">
+              {draft && <Stamp>Draft</Stamp>}
+              {blocks.some((b) => b.synthetic) && <Stamp />}
+            </div>
           </div>
           {label && <p className="border-l-2 border-ink pl-4">{String(label.content.text)}</p>}
           <div className="flex flex-wrap items-center gap-3">
@@ -251,7 +271,7 @@ export function Report({ runId, name, blocks, wanted, extra }: Props) {
                 setChosen(v);
               }}
             />
-            <Export runId={runId} depth={depth} />
+            {!draft && <Export runId={runId} depth={depth} />}
             {extra}
           </div>
         </header>
@@ -273,7 +293,7 @@ export function Report({ runId, name, blocks, wanted, extra }: Props) {
         </nav>
         <div className="grid gap-12 pb-16">
           {parts.map((p) => (
-            <Part key={p.id} section={p} focus={place?.id} />
+            <Part key={p.id} section={p} focus={place?.id} companyId={companyId} />
           ))}
         </div>
       </article>

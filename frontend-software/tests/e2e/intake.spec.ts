@@ -3,7 +3,7 @@ import { expect, type Page, test } from "@playwright/test";
 
 const NAME = () => `Invented Rollers ${Date.now()}`;
 
-async function newCompany(page: Page, first: string, name: string) {
+async function newCompany(page: Page, first: string, name: string, business = "goods") {
   await page.goto("/console");
   await page.getByLabel("Your message").fill(first);
   await page.keyboard.press("Enter");
@@ -11,6 +11,7 @@ async function newCompany(page: Page, first: string, name: string) {
   await expect(more.or(page.getByLabel("Name of the company"))).toBeVisible();
   if (await more.isVisible()) await more.click();
   await page.getByLabel("Name of the company").fill(name);
+  await page.getByLabel("What does it sell?").selectOption(business);
   await page.getByLabel(/invented test data/).check();
   await page.getByRole("button", { name: "Save and go on" }).click();
   await expect(page.getByText(`${name} it is.`)).toBeVisible();
@@ -45,7 +46,7 @@ test("values read from a message are saved only after Confirm", async ({ page })
         question: "What is your employee cost (in INR crore)?",
         next: null,
         mode: "chat",
-        proposed: [{ field_id: "net_sales", label: "Net sales", quote: "sales were 43", needs_confirmation: true, value: "43", unit: null, unit_missing: true }],
+        proposed: [{ field_id: "net_sales", label: "Net sales", quote: "sales were 43", needs_confirmation: true, value: "43", unit: null, unit_missing: true, period: "FY2024" }],
       },
     }),
   );
@@ -53,9 +54,11 @@ test("values read from a message are saved only after Confirm", async ({ page })
   await expect(page.getByText("“sales were 43”")).toBeVisible();
   await expect(page.getByRole("list", { name: "Needed fields" }).getByText("Net sales")).toContainText("missing");
   await expect(page.getByRole("button", { name: "Confirm" })).toBeDisabled();
+  await expect(page.getByLabel("Year")).toHaveValue("FY2024");
   await page.getByLabel("Unit").selectOption("INR crore");
   await page.getByRole("button", { name: "Confirm" }).click();
   await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  await expect(page.getByText("43 INR crore, FY2024")).toBeVisible();
   await expect(page.getByRole("list", { name: "Needed fields" }).getByText("Net sales")).not.toContainText("missing");
 });
 
@@ -65,7 +68,9 @@ test("a file is sent, and a wrong one is refused in the service's words", async 
   const sheet = page.getByRole("dialog");
   await sheet.getByLabel("File", { exact: false }).first().setInputFiles({ name: "notes.exe", mimeType: "application/octet-stream", buffer: Buffer.from("MZ not a report") });
   await sheet.getByLabel("What is it?").selectOption("panel_template");
-  await expect(sheet.getByText(/Only company statements and product lines are private/)).toBeVisible();
+  await expect(sheet.getByRole("button", { name: "Send the file" })).toBeDisabled();
+  await sheet.getByLabel("Peer group").selectOption("new");
+  await sheet.getByLabel("Name of the new group").fill(`Invented group ${Date.now()}`);
   await sheet.getByLabel(/invented test data/).check();
   await sheet.getByRole("button", { name: "Send the file" }).click();
   await expect(sheet.getByRole("alert")).toContainText("Error:");
@@ -73,6 +78,26 @@ test("a file is sent, and a wrong one is refused in the service's words", async 
   await sheet.getByRole("button", { name: "Send the file" }).click();
   await expect(page.getByText("wrong.csv")).toBeVisible();
   await expect(page.getByText(/Missing columns/).first()).toBeVisible();
+});
+
+test("a software company sees no factory fields, live counters, and a question before unsaved values are lost", async ({ page }) => {
+  await newCompany(page, "Which cost is too high?", NAME(), "services");
+  await page.getByRole("button", { name: "Open the full form" }).click();
+  const sheet = page.getByRole("dialog");
+  const workforce = sheet.getByRole("button", { name: /^Workforce/ });
+  await expect(workforce).toContainText("0/");
+  await workforce.click();
+  await sheet.getByLabel("Employees", { exact: false }).first().fill("210");
+  await expect(workforce).toContainText("1/");
+  for (const gone of ["Units sold", "Shifts", "Machine age", "Steel", "Rejection"]) await expect(sheet.getByLabel(gone)).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  const ask = page.getByRole("alertdialog");
+  await expect(ask).toContainText("not saved");
+  await ask.getByRole("button", { name: "Go on editing" }).click();
+  await expect(sheet.getByLabel("Employees", { exact: false }).first()).toHaveValue("210");
+  await page.keyboard.press("Escape");
+  await ask.getByRole("button", { name: "Close without saving" }).click();
+  await expect(sheet).toHaveCount(0);
 });
 
 test("the demo loads and is ready to start", async ({ page }) => {

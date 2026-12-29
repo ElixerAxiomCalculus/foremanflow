@@ -58,7 +58,8 @@ def html(blocks: list[ReportBlock], titles: dict[str, str], head: dict[str, Any]
         view: dict[str, Any] = {
             "block_type": b.block_type,
             "title": b.title,
-            "content": {"sentences": [], **b.content},
+            "content": {"sentences": [], "note": None, **b.content},
+            "quoted": any(c.get("quotes") for c in b.content.get("claims", [])),
             "claim_ids": b.claim_ids,
         }
         if b.block_type == "chart":
@@ -123,7 +124,7 @@ def head_of(
 ) -> dict[str, Any]:
     name = profile.name if profile else "Company"
     source = f"Panel {snapshot.snapshot_id}, seed {state.seed}" if snapshot else "No panel"
-    return {"title": f"Frontier report: {name}", "subtitle": f"{today}. {source}.", "synthetic": state.synthetic}
+    return {"title": f"ForemanFlow report: {name}", "subtitle": today, "source": source, "synthetic": state.synthetic}
 
 
 def export(

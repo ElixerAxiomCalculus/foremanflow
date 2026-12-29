@@ -11,6 +11,8 @@ from app.api.deps import Limit, Offset, Runs, Svc, company_or_404
 from app.contracts import RawDocument, RunState, SourceTier, new_id, utc_now
 from app.core.errors import InvalidField, TooLarge, WrongType
 from app.core.ids import slug
+from app.repository.db.store import EVERY
+from app.repository.groups import group_of
 from app.repository.vault import save_raw
 
 router = APIRouter(tags=["imports"])
@@ -46,6 +48,7 @@ class ImportSaved(BaseModel):
     status: str
     records: int
     problems: list[dict[str, Any]]
+    group_id: str | None
 
 
 class ImportSummary(BaseModel):
@@ -57,6 +60,7 @@ class ImportSummary(BaseModel):
     problems: list[dict[str, Any]]
     private: bool
     synthetic: bool
+    group_id: str | None
     saved_at: datetime
 
 
@@ -91,9 +95,10 @@ def reading_of(document_id: str) -> str:
 def list_imports(
     svc: Svc, company_id: str | None = None, kind: DocKind | None = None, limit: Limit = 50, offset: Offset = 0
 ) -> ImportList:
-    """Shared files, and with a company_id also the private files of that company."""
-    synthetic = company_or_404(svc, company_id).synthetic if company_id else None
-    found, total = svc.store.import_page(company_id, synthetic, kind, limit, offset)
+    """Files of all peer groups, or with a company_id those of its group and its private ones."""
+    company = company_or_404(svc, company_id) if company_id else None
+    synthetic, group_id = (company.synthetic, company.group_id) if company else (None, EVERY)
+    found, total = svc.store.import_page(company_id, synthetic, kind, limit, offset, group_id)
     read = svc.store.last_results([reading_of(d.id) for d in found])
     rows = []
     for d in found:
@@ -108,6 +113,7 @@ def list_imports(
                 problems=done["problems"][:50],
                 private=d.company_id is not None,
                 synthetic=d.synthetic,
+                group_id=d.group_id,
                 saved_at=d.created_at,
             )
         )
@@ -122,11 +128,12 @@ def upload(
     kind: Annotated[DocKind, Form()],
     firm: Annotated[str | None, Form(max_length=200)] = None,
     company_id: Annotated[str | None, Form()] = None,
+    group_id: Annotated[str | None, Form()] = None,
     period: Annotated[str | None, Form(pattern=r"^FY20\d\d$")] = None,
     publisher: Annotated[str | None, Form(max_length=200)] = None,
     published: Annotated[date | None, Form()] = None,
     source: Annotated[str | None, Form(max_length=500)] = None,
-    synthetic: Annotated[bool, Form()] = False,
+    synthetic: Annotated[bool | None, Form()] = None,
 ) -> ImportSaved:
     """Store a report or export under a generated name."""
     data = file.file.read(MAX_BYTES + 1)
@@ -137,7 +144,12 @@ def upload(
     if kind in PRIVATE and not company_id:
         raise InvalidField("this kind of file needs a company_id")
     if company_id:
-        synthetic = company_or_404(svc, company_id).synthetic
+        company = company_or_404(svc, company_id)
+        invented, group_id = company.synthetic, company.group_id
+    elif group_id:
+        invented = group_of(svc.store, group_id, synthetic).synthetic
+    else:
+        raise InvalidField("choose the company or the peer group that this file belongs to")
     mime = real_type(data, file.filename or "")
     sha = save_raw(svc.settings, data)
     private = kind in PRIVATE
@@ -155,14 +167,16 @@ def upload(
         title=firm or "",
         tier=SourceTier.OPEN_WEB if kind in ("news", "company_page") else SourceTier.DOCUMENT,
         licence="supplied by the user",
-        synthetic=synthetic,
+        synthetic=invented,
         company_id=company_id if private else None,
+        group_id=None if private else group_id,
         id=new_id(),
     )
     svc.store.add([document])
     if kind not in PANEL:
-        return ImportSaved(document_id=document.id, sha256=sha, kind=kind, status="stored", records=0, problems=[])
-    state = RunState(run_id=reading_of(document.id), company_id=None, synthetic=synthetic)
+        saved = {"document_id": document.id, "sha256": sha, "kind": kind, "group_id": document.group_id}
+        return ImportSaved(**saved, status="stored", records=0, problems=[])
+    state = RunState(run_id=reading_of(document.id), company_id=None, synthetic=invented, group_id=group_id)
     summary = runs.run_agent("M07.4", state, {"document_id": document.id})
     return ImportSaved(
         document_id=document.id,
@@ -171,4 +185,5 @@ def upload(
         status=summary["status"],
         records=summary["count"],
         problems=summary["problems"][:50],
+        group_id=group_id,
     )

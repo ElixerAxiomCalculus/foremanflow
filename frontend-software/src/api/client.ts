@@ -71,7 +71,7 @@ async function plain(path: string, options: RequestInit = {}): Promise<Response>
   return reply;
 }
 
-export async function sendFile(file: File, fields: Record<string, string>): Promise<Schemas["ImportSaved"]> {
+export async function sendFile(file: File, fields: Record<string, string | undefined>): Promise<Schemas["ImportSaved"]> {
   const form = new FormData();
   form.append("file", file);
   for (const [key, value] of Object.entries(fields)) if (value) form.append(key, value);

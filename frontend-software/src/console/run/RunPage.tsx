@@ -40,7 +40,10 @@ function One({ runId }: { runId: string }) {
   const wide = useWide("(min-width: 768px)");
   const paper = useRef<HTMLDivElement>(null);
   const { pending } = run;
-  const blocks = useMemo(() => blocksOf(run.events), [run.events]);
+  const released = useMemo(() => blocksOf(run.events), [run.events]);
+  // Before the last approval the same report is shown as a draft.
+  const draft = pending?.gate === "C3" ? pending.blocks : undefined;
+  const blocks = draft ?? released;
   const claims = useMemo(() => claimMap(blocks), [blocks]);
   const [wanted, setWanted] = useState<{ claim: string; turn: number } | null>(null);
   // A new gate opens the dashboard again after it was closed.
@@ -98,16 +101,18 @@ function One({ runId }: { runId: string }) {
           <FollowUp runId={runId} chat={chat} change={change} finished={finished} blocks={blocks} onClaim={show} />
         </Chat>
       </div>
-      {(finished || !run.over) && (
+      {finished ? (
         <div className="mx-auto w-full max-w-[560px] px-5 pb-5 md:px-8">
           <Composer
-            placeholder={finished ? "Ask about this report" : "Ask something for the report"}
+            placeholder="Ask about this report"
             max={500}
             least={3}
             note="Answers come only from the checked findings of this report."
             onSend={(question) => change((c) => ({ ...c, asked: [...c.asked, { id: crypto.randomUUID(), question, state: "waiting" }] }))}
           />
         </div>
+      ) : (
+        !run.over && <p className="mx-auto w-full max-w-[560px] px-5 pb-5 text-muted md:px-8">You can ask questions here when the report is released.</p>
       )}
     </div>
   );
@@ -121,7 +126,7 @@ function One({ runId }: { runId: string }) {
     >
       <div className="mx-auto grid max-w-[1040px] gap-5 px-5 py-6 md:px-8">
         {pending && <Gate key={pending.gate} runId={runId} pending={pending} onDone={done} />}
-        {blocks.length ? <Finished run={run} runId={runId} chat={chat} blocks={blocks} wanted={wanted} /> : <Working run={run} chat={chat} />}
+        {blocks.length ? <Finished run={run} runId={runId} chat={chat} blocks={blocks} wanted={wanted} draft={!!draft} /> : <Working run={run} chat={chat} />}
       </div>
     </motion.div>
   );

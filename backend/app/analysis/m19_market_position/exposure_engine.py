@@ -93,7 +93,9 @@ class ExposureEngine(BaseAgent):
             intervals["margin_change"] = (shock["low"], shock["high"])
             warnings.append("The share of a cost change that customers accept is an assumption, not a measured value.")
             warnings += [
-                f"The {k} price swing is assumed: no series is stored." for k, v in sources.items() if v == "assumed"
+                f"The {k} price swing is an assumption, because no price history is stored."
+                for k, v in sources.items()
+                if v == "assumed"
             ]
         elif all(v is None for v in shares.values()):
             return Result.missing("material cost or dependence shares")

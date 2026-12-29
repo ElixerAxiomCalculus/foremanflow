@@ -18,6 +18,8 @@ class FormField(BaseModel):
     unit: str | None
     options: list[str]
     signed: bool
+    # Set when the field fits only a company that sells goods.
+    only: Literal["goods"] | None = None
 
 
 class FormGroup(BaseModel):
@@ -44,9 +46,14 @@ def form(svc: Svc) -> IntakeForm:
     money = svc.config.get("variables", "canonical_unit")
 
     def field(name: str, spec: dict[str, Any]) -> FormField:
-        options, signed = spec.get("options", []), spec.get("signed", False)
         return FormField(
-            id=name, label=spec["label"], kind=spec["kind"], unit=unit_of(spec, money), options=options, signed=signed
+            id=name,
+            label=spec["label"],
+            kind=spec["kind"],
+            unit=unit_of(spec, money),
+            options=spec.get("options", []),
+            signed=spec.get("signed", False),
+            only=spec.get("only"),
         )
 
     return IntakeForm(

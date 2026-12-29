@@ -108,6 +108,12 @@ class Firm(Record):
     source_ref: str = ""
 
 
+class PeerGroup(Record):
+    """A named set of peer files; a company uses exactly one."""
+
+    name: str
+
+
 class Evidence(Strict):
     record_id: str | None = None
     quote: str

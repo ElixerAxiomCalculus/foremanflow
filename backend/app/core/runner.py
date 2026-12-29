@@ -49,6 +49,7 @@ class Runner:
             synthetic=state.synthetic,
             offline=state.offline,
             seed=state.seed,
+            group_id=state.group_id,
         )
 
     async def execute(self, job: Job, state: RunState) -> dict[str, Any]:
@@ -61,6 +62,7 @@ class Runner:
         started = self.services.clock.ticks()
         ctx = self.context(job.agent_id, state)
         result, tries = await self._attempts(job, params, ctx, manifest.max_tries, manifest.timeout_s)
+        self._explain(result)
         seconds = self.services.clock.ticks() - started
         await asyncio.to_thread(self.services.models.trim)
         records = []
@@ -86,6 +88,14 @@ class Runner:
         store.finish_task(key, run_id, records, summary)
         store.trace(**self._row(job, run_id, summary, usage, params))
         return summary
+
+    def _explain(self, result: Result) -> None:
+        """Every part that ran without a model carries the reason."""
+        for problem in result.problems:
+            if problem.code == "no_model":
+                problem.details["reason"] = self.services.models.reason
+            elif problem.code == "qwen_fallback":
+                problem.details["reason"] = self.services.qwen.reason(problem.message)
 
     def _row(
         self, job: Job, run_id: str, summary: dict[str, Any], usage: Usage, params: dict[str, Any]

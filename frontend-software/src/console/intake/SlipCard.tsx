@@ -21,8 +21,10 @@ export function SlipCard({ slip, form, companyId }: { slip: Slip; form: Form; co
   const [unit, setUnit] = useState(slip.unit ?? "");
   const [typed, setYear] = useState<string>();
   const company = useQuery(companyQuery(companyId));
-  // The newest year that the company already has.
-  const year = typed ?? (company.data && periodsOf(toDraft(company.data, companyId))[0]) ?? lastYear();
+  // The year of the words comes first, then the newest year that the company already has.
+  const year = typed ?? slip.period ?? (company.data && periodsOf(toDraft(company.data, companyId))[0]) ?? lastYear();
+  // Some figures without money are kept by year too, when a statement gave them so.
+  const yearly = money || (company.data?.figures ?? []).some((f) => f.field_id === slip.field_id);
   const fault = spec && faultOf(spec, value);
   const save = useMutation({
     mutationFn: async () => {
@@ -30,7 +32,7 @@ export function SlipCard({ slip, form, companyId }: { slip: Slip; form: Form; co
       return ask(api.POST("/companies", { body: withValues(toDraft(saved, companyId), [spec!], year.trim(), unit, { [slip.field_id]: value }) }));
     },
     onSuccess: ({ warnings }) => {
-      editSlip(slip.id, { state: "saved", value, unit: unit || null });
+      editSlip(slip.id, { state: "saved", value, unit: unit || null, period: yearly ? year.trim() : null });
       void store.invalidateQueries({ queryKey: ["companies"] });
       const mine = (warnings as { field?: string; problem?: string }[]).find((w) => w.field === slip.field_id);
       if (mine) say({ kind: "agent", text: `Please check ${slip.label.toLowerCase()}: it ${mine.problem}. It is saved.` });
@@ -43,6 +45,7 @@ export function SlipCard({ slip, form, companyId }: { slip: Slip; form: Form; co
         <span>{slip.label}</span>
         <span className="text-ink">
           {slip.value} {slip.unit}
+          {slip.state === "saved" && slip.period && `, ${slip.period}`}
         </span>
         <span className="ml-auto">{slip.state === "saved" ? "Saved" : "Left out"}</span>
       </p>
@@ -54,6 +57,7 @@ export function SlipCard({ slip, form, companyId }: { slip: Slip; form: Form; co
         {!edit && (
           <p className="figures text-xl">
             {value} {unit}
+            {yearly && <span className="text-muted">, {year}</span>}
           </p>
         )}
       </div>
@@ -76,8 +80,8 @@ export function SlipCard({ slip, form, companyId }: { slip: Slip; form: Form; co
             )}
           </Field>
         )}
-        {money && (
-          <Field label="Year">{(p) => <Input {...p} value={year} onChange={(e) => setYear(e.target.value)} />}</Field>
+        {yearly && (
+          <Field label="Year" hint={!typed && !slip.period ? "You named no year, so please check it" : undefined}>{(p) => <Input {...p} value={year} onChange={(e) => setYear(e.target.value)} />}</Field>
         )}
       </div>
       {save.error && (
@@ -86,7 +90,7 @@ export function SlipCard({ slip, form, companyId }: { slip: Slip; form: Form; co
         </div>
       )}
       <div className="mt-5 flex flex-wrap gap-2.5">
-        <Button disabled={!!fault || !value.trim() || (money && (!unit || !year.trim())) || save.isPending} onClick={() => save.mutate()}>
+        <Button disabled={!!fault || !value.trim() || (money && !unit) || (yearly && !year.trim()) || save.isPending} onClick={() => save.mutate()}>
           {save.isPending ? "Saving" : "Confirm"}
         </Button>
         {!edit && (

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, Lock, Users } from "lucide-react";
 import { useState } from "react";
-import { companies, imports } from "@/api/queries";
+import { companies, imports, peerGroups } from "@/api/queries";
 import { Button } from "@/components/ui/Button";
 import { Field, Select } from "@/components/ui/Field";
 import { Sheet } from "@/components/ui/Layer";
@@ -17,6 +17,8 @@ export default function Files() {
   const [sent, setSent] = useState<Sent | null>(null);
   const list = useQuery(imports(companyId || undefined));
   const firms = useQuery(companies);
+  const groups = useQuery(peerGroups);
+  const groupOf = (id: string | null) => groups.data?.groups.find((g) => g.group_id === id)?.name ?? "a peer group";
   return (
     <main className="min-h-0 flex-1 overflow-y-auto">
       <div className="mx-auto max-w-[1040px] px-5 py-10 md:px-10">
@@ -27,10 +29,10 @@ export default function Files() {
           </Button>
         </div>
         <div className="mt-8 max-w-md">
-          <Field label="Files that this company can use" hint={companyId ? "Its private files and the shared ones" : "Shared files, real and synthetic. Private files appear when you choose a company"}>
+          <Field label="Show the files of" hint={companyId ? "Its private files and those of its peer group" : "The files of every peer group. Private files appear when you choose a company"}>
             {(p) => (
               <Select {...p} value={companyId} onChange={(e) => setCompanyId(e.target.value)}>
-                <option value="">Shared files only</option>
+                <option value="">All peer groups</option>
                 {firms.data?.companies.map((c) => (
                   <option key={c.company_id} value={c.company_id}>
                     {c.name}
@@ -75,7 +77,7 @@ export default function Files() {
                     <div className="text-muted sm:text-right">
                       <p className="flex items-center gap-2 sm:justify-end">
                         {f.private ? <Lock size={15} aria-hidden /> : <Users size={15} aria-hidden />}
-                        {f.private ? "Private" : "Shared"}
+                        {f.private ? "Private" : groupOf(f.group_id)}
                         {f.synthetic && ", synthetic"}
                       </p>
                       <p>{day(f.saved_at)}</p>

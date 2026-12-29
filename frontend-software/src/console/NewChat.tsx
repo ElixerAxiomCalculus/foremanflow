@@ -93,6 +93,11 @@ export default function NewChat() {
     if (first?.kind === "you") interview.mutate({ text: first.text, id });
   };
 
+  const file = () => {
+    setAttach(true);
+    if (!companyId) say({ kind: "agent", text: "Choose the company first. The file then goes to the peer group of this company." });
+  };
+
   const sheets = (
     <>
       {saved.data && form && (
@@ -103,7 +108,8 @@ export default function NewChat() {
           onSaved={() => say({ kind: "agent", text: "The company is saved." })}
         />
       )}
-      <Sheet open={attach} onOpenChange={setAttach} title="Attach a file">
+      {/* A file belongs to the group of a company, so the company comes first. */}
+      <Sheet open={attach && !!companyId} onOpenChange={setAttach} title="Attach a file">
         <FileForm
           companyId={companyId || undefined}
           onSent={(f) => {
@@ -123,7 +129,7 @@ export default function NewChat() {
         <div className="mx-auto flex w-full max-w-[760px] flex-1 flex-col items-center justify-center gap-6 px-5 py-8">
           <Bearing className="size-[190px] md:size-[230px]" speed={0.3} />
           <h1 className="title -mt-2 text-center text-[clamp(56px,15vw,72px)] md:text-[92px] md:whitespace-nowrap">What shall we measure?</h1>
-          <Composer placeholder="Tell me about your company, or ask what you want to know" max={2000} onSend={send} onAttach={() => setAttach(true)} />
+          <Composer placeholder="Tell me about your company, or ask what you want to know" max={2000} onSend={send} onAttach={file} />
           <div className="flex flex-wrap justify-center gap-2.5">
             {[OWN, PLAN, DEMO].map((s) => (
               <Button key={s} onClick={() => send(s)}>
@@ -170,7 +176,7 @@ export default function NewChat() {
         </div>
       </div>
       <div className="mx-auto w-full max-w-[760px] px-5 pb-5">
-        <Composer placeholder={companyId ? "Give a figure, or ask a question for the report" : "Or tell me more about it"} max={2000} busy={interview.isPending} onSend={send} onAttach={() => setAttach(true)} />
+        <Composer placeholder={companyId ? "Give a figure, or ask a question for the report" : "Or tell me more about it"} max={2000} busy={interview.isPending} onSend={send} onAttach={file} />
       </div>
       {sheets}
     </main>

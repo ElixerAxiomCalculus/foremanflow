@@ -8,8 +8,12 @@ from app.core.context import Context
 
 
 def first_three_actions(claims: list[Claim]) -> list[Claim]:
-    """Levers in their ranked order."""
-    return [c for c in claims if c.template_id.startswith("lever_")][:3]
+    """The levers of the costs that stand out; without one, the levers in their ranked order."""
+    levers = [c for c in claims if c.template_id.startswith("lever_")]
+    apart = ("main_difference", "main_difference_only", "also_different")
+    names = {c.slots["label"].value.lower() for c in claims if c.template_id in apart}
+    own = [c for c in levers if "label" in c.slots and c.slots["label"].value.lower() in names]
+    return (own or levers)[:3]
 
 
 def main_caveat(claims: list[Claim]) -> Claim | None:

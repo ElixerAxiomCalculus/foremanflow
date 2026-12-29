@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from app.contracts import CompanyProfile, RunState
 from app.data import export_all
 from app.main import create_app
-from scripts.synthetic_run import approve_all, import_industry, start
+from scripts.synthetic_run import approve_all, example_group, import_industry, start
 from tests.fixtures.pdf import Sheet, pdf
 from tests.fixtures.synthetic import company_body
 
@@ -34,8 +34,12 @@ def client(make_services):
 def test_everything_of_one_company_goes(client):
     services, settings = client.services, client.services.settings
     import_industry(client)
-    gone = client.post("/companies", json=company_body(name=SECRET)).json()["company_id"]
-    stays = client.post("/companies", json=company_body()).json()["company_id"]
+    group = {"group_id": example_group(client)}
+    gone = client.post("/companies", json=company_body(name=SECRET, **group)).json()["company_id"]
+    stays = client.post("/companies", json=company_body(**group)).json()["company_id"]
+    # A group named after the company loses that name with it.
+    client.post("/companies", json=company_body(name=SECRET)).raise_for_status()
+    empty = client.get("/companies").json()["companies"][0]["company_id"]
     sheet = Sheet()
     sheet.line(f"{SECRET} spent 118.4 on materials.")
     files = {"file": ("synthetic-own.pdf", pdf([sheet]), "application/pdf")}
@@ -47,6 +51,7 @@ def test_everything_of_one_company_goes(client):
     before = client.get(f"/runs/{second}/report").json()
     assert holding(settings, SECRET)
 
+    assert client.post(f"/companies/{empty}/removal").status_code == 200
     done = client.post(f"/companies/{gone}/removal")
     assert done.json() == {"company_id": gone, "runs": 1, "files": 1}
     assert holding(settings, SECRET) == [] and holding(settings, gone) == []

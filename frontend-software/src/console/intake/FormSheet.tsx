@@ -1,32 +1,40 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useEffect, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { api, ask, Fault, type Problem } from "@/api/client";
 import { intakeForm } from "@/api/queries";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Field";
-import { Sheet } from "@/components/ui/Layer";
+import { Ask, Sheet } from "@/components/ui/Layer";
 import { Loading, Trouble } from "@/components/ui/States";
-import { type Company, CURRENCIES, EXTRA, faultOf, type Field as Spec, filledFields, type Form, formFields, lastYear, moneyUnitOf, periodsOf, SCALES, type Values, valuesOf, withValues } from "./profile";
+import { type Company, CURRENCIES, EXTRA, faultOf, type Field as Spec, filledFields, fits, type Form, formFields, lastYear, moneyUnitOf, periodsOf, SCALES, type Values, valuesOf, withValues } from "./profile";
 
 interface Props {
   company: Company;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSaved: (companyId: string) => void;
+  /** The field to open the form at. */
+  at?: string;
 }
 const FORM = "company-form";
-const WORDS: Record<string, string> = { operating: "Operating company", new_line: "Operating, with a new line planned", plan_only: "Plan only", standalone: "Standalone", consolidated: "Consolidated" };
+const WORDS: Record<string, string> = { operating: "Operating company", new_line: "Operating, with a new line planned", plan_only: "Plan only", standalone: "Standalone", consolidated: "Consolidated", goods: "Goods that it makes or trades", services: "Software or services" };
 
 export function FormSheet(props: Props) {
   const { data: form, error, refetch } = useQuery(intakeForm);
   const [busy, setBusy] = useState(false);
+  const [unsaved, setUnsaved] = useState(false);
+  const [ask, setAsk] = useState(false);
+  const close = () => {
+    setUnsaved(false);
+    props.onOpenChange(false);
+  };
   return (
     <Sheet
       open={props.open}
-      onOpenChange={props.onOpenChange}
+      onOpenChange={(open) => (open ? props.onOpenChange(true) : unsaved ? setAsk(true) : close())}
       title={props.company.name || "Company form"}
       about="Empty fields stay unknown. The report says what is missing."
       wide
@@ -36,23 +44,24 @@ export function FormSheet(props: Props) {
         </Button>
       }
     >
-      {error ? <Trouble error={error} onRetry={() => void refetch()} /> : form ? <Pages {...props} form={form} onBusy={setBusy} /> : <Loading>Reading the form</Loading>}
+      {error ? <Trouble error={error} onRetry={() => void refetch()} /> : form ? <Pages {...props} onOpenChange={close} form={form} onBusy={setBusy} onUnsaved={setUnsaved} /> : <Loading>Reading the form</Loading>}
+      <Ask
+        open={ask}
+        onOpenChange={setAsk}
+        title="Close without saving?"
+        about="You changed values in this form that are not saved yet. They are lost when you close it."
+        yes="Close without saving"
+        no="Go on editing"
+        onYes={close}
+      />
     </Sheet>
   );
 }
 
-function Pages({ company, form, onOpenChange, onSaved, onBusy }: Props & { form: Form; onBusy: (busy: boolean) => void }) {
+function Pages({ company, form, onOpenChange, onSaved, onBusy, onUnsaved, at }: Props & { form: Form; onBusy: (busy: boolean) => void; onUnsaved: (unsaved: boolean) => void }) {
   const fields = formFields(form);
   const needed = form.stages.find((s) => s.id === company.stage)?.required ?? [];
-  const pages = [
-    { id: "needed", label: "Needed first", fields: fields.filter((f) => needed.includes(f.id)) },
-    ...form.groups.map((g) => ({
-      ...g,
-      fields: [...g.fields, ...(g.id === "products" ? EXTRA : [])].sort((a, b) => Number(needed.includes(b.id)) - Number(needed.includes(a.id))),
-    })),
-  ];
   const [work, setWork] = useState(company);
-  const [page, setPage] = useState(0);
   const [period, setPeriod] = useState(periodsOf(company)[0] ?? lastYear());
   const [unit, setUnit] = useState(moneyUnitOf(company));
   const [warnings, setWarnings] = useState<(Problem & { period?: string })[]>([]);
@@ -67,7 +76,27 @@ function Pages({ company, form, onOpenChange, onSaved, onBusy }: Props & { form:
       }
     }),
   );
-  const { register, handleSubmit, formState, getValues, reset, setError } = useForm<Values>({ resolver: zodResolver(shape), defaultValues: valuesOf(company, fields, period) });
+  const { register, handleSubmit, formState, getValues, reset, setError, control } = useForm<Values>({ resolver: zodResolver(shape), defaultValues: valuesOf(company, fields, period) });
+  const typed = useWatch({ control }) as Values;
+  const services = typed.business === "services";
+  const pages = [
+    // The kind of business is asked first, because it decides which fields fit.
+    { id: "needed", label: "Needed first", fields: fields.filter((f) => f.id === "business" || needed.includes(f.id)).sort((a, b) => Number(b.id === "business") - Number(a.id === "business")) },
+    ...form.groups.map((g) => ({
+      ...g,
+      fields: [...g.fields, ...(g.id === "products" ? EXTRA : [])]
+        .filter((f) => fits(f, services) && f.id !== "business")
+        .sort((a, b) => Number(needed.includes(b.id)) - Number(needed.includes(a.id))),
+    })),
+  ].filter((p) => p.fields.length);
+  const [page, setPage] = useState(() => Math.max(0, pages.findIndex((p) => p.fields.some((f) => f.id === at))));
+  // Values of another year, or a new unit, are changes that the fields do not show.
+  const [moved, setMoved] = useState(false);
+  const { isDirty } = formState;
+  useEffect(() => onUnsaved(isDirty || moved), [isDirty, moved, onUnsaved]);
+  useEffect(() => {
+    if (at) document.querySelector<HTMLElement>(`#${FORM} [name="${at}"]`)?.focus();
+  }, [at]);
   const show = (id: string) => {
     const at = pages.findIndex((p) => p.fields.some((f) => f.id === id));
     if (at >= 0 && !pages[page].fields.some((f) => f.id === id)) setPage(at);
@@ -76,10 +105,12 @@ function Pages({ company, form, onOpenChange, onSaved, onBusy }: Props & { form:
     mutationFn: (body: Company) => ask(api.POST("/companies", { body })),
     onMutate: () => onBusy(true),
     onSettled: () => onBusy(false),
-    onSuccess: ({ company_id, warnings }) => {
+    onSuccess: ({ company_id, warnings }, sent) => {
       void store.invalidateQueries({ queryKey: ["companies"] });
       onSaved(company_id);
-      setWork((w) => ({ ...w, company_id }));
+      setWork({ ...sent, company_id });
+      setMoved(false);
+      reset(getValues());
       const found = warnings as unknown as Problem[];
       setWarnings(found);
       if (found.length) show(found[0].field ?? "");
@@ -93,13 +124,19 @@ function Pages({ company, form, onOpenChange, onSaved, onBusy }: Props & { form:
   });
   const changeYear = (next: string) => {
     const kept = withValues(work, fields, period, unit, getValues());
+    setMoved((before) => before || isDirty);
     setWork(kept);
     setPeriod(next);
     reset(valuesOf(kept, fields, next));
   };
+  const changeUnit = (next: string) => {
+    setUnit(next);
+    setMoved(true);
+  };
   const [draftYear, setDraftYear] = useState(period);
-  const have = filledFields(work);
-  const { label, fields: shown } = pages[page];
+  // The counters follow every key that is pressed.
+  const have = filledFields(withValues(work, fields, period, unit, typed));
+  const { label, fields: shown } = pages[Math.min(page, pages.length - 1)];
   const hasMoney = shown.some((f) => f.kind === "money");
   const [currency, scale = ""] = unit.split(" ");
   const errors = formState.errors;
@@ -152,7 +189,7 @@ function Pages({ company, form, onOpenChange, onSaved, onBusy }: Props & { form:
           </Field>
           <Field label="Currency">
             {(p) => (
-              <Select {...p} value={currency} onChange={(e) => setUnit(`${e.target.value} ${scale}`.trim())}>
+              <Select {...p} value={currency} onChange={(e) => changeUnit(`${e.target.value} ${scale}`.trim())}>
                 {CURRENCIES.map((c) => (
                   <option key={c}>{c}</option>
                 ))}
@@ -161,7 +198,7 @@ function Pages({ company, form, onOpenChange, onSaved, onBusy }: Props & { form:
           </Field>
           <Field label="In">
             {(p) => (
-              <Select {...p} value={scale} onChange={(e) => setUnit(`${currency} ${e.target.value}`.trim())}>
+              <Select {...p} value={scale} onChange={(e) => changeUnit(`${currency} ${e.target.value}`.trim())}>
                 {SCALES.map((s) => (
                   <option key={s} value={s}>
                     {s || "single units"}

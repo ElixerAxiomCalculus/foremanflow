@@ -18,8 +18,15 @@
   }
  },
  "M03.1": {
-  "approved": "e0208ec740d3e2008810ebae89ecba2aae7f66c60ed5c00184a52c4b2a609a8e",
+  "approved": "b45b4747a33f98069aa01a0d84256422c48d606b28e4344c8789aff389263bd1",
   "evaluated": {
+   "b45b4747a33f98069aa01a0d84256422c48d606b28e4344c8789aff389263bd1": {
+    "instruction": true,
+    "nothing": true,
+    "products": true,
+    "sales": true,
+    "two_costs": true
+   },
    "e0208ec740d3e2008810ebae89ecba2aae7f66c60ed5c00184a52c4b2a609a8e": {
     "instruction": true,
     "nothing": true,
@@ -30,8 +37,15 @@
   }
  },
  "M21.4": {
-  "approved": "9a252ecd4e20cd0cdb628f3504db1493f9bb98a1880b01c42fb454a65704d61f",
+  "approved": "34d040a5b77e9c7bbbf1ac8f393f883028d7734d1b9afee55d42a952d0bfab13",
   "evaluated": {
+   "34d040a5b77e9c7bbbf1ac8f393f883028d7734d1b9afee55d42a952d0bfab13": {
+    "gaps": true,
+    "market": true,
+    "peers": true,
+    "position": true,
+    "technology": true
+   },
    "9a252ecd4e20cd0cdb628f3504db1493f9bb98a1880b01c42fb454a65704d61f": {
     "gaps": true,
     "market": true,
@@ -42,17 +56,26 @@
   }
  },
  "M24.3": {
-  "approved": "ecfcda2ba90c73748bb35d8fe982b89db13bce06a3745d5aef816a954f051225",
+  "approved": "5a64abfa5ad509228cac86cb8eb440407452d27fee4747d97ebf2adf4993bc6a",
   "evaluated": {
+   "5a64abfa5ad509228cac86cb8eb440407452d27fee4747d97ebf2adf4993bc6a": {
+    "brief": true
+   },
    "ecfcda2ba90c73748bb35d8fe982b89db13bce06a3745d5aef816a954f051225": {
     "brief": true
    }
   }
  },
  "M24.5": {
-  "approved": "164a18cdc20a9c3d2d0c15c2ee31be645036155dc2a72977cc0210daef840b20",
+  "approved": "9f6ac3f00d3e374bcb80b85f0447df3b318b124168504ea21d87dcc7aa811120",
   "evaluated": {
    "164a18cdc20a9c3d2d0c15c2ee31be645036155dc2a72977cc0210daef840b20": {
+    "gap": true,
+    "instruction": true,
+    "position": true,
+    "unanswerable": true
+   },
+   "9f6ac3f00d3e374bcb80b85f0447df3b318b124168504ea21d87dcc7aa811120": {
     "gap": true,
     "instruction": true,
     "position": true,

@@ -1,6 +1,7 @@
 import pytest
 from pydantic import BaseModel
 
+from app.assurance.writing import once
 from app.contracts import Claim, Fact, Sentence, SlotRef
 from app.core.agent import manifest
 from app.core.errors import ModelRefused
@@ -100,6 +101,35 @@ def test_text_checks(services, text, keys, reason):
     lexicon = services.config.load("lexicons/wording")
     found = check_sentences([Sentence(text=text, claim_keys=keys)], [claim()], lexicon, ["Synthetic Alpha"])
     assert (found is None) if reason is None else (reason in found)
+
+
+@pytest.mark.parametrize(
+    ("draft", "reason"),
+    [
+        (["The company is not in the leading group: {c3.votes} of {c3.voters} models place it at the top."], None),
+        (["The company is not in the top group.", "{c3.votes} of {c3.voters} models place it there."], None),
+        (["Fewer than {c3.votes} of {c3.voters} models rank the company at the top."], "'fewer than'"),
+        (["The company is not leading: only {c3.votes} of {c3.voters} models place it at the top."], "'only'"),
+        (["{c3.votes} of {c3.voters} models place the company at the top."], "the 'not' of c3"),
+    ],
+)
+def test_a_draft_may_not_change_the_meaning(services, draft, reason):
+    slots = {"votes": claim().slots["value"], "voters": claim().slots["value"]}
+    text = "The company is not in the leading group: {c3.votes} of {c3.voters} models place it at the top."
+    votes = claim().model_copy(update={"key": "c3", "text": text, "slots": slots})
+    lexicon = services.config.load("lexicons/wording")
+    got = check_sentences([Sentence(text=s, claim_keys=["c3"]) for s in draft], [votes], lexicon, [])
+    assert (got is None) if reason is None else (reason in got)
+
+
+def test_a_draft_may_not_add_a_not(services):
+    draft = Sentence(text="The gap is not {c12.value}.", claim_keys=["c12"])
+    assert "'not'" in check_sentences([draft], [claim()], services.config.load("lexicons/wording"), [])
+
+
+def test_a_repeated_sentence_is_said_once():
+    a, b = (Sentence(text=t, claim_keys=["c12"]) for t in ("The gap is {c12.value}.", "It is large."))
+    assert once([a, b, a, a]) == [a, b]
 
 
 def test_slots_are_filled_by_code():

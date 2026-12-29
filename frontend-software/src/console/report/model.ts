@@ -33,6 +33,7 @@ export interface Section {
   missing?: ReportBlock;
 }
 
+export const PLAIN_NOTE = "Please note";
 export const isLabel = (b: ReportBlock) => b.content.role === "label";
 export const sentencesOf = (b: ReportBlock): Sentence[] =>
   Array.isArray(b.content.sentences) && b.content.sentences.length ? (b.content.sentences as Sentence[]) : [{ text: String(b.content.text ?? ""), claims: [] }];
@@ -50,6 +51,8 @@ export function sectionsOf(blocks: ReportBlock[], depth: "brief" | "full"): Sect
     else if (b.block_type === "caveat") section.notes.push(b);
     else section.blocks.push(b);
   }
+  // Notes with a name of their own, such as the parts without a model, come first.
+  for (const s of out) s.notes.sort((a, b) => Number(a.title === PLAIN_NOTE) - Number(b.title === PLAIN_NOTE));
   return out;
 }
 

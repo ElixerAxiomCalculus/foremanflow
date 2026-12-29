@@ -8,9 +8,12 @@ from app.core.context import Context
 
 
 def headline(claims: list[Claim]) -> str | None:
-    """The strongest position claim leads; otherwise the strongest claim of any kind."""
-    first = priority([c for c in claims if c.section == "position"]) or priority(
-        [c for c in claims if c.claim_type != "caveat"]
+    """The main difference from the peers leads, then the strongest position claim, then any claim."""
+    main = [c for c in claims if c.template_id.startswith("main_difference")]
+    first = (
+        main
+        or priority([c for c in claims if c.section == "position"])
+        or priority([c for c in claims if c.claim_type != "caveat"])
     )
     return first[0].key if first else None
 

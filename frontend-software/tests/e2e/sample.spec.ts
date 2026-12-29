@@ -29,8 +29,11 @@ test("a stopped service is explained with the command that starts it", async ({ 
 });
 
 test("the recording plays to its end", async ({ page }) => {
+  // The clock of the page is moved, so the length of the recording does not matter.
+  await page.clock.install();
   await page.goto("/console/sample");
   await expect(page.getByText("Run in progress")).toBeVisible();
-  await expect(page.getByText("Run finished")).toBeVisible({ timeout: 30_000 });
+  await page.clock.fastForward("10:00");
+  await expect(page.getByText("Run finished")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Sales against total inputs" })).toBeVisible();
 });

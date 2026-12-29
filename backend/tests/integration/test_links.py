@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from app.contracts import Edge, Fact, Firm, Observation, Peer, RunState, Taxonomy, TechObservation
+from app.contracts import Edge, Fact, Firm, IndustryScope, Observation, Peer, RunState, Taxonomy, TechObservation
 from app.core.runner import Job, Runner
 from app.repository.m10_entity_graph.ownership_linker import related_parties, subsidiaries
 from app.repository.m10_entity_graph.supply_chain_graph_builder import buyers_of
@@ -24,6 +24,7 @@ MINE = {"company_id": "co1", "run_id": "r1", "synthetic": True}
 def desk(make_services):
     services = make_services(models=FakeHub({"company": [ALPHA, BETA, GAMMA], "machine": ["super-finishing machine"]}))
     services.store.save_run(RunState(id="r1", run_id="r1", company_id="co1", synthetic=True, offline=True))
+    services.store.add([IndustryScope(product="ball bearings", **MINE)])
     for name in (ALPHA, BETA, GAMMA):
         services.store.add([Firm(firm_id=name.lower().replace(" ", "-"), name=name, synthetic=True)])
     return services

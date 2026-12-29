@@ -77,7 +77,7 @@ class ProductClassifier(BaseAgent):
         try:
             ranked = await asyncio.to_thread(rank_codes, ctx.models, product, full_titles(table))
         except Unavailable:
-            problem = Problem(code="no_model", message="Product code not suggested; please set it at C1")
+            problem = Problem(code="no_model", message="The industry code was not suggested")
             return Result.of([scope], [problem])
         (_best, score), (_, second) = ranked[0], ranked[1]
         clear = score - second >= limits["margins"]["product_code"]

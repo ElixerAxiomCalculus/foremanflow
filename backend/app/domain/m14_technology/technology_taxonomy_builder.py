@@ -9,6 +9,7 @@ from app.analysis.textrank import phrase_clusters
 from app.contracts import Chunk, Fact, IndustryScope, Problem, Result, Task, Taxonomy
 from app.core.agent import BaseAgent, manifest
 from app.core.context import Context
+from app.domain.industry import is_bearings
 
 
 def propose_capabilities(
@@ -61,9 +62,8 @@ class TechnologyTaxonomyBuilder(BaseAgent):
 
     async def run(self, task: Task, ctx: Context) -> Result:
         scope = ctx.latest(IndustryScope)
-        nic = {c.code for c in scope.codes if c.system == "NIC"} if scope else set()
         table = ctx.config.load("taxonomy/bearings")
-        if scope is not None and nic and not nic & set(table["nic"]):
+        if not is_bearings(scope):
             return Result.missing("capability list for this industry")
         rules = ctx.config.load("rules/technology")["phrases"]
         facts = [f for f in ctx.read(Fact) if f.topic == "patent"]

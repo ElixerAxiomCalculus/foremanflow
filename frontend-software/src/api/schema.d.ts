@@ -128,6 +128,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/peer-groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Groups
+         * @description Every named set of peer files, with the companies that use it.
+         */
+        get: operations["list_groups_peer_groups_get"];
+        put?: never;
+        /**
+         * Save Group
+         * @description A new peer group, or the one that already has this name.
+         */
+        post: operations["save_group_peer_groups_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/imports": {
         parameters: {
             query?: never;
@@ -137,7 +161,7 @@ export interface paths {
         };
         /**
          * List Imports
-         * @description Shared files, and with a company_id also the private files of that company.
+         * @description Files of all peer groups, or with a company_id those of its group and its private ones.
          */
         get: operations["list_imports_imports_get"];
         put?: never;
@@ -447,6 +471,8 @@ export interface components {
             proposal: {
                 [key: string]: unknown;
             } | null;
+            /** Message */
+            message: string | null;
         };
         /** ApprovalRequest */
         ApprovalRequest: {
@@ -486,6 +512,8 @@ export interface components {
             firm?: string | null;
             /** Company Id */
             company_id?: string | null;
+            /** Group Id */
+            group_id?: string | null;
             /** Period */
             period?: string | null;
             /** Publisher */
@@ -560,6 +588,8 @@ export interface components {
              * @default false
              */
             synthetic: boolean;
+            /** Group Id */
+            group_id?: string | null;
         };
         /** CompanyList */
         CompanyList: {
@@ -588,6 +618,8 @@ export interface components {
              * @default false
              */
             synthetic: boolean;
+            /** Group Id */
+            group_id?: string | null;
             /** Name */
             name: string;
             /**
@@ -633,6 +665,8 @@ export interface components {
         CompanySaved: {
             /** Company Id */
             company_id: string;
+            /** Group Id */
+            group_id: string | null;
             /** Version */
             version: number;
             /** Warnings */
@@ -752,6 +786,8 @@ export interface components {
             options: string[];
             /** Signed */
             signed: boolean;
+            /** Only */
+            only?: "goods" | null;
         };
         /** FormGroup */
         FormGroup: {
@@ -770,6 +806,34 @@ export interface components {
             label: string;
             /** Required */
             required: string[];
+        };
+        /** GroupIn */
+        GroupIn: {
+            /** Name */
+            name: string;
+            /**
+             * Synthetic
+             * @default false
+             */
+            synthetic: boolean;
+        };
+        /** GroupList */
+        GroupList: {
+            /** Groups */
+            groups: components["schemas"]["GroupView"][];
+        };
+        /** GroupView */
+        GroupView: {
+            /** Group Id */
+            group_id: string;
+            /** Name */
+            name: string;
+            /** Synthetic */
+            synthetic: boolean;
+            /** Files */
+            files: number;
+            /** Companies */
+            companies: string[];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -818,6 +882,8 @@ export interface components {
             problems: {
                 [key: string]: unknown;
             }[];
+            /** Group Id */
+            group_id: string | null;
         };
         /** ImportSummary */
         ImportSummary: {
@@ -839,6 +905,8 @@ export interface components {
             private: boolean;
             /** Synthetic */
             synthetic: boolean;
+            /** Group Id */
+            group_id: string | null;
             /**
              * Saved At
              * Format: date-time
@@ -917,6 +985,8 @@ export interface components {
              * @default false
              */
             synthetic: boolean;
+            /** Group Id */
+            group_id?: string | null;
             /** Kind */
             kind: string;
             /** Subject */
@@ -1357,6 +1427,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IntakeForm"];
+                };
+            };
+        };
+    };
+    list_groups_peer_groups_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupList"];
+                };
+            };
+        };
+    };
+    save_group_peer_groups_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GroupIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

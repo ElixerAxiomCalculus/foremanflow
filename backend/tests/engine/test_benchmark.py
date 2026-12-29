@@ -1,5 +1,7 @@
 """Exact sums, limits and known answers of the benchmark maths."""
 
+import re
+
 import numpy as np
 import pytest
 from hypothesis import given
@@ -125,15 +127,39 @@ def test_values_and_levers():
     low, high = value_interval(100.0, 5.0, (0.7, 0.9))
     assert (low, high) == pytest.approx((15, 35))
     rows = [
-        {"line": "net_fixed_assets", "kind": "capital", "value": 50.0, "raw": 45.0, "interval": (10, 60)},
-        {"line": "materials_cost", "kind": "cost", "value": 20.0, "raw": 15.0, "interval": (-1, 30)},
-        {"line": "employee_cost", "kind": "cost", "value": 0.1, "raw": 0.0, "interval": (0, 0)},
+        {
+            "line": "net_fixed_assets",
+            "label": "net fixed assets",
+            "kind": "capital",
+            "value": 50.0,
+            "raw": 45.0,
+            "interval": (10, 60),
+        },
+        {
+            "line": "materials_cost",
+            "label": "materials",
+            "kind": "cost",
+            "value": 20.0,
+            "raw": 15.0,
+            "interval": (-1, 30),
+        },
+        {
+            "line": "employee_cost",
+            "label": "employee cost",
+            "kind": "cost",
+            "value": 0.1,
+            "raw": 0.0,
+            "interval": (0, 0),
+        },
     ]
     assert [r["line"] for r in ranking(rows)] == ["materials_cost", "employee_cost", "net_fixed_assets"]
     table = read_yaml(CONFIG / "rules" / "levers.yaml")
     levers = cost_levers(rows, table)
     assert "employee_cost" not in {v["gap"] for v in levers}
     assert {v["gap"]: v["certainty"] for v in levers} == {"net_fixed_assets": "high", "materials_cost": "medium"}
+    # One row for each gap, and words of bearings only for bearings.
+    assert len(levers) == 2 and not re.search("bearing|steel|grinding|machine", str(levers))
+    assert "steel" in str(cost_levers(rows, table, "bearings"))
     gaps = [{"capability": "heat_treatment", "state": "unknown for the company", "company": None, "leader": 3}]
     assert technology_levers(gaps, table) == []
     assert scale_levers({"scale": 0.8, "size": "too_small"}, table)[0]["loss"] == pytest.approx(0.2)

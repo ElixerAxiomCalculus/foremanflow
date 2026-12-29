@@ -52,6 +52,7 @@ function Said({ answer, blocks, onClaim }: { answer: Answer } & Links) {
   const open = (claim: string) => (placeOf(blocks, claim) ? onClaim(claim) : source.claims([claim]));
   return (
     <div className="grid gap-4">
+      {answer.message && <p>{answer.message}</p>}
       {answer.sentences.length > 0 ? (
         <p>
           {answer.sentences.map((s, i) => (
@@ -64,7 +65,7 @@ function Said({ answer, blocks, onClaim }: { answer: Answer } & Links) {
           ))}
         </p>
       ) : (
-        !answer.needs_new_run && <p>The checked findings of this report do not answer this.</p>
+        !answer.needs_new_run && !answer.message && <p>The checked findings of this report do not answer this.</p>
       )}
       {answer.needs_new_run && answer.proposal && <NewRun proposal={answer.proposal} />}
     </div>

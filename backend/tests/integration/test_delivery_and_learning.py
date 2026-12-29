@@ -30,7 +30,7 @@ from app.core.clock import Clock
 from app.core.runner import Job, Runner
 from app.delivery.m23_visualisation.chart_spec_builder import cost_bridge, plan_sweep
 from app.delivery.m23_visualisation.visual_checker import contrast, faults
-from app.delivery.m24_report.follow_up_answerer import question_router, stored_result_lookup
+from app.delivery.m24_report.follow_up_answerer import best_claims, question_router, stored_result_lookup
 from app.main import create_app
 from app.operations.m25_observability.drift_monitor import accuracy_trend, source_failures, stability_index
 from app.operations.m26_industry_packs.correction_learner import rule_updates
@@ -133,16 +133,20 @@ def test_router_and_lookup(desk):
     assert question_router("Why is our power cost high?", table) == {
         "sections": ["gaps"],
         "new_run": False,
+        "declined": None,
         "direct": [],
+        "lines": ["power and fuel"],
     }
     assert question_router("What if we buy cheaper steel?", table)["new_run"]
     claims = add_claims(desk)
+    route = question_router("Why is our power cost high?", table)
+    assert [c.key for c in best_claims("Why is our power cost high?", claims, route, table)] == ["c2"]
     assert [c.key for c in stored_result_lookup("Why is our power cost high?", claims, ["gaps"], table)] == ["c2", "c3"]
     assert stored_result_lookup("Tell me about the moon", claims, [], table) == []
 
 
 def reply_with(*sentences, new=False):
-    body = {"needs_new_run": new, "sentences": [{"text": t, "claim_keys": k} for t, k in sentences]}
+    body = {"not_in_report": new, "sentences": [{"text": t, "claim_keys": k} for t, k in sentences]}
     return FakeOllama(lambda _: json.dumps(body))
 
 
@@ -174,8 +178,20 @@ def test_unsafe_wording_falls_back_to_the_claims(client, desk, bad):
     assert body["sentences"][0]["text"].startswith("Power and fuel to sales is 4.6%")
 
 
-@pytest.mark.parametrize("question", ["What if we add two peers?", "Is the moon made of cheese?"])
-def test_new_run_is_proposed(client, desk, question):
+def test_question_outside_the_report_gets_no_run(client, desk):
+    body = client.post("/runs/r1/questions", json={"question": "Is the moon made of cheese?"}).json()
+    assert body["message"].startswith("This report has no verified statement") and not body["sentences"]
+    assert not body["needs_new_run"] and body["proposal"] is None
+
+
+def test_answer_that_qwen_does_not_find_says_so(client, desk):
+    desk.qwen.client = reply_with(new=True)
+    body = client.post("/runs/r1/questions", json={"question": "Why is our power cost high?"}).json()
+    assert "does not answer this directly" in body["message"] and body["sentences"] and not body["needs_new_run"]
+
+
+def test_new_run_is_proposed(client, desk):
+    question = "What if we add two peers?"
     desk.qwen.client = reply_with(new=True)
     body = client.post("/runs/r1/questions", json={"question": question}).json()
     assert body["needs_new_run"] and body["proposal"]["request"]["question"] == question

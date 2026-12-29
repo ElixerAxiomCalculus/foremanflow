@@ -9,6 +9,7 @@ from app.assurance.accepted import accepted
 from app.contracts import AnalysisResult, ChartSpec, Claim, ExportFile, Paragraph, ReportBlock, Verdict
 from app.core.registry import Registry
 from app.main import create_app
+from scripts.synthetic_run import example_group
 from tests.api.test_runs_api import drive
 from tests.conftest import make_settings
 from tests.doubles import FakeOllama, fill_with_doubles
@@ -29,8 +30,9 @@ def whole_run(make_services, tmp_path, body, ollama=None):
     services.config.load("analysis").update(report_bootstrap_draws=40, bootstrap_draws=40, rts_draws=4, error_draws=8)
     client = TestClient(create_app(services=services), base_url="http://127.0.0.1")
     client.__enter__()
+    group = example_group(client)
     files = {"file": ("panel.csv", panel_csv(), "text/csv")}
-    client.post("/imports", files=files, data={"kind": "panel_template", "synthetic": "true"})
+    client.post("/imports", files=files, data={"kind": "panel_template", "group_id": group, "synthetic": "true"})
     page = leaflet(
         "Synthetic Firm 03 notes for readers.",
         "The company uses in-line automated inspection across all its plants or main product lines.",
@@ -40,10 +42,10 @@ def whole_run(make_services, tmp_path, body, ollama=None):
     kept = client.post(
         "/imports",
         files=files,
-        data={"kind": "investor_presentation", "firm": "Synthetic Firm 03", "synthetic": "true"},
+        data={"kind": "investor_presentation", "firm": "Synthetic Firm 03", "group_id": group, "synthetic": "true"},
     )
     assert kept.status_code == 201, kept.text
-    company = client.post("/companies", json=body).json()
+    company = client.post("/companies", json=body | {"group_id": group}).json()
     run = client.post("/runs", json={"company_id": company["company_id"], "offline": True}).json()["run_id"]
     drive(client, run, seconds=150)
     return services, client, run, kept

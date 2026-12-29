@@ -79,6 +79,8 @@ def words(text: str) -> list[str]:
 class FakeHub:
     """Deterministic stand-in for the small models, based on shared words."""
 
+    reason = "the model did not run"
+
     def __init__(self, entities: dict[str, list[str]] | None = None) -> None:
         self.terms = entities or {}
 

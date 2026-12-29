@@ -32,6 +32,18 @@ test("every block of a report is shown once, in the order of the service", async
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
 });
 
+test("a table says how to read it, and a missing figure leads to its field", async ({ page }) => {
+  await expect(page.getByRole("region", { name: "Places to look first", exact: true }).getByText("The places to look are only suggestions.")).toBeVisible();
+  const notes = page.getByRole("region", { name: "Notes: Confidence" });
+  await notes.getByRole("button", { name: "Show all 14" }).click();
+  await expect(notes.getByText(/^Parts without a model: These parts ran/)).toBeVisible();
+  await notes.getByRole("button", { name: /^Fill in: / }).click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet.locator('[name="equity"]')).toBeFocused();
+  await sheet.getByRole("button", { name: "Close" }).click();
+  await expect(sheet).toHaveCount(0);
+});
+
 test("the brief report keeps only brief blocks", async ({ page }) => {
   await page.getByRole("radio", { name: "Brief" }).click();
   await expect(page.getByRole("region", { name: "Peers in the panel" })).toHaveCount(0);
@@ -89,4 +101,15 @@ test("a claim in the chat is found and circled in the report", async ({ page }) 
   await expect(page.locator("article .pen-stroke[stroke='var(--red)']")).toHaveCount(1);
   await page.reload();
   await expect(chat).toBeVisible();
+});
+
+test("a question that the report cannot answer gets a plain sentence and no run", async ({ page }) => {
+  await page.route(`**/runs/${RUN}/questions`, (r) =>
+    r.fulfill({ json: { run_id: RUN, question: "Next year?", sentences: [], writer: "template", message: "ForemanFlow does not forecast.", needs_new_run: false, proposal: null } }),
+  );
+  await page.getByLabel("Your message").fill("What will our sales be next year?");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("ForemanFlow does not forecast.")).toBeVisible();
+  await expect(page.getByText("do not answer this")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Start this run" })).toHaveCount(0);
 });
