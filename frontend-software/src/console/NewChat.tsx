@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { type UIEvent, useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { api, ask } from "@/api/client";
 import { company as companyQuery, companies, intakeForm, runs } from "@/api/queries";
@@ -36,10 +36,26 @@ export default function NewChat() {
   const store = useQueryClient();
   const go = useNavigate();
   const end = useRef<HTMLDivElement>(null);
+  const seen = useRef({ top: 0, atEnd: true });
   const ready = !!saved.data && !!spec.data;
   useEffect(() => {
+    seen.current.atEnd = true;
     if (messages.length) end.current?.scrollIntoView({ block: "end" });
   }, [messages.length, companyId, ready]);
+  // Parts of the card arrive later, so the page stays at its end until the reader scrolls up.
+  const follow = useCallback((list: HTMLDivElement) => {
+    const watch = new ResizeObserver(() => {
+      if (seen.current.atEnd) end.current?.scrollIntoView({ block: "end" });
+    });
+    watch.observe(list);
+    return () => watch.disconnect();
+  }, []);
+  const scrolled = ({ currentTarget: box }: UIEvent<HTMLDivElement>) => {
+    const near = box.scrollHeight - box.scrollTop - box.clientHeight < 24;
+    if (near) seen.current.atEnd = true;
+    else if (box.scrollTop < seen.current.top) seen.current.atEnd = false;
+    seen.current.top = box.scrollTop;
+  };
 
   const interview = useMutation({
     mutationFn: ({ text, id }: { text: string; id: string }) => ask(api.POST("/chat/intake", { body: { message: text.slice(0, 2000), company_id: id } })),
@@ -151,8 +167,8 @@ export default function NewChat() {
 
   return (
     <main className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto grid max-w-[760px] gap-5 px-5 py-8">
+      <div className="min-h-0 flex-1 overflow-y-auto" onScroll={scrolled}>
+        <div ref={follow} className="mx-auto grid max-w-[760px] gap-5 px-5 py-8">
           <h1 className="sr-only">New analysis</h1>
           <Bearing className="size-[88px]" speed={0.3} />
           {messages.map((m, i) => {

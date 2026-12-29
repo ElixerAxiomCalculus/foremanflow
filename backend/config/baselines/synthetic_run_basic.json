@@ -971,6 +971,18 @@
   [
    "confidence",
    "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
+   "Please note",
+   null
+  ],
+  [
+   "confidence",
+   "caveat",
    "Parts without a model",
    null
   ],
@@ -1004,8 +1016,8 @@
   "c200": "The documented technology maturity lies between 0.20 and 0.70, with evidence for 50.0% of the capability weight.",
   "c201": "The capability list and its weights are not approved yet.",
   "c21": "The share of a cost change that customers accept is an assumption, not a measured value.",
-  "c22": "The material price swing is an assumption, because no price history is stored.",
-  "c23": "The exchange price swing is an assumption, because no price history is stored.",
+  "c22": "No price history is stored, so the material price swing is an assumption.",
+  "c23": "No price history is stored, so the exchange price swing is an assumption.",
   "c24": "Margin volatility is left out: it needs the net sales and operating profit of at least three years.",
   "c25": "The limit from the size of the market is unknown.",
   "c26": "No comparison over time: it needs one output, three years of figures and a group of moderate size.",
@@ -3659,8 +3671,8 @@
    },
    [
     "The share of a cost change that customers accept is an assumption, not a measured value.",
-    "The material price swing is an assumption, because no price history is stored.",
-    "The exchange price swing is an assumption, because no price history is stored."
+    "No price history is stored, so the material price swing is an assumption.",
+    "No price history is stored, so the exchange price swing is an assumption."
    ]
   ],
   "M20.1/gap_values": [
