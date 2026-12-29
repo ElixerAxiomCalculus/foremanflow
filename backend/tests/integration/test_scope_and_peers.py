@@ -16,7 +16,7 @@ from app.control.m01_orchestrator.approval_gatekeeper import c1_view, c2_view
 from app.core.context import Context
 from app.core.runner import Job, Runner
 from app.intake.m04_scoping.industry_code_mapper import hs_lookup, naics_lookup
-from app.intake.m04_scoping.product_classifier import parse_market, parse_process, parse_product
+from app.intake.m04_scoping.product_classifier import fitting, parse_market, parse_process, parse_product
 from app.intake.m04_scoping.sbu_splitter import detect_segments
 from app.intake.m04_scoping.variable_set_selector import published_share, sample_size_rule, screen
 from app.intake.m05_peer_discovery.candidate_finder import mentions
@@ -130,6 +130,15 @@ async def test_unpublished_variable_is_replaced(desk):
     assert "power_fuel" in variables.dropped and "other_expenses" in variables.inputs
 
 
+def test_far_codes_are_not_suggested():
+    """The scores are those of the real models for these products."""
+    limits = Band(accept=0.55, reject=0.35)
+    assert fitting([("2814", 0.951), ("2816", 0.227), ("2220", 0.123)], limits, 0.03) == ([("2814", 0.951)], True)
+    assert fitting([("2100", 0.464), ("2220", 0.035)], limits, 0.03) == ([("2100", 0.464)], False)
+    assert fitting([("2816", 0.001), ("2812", 0.0), ("2811", 0.0)], limits, 0.03) == ([], False)
+    assert fitting([("2593", 0.6), ("2822", 0.59)], limits, 0.03) == ([("2593", 0.6), ("2822", 0.59)], False)
+
+
 def test_parsers():
     assert parse_product(["Manufacturer of Ball Bearings"]) == "ball bearings"
     assert parse_process(["Super finishing", "Grinding", "dancing"], ["grinding", "super-finishing"]) == [
@@ -239,7 +248,10 @@ def test_real_product_codes(real_hub):
         "electric motors": "2710",
         "nuts and bolts": "2593",
         "software consulting": None,
+        "flight software": None,
+        "satellite ground control software": None,
     }
     for product, code in golden.items():
         best, score = rank_codes(real_hub, product, titles)[0]
         assert (best if score >= 0.55 else None) == code, (product, best, score)
+        assert code or score < 0.35, (product, best, score)

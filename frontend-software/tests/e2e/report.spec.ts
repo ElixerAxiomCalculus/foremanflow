@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { mockRun, report, RUN } from "./mock";
+import { still } from "./still";
 
 const CHARTS = ["Sales against total inputs", "Raw cost score at different sales levels", "Cost for each rupee of sales against the peer mix", "Value of each gap at the peers' practice", "Documented level of each capability", "Raw cost score beside technology maturity", "A chart this app does not know"];
 
@@ -29,6 +30,7 @@ test("every block of a report is shown once, in the order of the service", async
   await expect(notes.getByRole("listitem")).toHaveCount(3);
   await notes.getByRole("button", { name: "Show all 14" }).click();
   await expect(notes.getByRole("listitem")).toHaveCount(14);
+  await still(page);
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
 });
 

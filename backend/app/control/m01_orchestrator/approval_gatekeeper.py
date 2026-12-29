@@ -54,6 +54,8 @@ def code_note(scope: IndustryScope | None, gaps: dict[str, list[str]]) -> str | 
     """Why the industry code is missing or not sure, in plain words."""
     if scope is None or (scope.codes and scope.decision == "accepted"):
         return None
+    if scope.decision == "rejected" and not scope.codes:
+        return "The list of codes holds only manufacturers, so none is suggested for software or services."
     reason = next((r for r, parts in gaps.items() if any("industry code" in p for p in parts)), None)
     if scope.codes:
         return (

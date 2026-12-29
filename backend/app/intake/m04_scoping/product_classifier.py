@@ -12,7 +12,7 @@ from app.core.agent import BaseAgent, manifest
 from app.core.context import Context
 from app.core.errors import Unavailable
 from app.nlp.hub import ModelHub
-from app.nlp.thresholds import band
+from app.nlp.thresholds import Band, band
 
 
 def parse_product(products: list[str]) -> str:
@@ -58,6 +58,13 @@ def rank_codes(models: ModelHub, product: str, titles: dict[str, str]) -> list[t
     return sorted(zip(short, scores, strict=True), key=lambda p: -p[1])
 
 
+def fitting(ranked: list[tuple[str, float]], limits: Band, margin: float) -> tuple[list[tuple[str, float]], bool]:
+    """The one clear code, or up to three that a person must check; a rejected code is never shown."""
+    near = [(c, s) for c, s in ranked[:3] if limits.decide(s) != "reject"]
+    sure = bool(near) and limits.decide(near[0][1]) == "accept" and ranked[0][1] - ranked[1][1] >= margin
+    return near[:1] if sure else near, sure
+
+
 class ProductClassifier(BaseAgent):
     manifest = manifest(
         "M04.1", "Product Classifier", "small_model", "CompanyProfile", "IndustryScope", "small", timeout_s=600
@@ -74,19 +81,21 @@ class ProductClassifier(BaseAgent):
         processes = parse_process(profile.processes, table["processes"])
         markets = parse_market(profile.markets, table["markets"])
         scope = IndustryScope(product=product, process=", ".join(processes) or None, market=", ".join(markets) or None)
+        if profile.attributes.get("business") == "services":
+            # The list holds only manufacturers.
+            return Result.of([scope.model_copy(update={"decision": "rejected"})])
         try:
             ranked = await asyncio.to_thread(rank_codes, ctx.models, product, full_titles(table))
         except Unavailable:
             problem = Problem(code="no_model", message="The industry code was not suggested")
             return Result.of([scope], [problem])
-        (_best, score), (_, second) = ranked[0], ranked[1]
-        clear = score - second >= limits["margins"]["product_code"]
-        sure = clear and band(limits, "product_code").decide(score) == "accept"
-        codes = [
-            CodeMatch(system="NIC", code=c, description=table["NIC"][c], score=round(s, 4))
-            for c, s in ranked[: 1 if sure else 3]
-        ]
+        found, sure = fitting(ranked, band(limits, "product_code"), limits["margins"]["product_code"])
+        codes = [CodeMatch(system="NIC", code=c, description=table["NIC"][c], score=round(s, 4)) for c, s in found]
         decision = "accepted" if sure else "review"
         return Result.of(
-            [scope.model_copy(update={"codes": codes, "decision": decision, "margin": round(score - second, 4)})]
+            [
+                scope.model_copy(
+                    update={"codes": codes, "decision": decision, "margin": round(ranked[0][1] - ranked[1][1], 4)}
+                )
+            ]
         )

@@ -1,8 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { deskCalls, mockDesk, mockSources } from "./desk";
+import { still } from "./still";
 
 const clean = async (page: Page, where: string) => {
+  await still(page);
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map((v) => `${where} ${v.id}: ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);
 };

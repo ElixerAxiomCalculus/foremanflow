@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { still } from "./still";
 
 const NAME = () => `Invented Rollers ${Date.now()}`;
 
@@ -111,7 +112,10 @@ test("the demo loads and is ready to start", async ({ page }) => {
 });
 
 test("the console views have no access faults", async ({ page }) => {
-  const check = async () => expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+  const check = async () => {
+    await still(page);
+    expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+  };
   await page.goto("/console/files");
   await expect(page.getByRole("heading", { name: "Files" })).toBeVisible();
   await check();

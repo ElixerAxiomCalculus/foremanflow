@@ -110,6 +110,19 @@ def test_gates_show_what_they_ask_about(software):
     assert views["C3"]["blocks"] == client.get(f"/runs/{run_id}/report").json()["blocks"]
 
 
+def test_a_company_that_sells_software_gets_no_code_of_a_manufacturer(tmp_path):
+    with (
+        basic_services(tmp_path) as services,
+        TestClient(create_app(services=services), base_url="http://127.0.0.1") as client,
+    ):
+        body = software_body(products=["satellite ground control software"], attributes={"business": "services"})
+        run_id = start(client, client.post("/companies", json=body).json()["company_id"])
+        view = wait(client, run_id, ("waiting",), 120)["pending_approval"]
+        client.post(f"/runs/{run_id}/cancel")
+    assert view["gate"] == "C1" and view["scope"]["codes"] == []
+    assert "holds only manufacturers" in view["code_note"]
+
+
 FORECAST, ADVICE, OUTSIDE = "does not forecast", "does not advise", "no verified statement"
 QUESTIONS = [
     ("Which cost should we fix first?", None, "Employee cost is the main difference"),

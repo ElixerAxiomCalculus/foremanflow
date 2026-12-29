@@ -46,6 +46,8 @@ class IndustryCodeMapper(BaseAgent):
         scope = ctx.latest(IndustryScope)
         if scope is None:
             return Result.missing("industry scope")
+        if scope.decision == "rejected":
+            return Result.of([scope.revise(codes=[])])
         table = ctx.config.load("scope/codes")
         nic = [c for c in scope.codes if c.system == "NIC"]
         if not nic:

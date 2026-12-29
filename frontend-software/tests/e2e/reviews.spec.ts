@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { still } from "./still";
 
 const ITEM = {
   id: "r1", kind: "quality", subject: "synthetic-firm-01 FY2024 net_sales", question: "Is the stored value right?", payload: { observation_id: "569c154a4e2895b30bc7b1070f0414d8fe52dd6a", check: "jump" },
@@ -23,6 +24,7 @@ test("a review is corrected; a wrong value is explained", async ({ page }) => {
   });
   await page.goto("/console/reviews");
   await expect(page.getByText("One point is open.")).toBeVisible();
+  await still(page);
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
   await page.getByRole("button", { name: "Correct" }).click();
   await page.getByLabel("Right value").fill("much");
